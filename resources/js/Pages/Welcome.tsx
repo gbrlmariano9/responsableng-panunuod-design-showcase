@@ -213,7 +213,6 @@ export default function Welcome({ auth, canLogin }: Props) {
                                     allowFullScreen
                                 />
                             )}
-                            <div className="hero-video-shade" />
                             {reduceMotion && !videoOpen && (
                                 <button
                                     className="motion-play"

@@ -61,7 +61,6 @@ a { color: inherit; }
 .hero-media { position: absolute; z-index: -1; inset: 0; overflow: hidden; background: #12283c; }
 .hero-poster, .hero-video-embed { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%); border: 0; object-fit: cover; }
 .hero-poster { width: 100%; height: 100%; }
-.hero-video-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 25 41 / 82%) 0%, rgb(9 36 54 / 64%) 42%, rgb(10 35 52 / 18%) 100%), linear-gradient(0deg, rgb(7 26 42 / 48%), transparent 43%); pointer-events: none; }
 .motion-play { position: absolute; right: 28px; bottom: 24px; padding: 10px 13px; border: 1px solid rgb(255 255 255 / 65%); color: white; background: rgb(8 30 47 / 78%); font: inherit; font-size: 10px; cursor: pointer; }
 .motion-play span { margin-left: 8px; font-size: 9px; }
 .hero-grid { position: relative; z-index: 1; width: min(1180px, calc(100% - 64px)); min-height: 595px; padding-block: 100px 72px; display: flex; align-items: center; box-sizing: border-box; }
