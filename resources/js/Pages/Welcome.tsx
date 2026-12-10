@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
 import { PageProps } from "@/types";
 
@@ -55,12 +55,21 @@ function MTRCBLogo({ className = "" }: { className?: string }) {
 export default function Welcome({ auth, canLogin }: Props) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [videoOpen, setVideoOpen] = useState(false);
+    const videoFrameRef = useRef<HTMLIFrameElement>(null);
     const [reduceMotion] = useState(
         () =>
             typeof window !== "undefined" &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
     const [activeSection, setActiveSection] = useState("home");
+
+    const playCampaignVideo = () => {
+        setVideoOpen(true);
+        videoFrameRef.current?.contentWindow?.postMessage(
+            JSON.stringify({ event: "command", func: "playVideo", args: [] }),
+            "https://www.youtube-nocookie.com",
+        );
+    };
 
     useEffect(() => {
         const observer = new IntersectionObserver(
@@ -205,8 +214,9 @@ export default function Welcome({ auth, canLogin }: Props) {
                             />
                             {(!reduceMotion || videoOpen) && (
                                 <iframe
+                                    ref={videoFrameRef}
                                     className="hero-video-embed"
-                                    src={`https://www.youtube-nocookie.com/embed/${protectVideo}?autoplay=${reduceMotion ? 0 : 1}&mute=1&loop=1&playlist=${protectVideo}&controls=1&playsinline=1&rel=0&modestbranding=1`}
+                                    src={`https://www.youtube-nocookie.com/embed/${protectVideo}?autoplay=${reduceMotion && !videoOpen ? 0 : 1}&mute=1&loop=1&playlist=${protectVideo}&controls=1&playsinline=1&enablejsapi=1&rel=0&modestbranding=1`}
                                     title="MTRCB PROTECT: Empowering Parents for Safe and Responsible Viewing"
                                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                                     referrerPolicy="strict-origin-when-cross-origin"
@@ -217,7 +227,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                                 <button
                                     className="motion-play"
                                     type="button"
-                                    onClick={() => setVideoOpen(true)}
+                                    onClick={playCampaignVideo}
                                 >
                                     Play campaign video{" "}
                                     <span aria-hidden="true">▶</span>
@@ -225,6 +235,14 @@ export default function Welcome({ auth, canLogin }: Props) {
                             )}
                         </div>
                         <div className="hero-grid section-shell">
+                            <button
+                                className="mobile-video-play"
+                                type="button"
+                                onClick={playCampaignVideo}
+                                aria-label="Play the MTRCB PROTECT campaign video"
+                            >
+                                <span aria-hidden="true">▶</span> Play campaign video
+                            </button>
                             <div className="hero-copy reveal-in">
                                 <div className="agency-tag">
                                     <span className="agency-tag-line" /> MTRCB
