@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
 
 export const portalNavigation = [
@@ -6,9 +6,44 @@ export const portalNavigation = [
     { label: "Activities", href: "/activities", id: "activities" },
     { label: "Discover RP", href: "/discover", id: "discover" },
     { label: "Resources", href: "/resources", id: "resources" },
-    { label: "Parental Guidance", href: "/parental-guidance", id: "parental" },
+    { label: "Parental Controls", href: "/parental-guidance", id: "parental" },
     { label: "Partners", href: "/partners", id: "partners" },
 ];
+
+export function useScrollReveal() {
+    useEffect(() => {
+        const site = document.querySelector<HTMLElement>(".rp-site");
+        if (!site) return;
+
+        const sections = site.querySelectorAll<HTMLElement>("main > section, main > .featured-video-section");
+        if (!sections.length) return;
+
+        site.classList.add("has-scroll-reveal");
+        if (!("IntersectionObserver" in window)) {
+            sections.forEach((section) => section.classList.add("is-visible"));
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
+        sections.forEach((section, index) => {
+            section.style.setProperty("--reveal-order", String(index % 3));
+            observer.observe(section);
+        });
+
+        return () => {
+            observer.disconnect();
+            site.classList.remove("has-scroll-reveal");
+        };
+    }, []);
+}
 
 export function SocialIcon({ network }: { network: "facebook" | "youtube" }) {
     return network === "facebook" ? (
@@ -102,6 +137,7 @@ export function PortalLayout({
     children: ReactNode;
 }) {
     const [menuOpen, setMenuOpen] = useState(false);
+    useScrollReveal();
 
     return (
         <>

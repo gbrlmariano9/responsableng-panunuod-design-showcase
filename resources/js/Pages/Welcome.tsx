@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+﻿import { useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
-import { PortalFooter } from "@/Components/PortalLayout";
+import { PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
 
 type Props = PageProps<{ canLogin: boolean }>;
@@ -12,8 +12,17 @@ const navigation = [
     { label: "Activities", href: "/activities", id: "activities" },
     { label: "Discover RP", href: "/discover", id: "discover" },
     { label: "Resources", href: "/resources", id: "resources" },
-    { label: "Parental Guidance", href: "/parental-guidance", id: "parental" },
+    { label: "Parental Controls", href: "/parental-guidance", id: "parental" },
     { label: "Partners", href: "/partners", id: "partners" },
+];
+
+const homeActivityCategories = [
+    { name: "RP", subtitle: "Responsableng Panonood", detail: "Campaign updates and stories about responsible viewing." },
+    { name: "RP Seminars", subtitle: "Learn together", detail: "Seminars and learning sessions about media awareness and classification." },
+    { name: "RP Paggabay", subtitle: "Guidance for families", detail: "Practical conversations for parents, caregivers, and young viewers." },
+    { name: "RP Pulong", subtitle: "Community conversations", detail: "Dialogues that bring responsible viewing into the community." },
+    { name: "RP Paglikha", subtitle: "Creative advocacy", detail: "Creative work that shares responsible viewing messages." },
+    { name: "RP Global", subtitle: "A wider perspective", detail: "Responsible viewing initiatives and conversations with a wider reach." },
 ];
 
 function ArrowIcon() {
@@ -41,7 +50,9 @@ function RPWordmark() {
 }
 
 export default function Welcome({ auth, canLogin }: Props) {
+    useScrollReveal();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [activeActivity, setActiveActivity] = useState(0);
     const [videoOpen, setVideoOpen] = useState(false);
     const videoFrameRef = useRef<HTMLIFrameElement>(null);
     const [reduceMotion] = useState(
@@ -199,7 +210,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                                     onClick={playCampaignVideo}
                                 >
                                     Play campaign video{" "}
-                                    <span aria-hidden="true">▶</span>
+                                    <span aria-hidden="true">â–¶</span>
                                 </button>
                             )}
                         </div>
@@ -210,13 +221,13 @@ export default function Welcome({ auth, canLogin }: Props) {
                                 onClick={playCampaignVideo}
                                 aria-label="Play the MTRCB PROTECT campaign video"
                             >
-                                <span aria-hidden="true">▶</span> Play campaign video
+                                <span aria-hidden="true">â–¶</span> Play campaign video
                             </button>
                             <div className="hero-copy reveal-in">
                                 <div className="agency-tag">
                                     <span className="agency-tag-line" /> MTRCB
                                     ADVOCACY{" "}
-                                    <span className="agency-tag-dot">•</span> RP
+                                    <span className="agency-tag-dot">â€¢</span> RP
                                     PROTECT
                                 </div>
                                 <h1 id="hero-title">
@@ -234,11 +245,11 @@ export default function Welcome({ auth, canLogin }: Props) {
                                         <ArrowIcon />
                                     </a>
                                     <a
-                                        href="#activities"
+                                        href="/activities"
                                         className="button button-quiet"
                                     >
                                         Explore activities{" "}
-                                        <span aria-hidden="true">↓</span>
+                                        <span aria-hidden="true">â†“</span>
                                     </a>
                                 </div>
                                 <div className="hero-note">
@@ -262,7 +273,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                                     <strong>PROTECT</strong> &nbsp; An MTRCB
                                     guide for parents and caregivers.
                                 </p>
-                                <a href="#parental">
+                                <a href="/parental-guidance">
                                     Explore parent guidance <ArrowIcon />
                                 </a>
                                 <a
@@ -277,294 +288,113 @@ export default function Welcome({ auth, canLogin }: Props) {
                         </div>
                     </section>
 
-                    <section
-                        className="activities-section section-shell"
-                        id="activities"
-                        aria-labelledby="activities-title"
-                    >
-                        <div className="section-heading">
-                            <div>
-                                <span className="section-eyebrow">
-                                    LEARN AND TAKE PART
-                                </span>
-                                <h2 id="activities-title">Activities</h2>
-                                <p>
-                                    Explore our initiatives, events, and
-                                    activities promoting responsible viewing
-                                    across the Philippines.
-                                </p>
-                            </div>
-                            <a
-                                className="outline-link"
-                                href="https://www.facebook.com/MTRCBgov"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                See All Activities <ArrowIcon />
-                            </a>
+                    <section className="home-spotlight-section section-shell" aria-labelledby="home-spotlight-title">
+                        <div className="home-section-heading">
+                            <span className="section-eyebrow">LEARN · JOIN · SHARE</span>
+                            <h2 id="home-spotlight-title">Explore Responsableng Panonood activities.</h2>
+                            <p>Choose a playlist to preview its focus, then explore the latest videos.</p>
                         </div>
-                        <div className="activity-grid">
-                            <article className="activity-card activity-card-featured">
-                                <a
-                                    className="activity-visual activity-visual-protect"
-                                    href={`https://www.youtube.com/watch?v=${protectVideo}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    aria-label="Watch the MTRCB PROTECT campaign"
-                                >
-                                    <img
-                                        src={`https://i.ytimg.com/vi/${protectVideo}/hqdefault.jpg`}
-                                        alt="MTRCB PROTECT campaign video thumbnail"
-                                        loading="lazy"
-                                    />
-                                    <span className="visual-overline">
-                                        OFFICIAL MTRCB VIDEO
-                                    </span>
-                                    <span className="visual-caption">
-                                        Guidance for every family.
-                                    </span>
-                                </a>
-                                <div className="activity-info">
-                                    <span className="activity-type">
-                                        FEATURED INITIATIVE
-                                    </span>
-                                    <h3>RP PROTECT Campaign</h3>
-                                    <p>
-                                        Practical reminders for parents and
-                                        caregivers as they guide their family’s
-                                        viewing.
-                                    </p>
-                                    <a
-                                        href={`https://www.youtube.com/watch?v=${protectVideo}`}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="read-more"
+                        <div className="home-activities-explorer">
+                            <div className="home-activity-tabs" role="tablist" aria-label="Activity categories">
+                                {homeActivityCategories.map((category, index) => (
+                                    <button
+                                        key={category.name}
+                                        id={`home-activity-tab-${index}`}
+                                        className={`home-activity-tab${activeActivity === index ? " is-active" : ""}`}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={activeActivity === index}
+                                        aria-controls="home-activity-panel"
+                                        onClick={() => setActiveActivity(index)}
                                     >
-                                        Read More <ArrowIcon />
-                                    </a>
-                                </div>
-                            </article>
-                            <article className="activity-card">
-                                <a
-                                    className="activity-visual activity-visual-ratings"
-                                    href="https://mtrcb.gov.ph"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    aria-label="Visit MTRCB for content classification information"
-                                >
-                                    <span className="visual-overline">
-                                        CONTENT GUIDANCE
-                                    </span>
-                                    <span className="rating-stamp">
-                                        G<span>PG</span>
-                                    </span>
-                                    <span className="visual-caption">
-                                        Understand the classification guide
-                                    </span>
-                                </a>
-                                <div className="activity-info">
-                                    <span className="activity-type">
-                                        WATCH WITH AWARENESS
-                                    </span>
-                                    <h3>Understand the ratings</h3>
-                                    <p>
-                                        Use movie and television classifications
-                                        as a guide when choosing what to watch.
-                                    </p>
-                                    <a
-                                        href="https://mtrcb.gov.ph"
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="read-more"
-                                    >
-                                        Read More <ArrowIcon />
-                                    </a>
-                                </div>
-                            </article>
-                            <article className="activity-card">
-                                <a
-                                    className="activity-visual activity-visual-family"
-                                    href="#parental"
-                                    aria-label="Explore parent and caregiver guidance"
-                                >
-                                    <span className="visual-overline">
-                                        FAMILY VIEWING GUIDE
-                                    </span>
-                                    <span className="family-illustration">
-                                        <i />
-                                        <i />
-                                        <i />
-                                    </span>
-                                    <span className="visual-caption">
-                                        Make viewing time meaningful.
-                                    </span>
-                                </a>
-                                <div className="activity-info">
-                                    <span className="activity-type">
-                                        PARENT GUIDANCE
-                                    </span>
-                                    <h3>Watch and talk together</h3>
-                                    <p>
-                                        Make co-viewing an opportunity for open
-                                        conversations and shared understanding.
-                                    </p>
-                                    <a href="#parental" className="read-more">
-                                        Read More <ArrowIcon />
-                                    </a>
-                                </div>
-                            </article>
-                        </div>
-                    </section>
-
-                    <section
-                        className="discover-section"
-                        id="discover"
-                        aria-labelledby="discover-title"
-                    >
-                        <div className="discover-layout section-shell">
-                            <div className="discover-visual" aria-hidden="true">
-                                <div className="discover-orbit orbit-a" />
-                                <div className="discover-orbit orbit-b" />
-                                <div className="discover-screen">
-                                    <span className="screen-topline">
-                                        <i /> FAMILY VIEWING GUIDE
-                                    </span>
-                                    <div className="screen-picture">
-                                        <span>PG</span>
-                                        <i />
-                                        <b />
-                                    </div>
-                                    <div className="screen-controls">
-                                        <span />
-                                        <span />
-                                        <span />
-                                        <span />
-                                    </div>
-                                    <small>WATCH. CHOOSE. TALK.</small>
-                                </div>
-                                <span className="visual-note note-top">
-                                    CHOOSE WITH CARE <b>01</b>
-                                </span>
-                                <span className="visual-note note-bottom">
-                                    GUIDE WITH AWARENESS <b>02</b>
-                                </span>
+                                        <span>0{index + 1}</span>{category.name}
+                                    </button>
+                                ))}
                             </div>
-                            <div className="discover-copy">
-                                <span className="section-eyebrow">
-                                    A GUIDE FOR EVERY VIEWER
-                                </span>
-                                <h2 id="discover-title">
-                                    What is <span>Responsableng Panonood?</span>
-                                </h2>
-                                <p className="discover-lede">
-                                    An MTRCB advocacy that helps families make
-                                    informed and responsible choices about what
-                                    they watch.
-                                </p>
-                                <p>
-                                    With the right guidance, we can better
-                                    understand content classifications, make
-                                    thoughtful viewing choices, and start
-                                    meaningful conversations about media.
-                                </p>
-                                <div className="discover-points" id="resources">
-                                    <div>
-                                        <span className="point-check">✓</span>
-                                        <span>
-                                            Understand movie and television
-                                            classifications
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span className="point-check">✓</span>
-                                        <span>
-                                            Choose age-appropriate content
-                                            thoughtfully
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span className="point-check">✓</span>
-                                        <span>
-                                            Build media awareness across the
-                                            family
-                                        </span>
-                                    </div>
+                            <div className="home-activity-panel" id="home-activity-panel" role="tabpanel" aria-labelledby={`home-activity-tab-${activeActivity}`}>
+                                <span className="home-activity-number">0{activeActivity + 1}</span>
+                                <div>
+                                    <span className="section-eyebrow">{homeActivityCategories[activeActivity].subtitle}</span>
+                                    <h3>{homeActivityCategories[activeActivity].name}</h3>
+                                    <p>{homeActivityCategories[activeActivity].detail}</p>
+                                    <a className="home-summary-link" href={`https://www.youtube.com/@MTRCBgov/search?query=${encodeURIComponent(homeActivityCategories[activeActivity].name)}`} target="_blank" rel="noreferrer">Explore this playlist <ArrowIcon /></a>
                                 </div>
-                                <a
-                                    className="button button-primary"
-                                    href="#parental"
-                                >
-                                    Discover RP <ArrowIcon />
-                                </a>
-                                <div className="parental-inline" id="parental">
-                                    <div>
-                                        <span className="section-eyebrow">
-                                            FOR PARENTS AND CAREGIVERS
-                                        </span>
-                                        <strong>
-                                            Guidance is a family’s best tool.
-                                        </strong>
-                                        <p>
-                                            Help children build more thoughtful
-                                            viewing habits through shared
-                                            guidance.
-                                        </p>
-                                    </div>
-                                    <a
-                                        href={`https://www.youtube.com/watch?v=${protectVideo}`}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        aria-label="Watch the PROTECT campaign"
-                                    >
-                                        <ArrowIcon />
-                                    </a>
-                                </div>
+                            </div>
+                            <div className="home-activities-footer">
+                                <span>Six ways to learn, connect, and take part.</span>
+                                <Link className="home-summary-link" href="/activities">View all activities <ArrowIcon /></Link>
                             </div>
                         </div>
                     </section>
 
-                    <section
-                        className="partners-section section-shell"
-                        id="partners"
-                        aria-labelledby="partners-title"
-                    >
-                        <div className="partners-heading">
-                            <span className="section-eyebrow">
-                                A SHARED COMMITMENT
-                            </span>
-                            <h2 id="partners-title">Our Partners</h2>
-                            <p>
-                                Working together to promote responsible viewing
-                                and media awareness.
-                            </p>
-                        </div>
-                        <div className="partners-panel">
-                            <div className="partners-symbol" aria-hidden="true">
-                                <span />
-                                <span />
-                                <span />
+                    <section className="home-protect-section" aria-labelledby="home-protect-title">
+                        <div className="section-shell home-protect-layout">
+                            <div className="home-protect-copy">
+                                <span className="section-eyebrow">A QUICK GUIDE FOR FAMILIES</span>
+                                <h2 id="home-protect-title">Discover RP PROTECT</h2>
+                                <p>Seven practical reminders for more thoughtful family viewing.</p>
+                                <Link className="home-summary-link" href="/discover">View the PROTECT tips <ArrowIcon /></Link>
                             </div>
-                            <div>
-                                <strong>
-                                    Join the responsible viewing community
-                                </strong>
-                                <p>
-                                    Parents, educators, and communities all have
-                                    a role in helping Filipino families make
-                                    informed viewing choices.
-                                </p>
+                            <div className="home-protect-letters" aria-label="P R O T E C T">
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/P%20BLOCK.jpg" alt="P" loading="lazy" />
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/R%20BLOCK.jpg" alt="R" loading="lazy" />
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/O%20BLOCK.jpg" alt="O" loading="lazy" />
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/T%20GREEN%20BLOCK.jpg" alt="T" loading="lazy" />
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/E%20BLOCK.jpg" alt="E" loading="lazy" />
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/C%20BLOCK.jpg" alt="C" loading="lazy" />
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/T%20YELLOW%20BLOCK.jpg" alt="T" loading="lazy" />
                             </div>
-                            <a
-                                href="https://mtrcb.gov.ph"
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label="Visit the official MTRCB website"
-                            >
-                                <ArrowIcon />
-                            </a>
                         </div>
                     </section>
-                </main>
+
+                    <section className="home-page-section section-shell" aria-labelledby="home-resources-title">
+                        <div className="home-page-intro">
+                            <span className="section-eyebrow">TOOLS FOR RESPONSIBLE VIEWING</span>
+                            <h2 id="home-resources-title">Resources</h2>
+                            <p>Find useful links, official channels, and materials in one place.</p>
+                        </div>
+                        <Link className="home-more-card" href="/resources">
+                            <span className="home-card-kicker">LINKS AND GUIDES</span>
+                            <div className="home-resource-mark" aria-hidden="true">RP</div>
+                            <span className="home-summary-link">Browse resources <ArrowIcon /></span>
+                        </Link>
+                    </section>
+
+                    <section className="home-parental-section" aria-labelledby="home-parental-title">
+                        <div className="home-parental-content">
+                            <div className="home-page-intro">
+                                <span className="section-eyebrow">FOR PARENTS AND CAREGIVERS</span>
+                                <h2 id="home-parental-title">Parental Controls</h2>
+                                <p>Use movie and television ratings to guide what children watch.</p>
+                            </div>
+                            <Link className="home-parental-card" href="/parental-guidance">
+                                <span className="home-card-kicker">KNOW WHAT THEY WATCH</span>
+                                <div className="home-rating-preview" aria-hidden="true">
+                                    <img src="/images/Ratings%20Pictogram/Movie/PG.png" alt="" loading="lazy" />
+                                    <img src="/images/Ratings%20Pictogram/Television/SPG%20WITH%20DESCRIPTORS.png" alt="" loading="lazy" />
+                                </div>
+                                <span className="home-parental-card-title">Movie and TV ratings</span>
+                                <span className="home-parental-card-copy">Check classifications and content descriptors, then choose what works for your family.</span>
+                                <span className="home-summary-link">Explore parental controls <ArrowIcon /></span>
+                            </Link>
+                        </div>
+                    </section>
+
+                    <section className="home-page-section section-shell" aria-labelledby="home-partners-title">
+                        <div className="home-page-intro">
+                            <span className="section-eyebrow">A SHARED COMMITMENT</span>
+                            <h2 id="home-partners-title">Partners</h2>
+                            <p>Responsible viewing grows stronger with the support of our partners and communities.</p>
+                        </div>
+                        <Link className="home-more-card" href="/partners">
+                            <span className="home-card-kicker">CAMPAIGN IDENTITIES</span>
+                            <div className="home-partner-preview" aria-hidden="true">
+                                <img src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png" alt="" loading="lazy" />
+                                <img src="/images/Logos/PROTECT/PROTECT%20RP%20BLUE%20TEXT.png" alt="" loading="lazy" />
+                            </div>
+                            <span className="home-summary-link">Meet our partners <ArrowIcon /></span>
+                        </Link>
+                    </section></main>
 
                 <PortalFooter />
             </div>

@@ -250,7 +250,7 @@ function RatingsGroup({
 function ParentalPage() {
     return (
         <>
-            <PageHero eyebrow="A GUIDE FOR PARENTS AND CAREGIVERS" title="Parental Guidance" description="Use MTRCB classifications as a starting point when choosing age-appropriate movies and television programs." />
+            <PageHero eyebrow="TOOLS FOR PARENTS AND CAREGIVERS" title="Parental Controls" description="Use MTRCB classifications and content descriptors to guide children’s viewing choices across movies and television programs." />
             <section className="portal-section section-shell rating-guidance">
                 <RatingsGroup id="movie-ratings" title="Movie ratings" description="Check the classification before watching a film together." ratings={movieRatings} folder="Movie" />
                 <RatingsGroup id="tv-ratings" title="Television ratings" description="Look at the TV rating and, for SPG, read the content descriptors shown with the program." ratings={televisionRatings} folder="Television" />
@@ -325,7 +325,7 @@ const pageMeta: Record<PageKey, { title: string; active: string; content: () => 
     activities: { title: "Activities", active: "activities", content: ActivitiesPage },
     discover: { title: "Discover RP", active: "discover", content: DiscoverPage },
     resources: { title: "Resources", active: "resources", content: ResourcesPage },
-    parental: { title: "Parental Guidance", active: "parental", content: ParentalPage },
+    parental: { title: "Parental Controls", active: "parental", content: ParentalPage },
     partners: { title: "Partners", active: "partners", content: PartnersPage },
 };
 
