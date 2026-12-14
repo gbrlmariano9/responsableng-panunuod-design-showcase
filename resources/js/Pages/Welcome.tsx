@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
+import { SocialIcon } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
 
 type Props = PageProps<{ canLogin: boolean }>;
@@ -609,17 +610,21 @@ export default function Welcome({ auth, canLogin }: Props) {
                             <h2>Official Channels</h2>
                             <div>
                                 <a
+                                    className="footer-social-link"
                                     href="https://www.facebook.com/MTRCBgov"
                                     target="_blank"
                                     rel="noreferrer"
                                 >
+                                    <SocialIcon network="facebook" />
                                     MTRCB on Facebook <span>↗</span>
                                 </a>
                                 <a
+                                    className="footer-social-link"
                                     href="https://www.youtube.com/@MTRCBgov"
                                     target="_blank"
                                     rel="noreferrer"
                                 >
+                                    <SocialIcon network="youtube" />
                                     MTRCB on YouTube <span>↗</span>
                                 </a>
                                 <a

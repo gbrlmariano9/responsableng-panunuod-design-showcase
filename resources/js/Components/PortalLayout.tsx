@@ -10,6 +10,18 @@ export const portalNavigation = [
     { label: "Partners", href: "/partners", id: "partners" },
 ];
 
+export function SocialIcon({ network }: { network: "facebook" | "youtube" }) {
+    return network === "facebook" ? (
+        <svg className="footer-social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7V13h2.7v8h3.1z" />
+        </svg>
+    ) : (
+        <svg className="footer-social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+        </svg>
+    );
+}
+
 export function PortalLayout({
     title,
     active,
@@ -131,10 +143,12 @@ export function PortalLayout({
                                 <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
                                     MTRCB official website ↗
                                 </a>
-                                <a href="https://www.facebook.com/MTRCBgov" target="_blank" rel="noreferrer">
+                                <a className="footer-social-link" href="https://www.facebook.com/MTRCBgov" target="_blank" rel="noreferrer">
+                                    <SocialIcon network="facebook" />
                                     MTRCB on Facebook ↗
                                 </a>
-                                <a href="https://www.youtube.com/@MTRCBgov" target="_blank" rel="noreferrer">
+                                <a className="footer-social-link" href="https://www.youtube.com/@MTRCBgov" target="_blank" rel="noreferrer">
+                                    <SocialIcon network="youtube" />
                                     MTRCB on YouTube ↗
                                 </a>
                             </div>

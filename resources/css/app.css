@@ -272,6 +272,8 @@ a { color: inherit; }
 .footer-column>div { display: flex; flex-direction: column; gap: 10px; }
 .footer-column a { width: fit-content; color: #c0cdd5; font-size: 9px; text-decoration: none; transition: color .15s; }
 .footer-column a:hover { color: #a9d7e9; }.footer-column a span { color: #8dbed1; }
+.footer-column a.footer-social-link { display: inline-flex; align-items: center; gap: 8px; }
+.footer-social-icon { width: 15px; height: 15px; flex: 0 0 15px; color: #91cfe4; }
 .footer-agency { align-self: start; justify-self: end; text-align: center; }
 .footer-agency .mtrcb-logo { width: 112px; margin-bottom: 8px; }
 .footer-agency .portal-footer-logo { background: transparent; }
