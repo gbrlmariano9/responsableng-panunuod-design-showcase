@@ -109,20 +109,29 @@ export default function Welcome({ auth, canLogin }: Props) {
                 />
             </Head>
             <div className="rp-site">
-                <div className="gov-strip">
-                    <span className="gov-accent" aria-hidden="true" />
-                    <span>Republic of the Philippines</span>
-                    <span className="gov-divider">/</span>
-                    <span>
-                        Movie and Television Review and Classification Board
-                    </span>
+                <div className="gov-masthead">
                     <a
+                        className="gov-mtrcb-mark"
                         href="https://mtrcb.gov.ph"
                         target="_blank"
                         rel="noreferrer"
+                        aria-label="Visit the official MTRCB website"
                     >
-                        Official MTRCB website <ArrowIcon />
+                        <img
+                            src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png"
+                            alt="MTRCB"
+                        />
                     </a>
+                    <div className="gov-agency-name">
+                        <span>Republic of the Philippines</span>
+                        <strong>Movie and Television Review</strong>
+                        <strong>and Classification Board</strong>
+                    </div>
+                    <img
+                        className="gov-bagong-pilipinas"
+                        src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png"
+                        alt="Bagong Pilipinas"
+                    />
                 </div>
                 <header className="rp-header">
                     <a
