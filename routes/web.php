@@ -13,6 +13,12 @@ Route::get('/', function () {
     ]);
 });
 
+Route::get('/activities', fn () => Inertia::render('PortalPage', ['page' => 'activities']))->name('activities');
+Route::get('/discover', fn () => Inertia::render('PortalPage', ['page' => 'discover']))->name('discover');
+Route::get('/resources', fn () => Inertia::render('PortalPage', ['page' => 'resources']))->name('resources');
+Route::get('/parental-guidance', fn () => Inertia::render('PortalPage', ['page' => 'parental']))->name('parental-guidance');
+Route::get('/partners', fn () => Inertia::render('PortalPage', ['page' => 'partners']))->name('partners');
+
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');

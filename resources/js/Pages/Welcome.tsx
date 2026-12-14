@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
 import { PageProps } from "@/types";
 
@@ -9,12 +9,12 @@ const mtrcbLogo =
 const protectVideo = "nQDe50L2Jhw";
 
 const navigation = [
-    { label: "Home", href: "#home", id: "home" },
-    { label: "Activities", href: "#activities", id: "activities" },
-    { label: "Discover RP", href: "#discover", id: "discover" },
-    { label: "Resources", href: "#resources", id: "resources" },
-    { label: "Parent Guidance", href: "#parental", id: "parental" },
-    { label: "Partners", href: "#partners", id: "partners" },
+    { label: "Home", href: "/", id: "home" },
+    { label: "Activities", href: "/activities", id: "activities" },
+    { label: "Discover RP", href: "/discover", id: "discover" },
+    { label: "Resources", href: "/resources", id: "resources" },
+    { label: "Parental Guidance", href: "/parental-guidance", id: "parental" },
+    { label: "Partners", href: "/partners", id: "partners" },
 ];
 
 function ArrowIcon() {
@@ -35,8 +35,7 @@ function RPWordmark({ light = false }: { light?: boolean }) {
     return (
         <span className={`rp-wordmark${light ? " rp-wordmark-light" : ""}`}>
             <span className="rp-wordmark-text">
-                <strong>RESPONSABLENG</strong>
-                <small>PANONOOD</small>
+                <strong>Responsableng Panonood</strong>
             </span>
         </span>
     );
@@ -62,7 +61,6 @@ export default function Welcome({ auth, canLogin }: Props) {
             typeof window !== "undefined" &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
-    const [activeSection, setActiveSection] = useState("home");
 
     const playCampaignVideo = () => {
         setVideoOpen(true);
@@ -71,25 +69,6 @@ export default function Welcome({ auth, canLogin }: Props) {
             "https://www.youtube-nocookie.com",
         );
     };
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries
-                    .filter((entry) => entry.isIntersecting)
-                    .sort(
-                        (a, b) => b.intersectionRatio - a.intersectionRatio,
-                    )[0];
-                if (visible) setActiveSection(visible.target.id);
-            },
-            { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.2, 0.5] },
-        );
-        navigation.forEach(({ id }) => {
-            const section = document.getElementById(id);
-            if (section) observer.observe(section);
-        });
-        return () => observer.disconnect();
-    }, []);
 
     const closeMenu = () => setMenuOpen(false);
 
@@ -164,23 +143,15 @@ export default function Welcome({ auth, canLogin }: Props) {
                     >
                         <div className="rp-nav-links">
                             {navigation.map((item) => (
-                                <a
+                                <Link
                                     key={item.id}
-                                    className={
-                                        activeSection === item.id
-                                            ? "active"
-                                            : ""
-                                    }
+                                    className={item.id === "home" ? "active" : ""}
                                     href={item.href}
-                                    aria-current={
-                                        activeSection === item.id
-                                            ? "location"
-                                            : undefined
-                                    }
+                                    aria-current={item.id === "home" ? "page" : undefined}
                                     onClick={closeMenu}
                                 >
                                     {item.label}
-                                </a>
+                                </Link>
                             ))}
                         </div>
                         <div className="rp-nav-account">
@@ -629,11 +600,9 @@ export default function Welcome({ auth, canLogin }: Props) {
                         <div className="footer-column">
                             <h2>Quick Links</h2>
                             <div>
-                                <a href="#home">Home</a>
-                                <a href="#discover">Discover RP</a>
-                                <a href="#activities">Activities</a>
-                                <a href="#parental">Parent Guidance</a>
-                                <a href="#resources">Resources</a>
+                                {navigation.map((item) => (
+                                    <Link key={item.id} href={item.href}>{item.label}</Link>
+                                ))}
                             </div>
                         </div>
                         <div className="footer-column">

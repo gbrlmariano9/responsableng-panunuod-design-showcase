@@ -1,0 +1,340 @@
+import { useRef, useState } from "react";
+import { PageHero, PortalLayout } from "@/Components/PortalLayout";
+
+type PageKey = "activities" | "discover" | "resources" | "parental" | "partners";
+type Props = { page: PageKey };
+
+const protectLetters = [
+    { letter: "P", title: "Provide Guidance", image: "P BLOCK.jpg", full: "P.jpg", color: "blue" },
+    { letter: "R", title: "Regulate Screen Time", image: "R BLOCK.jpg", full: "r.jpg", color: "green" },
+    { letter: "O", title: "Observe Co-viewing", image: "O BLOCK.jpg", full: "o.jpg", color: "gold" },
+    { letter: "T", title: "Teach Media Literacy", image: "T GREEN BLOCK.jpg", full: "t.jpg", color: "teal" },
+    { letter: "E", title: "Educate", image: "E BLOCK.jpg", full: "e.jpg", color: "coral" },
+    { letter: "C", title: "Create a Family Media Plan", image: "C BLOCK.jpg", full: "c.jpg", color: "violet" },
+    { letter: "T", title: "Take the Lead", image: "T YELLOW BLOCK.jpg", full: "t(1).jpg", color: "navy" },
+];
+
+const activityCategories = [
+    { name: "RP", subtitle: "Responsableng Panonood", detail: "Campaign updates, public information, and responsible viewing stories." },
+    { name: "RP Seminars", subtitle: "Learn together", detail: "Seminars and learning sessions about media awareness and classification." },
+    { name: "RP Paggabay", subtitle: "Guidance for families", detail: "Practical guidance for parents, caregivers, and young viewers." },
+    { name: "RP Pulong", subtitle: "Conversations", detail: "Dialogues and community conversations around responsible viewing." },
+    { name: "RP Paglikha", subtitle: "Creative advocacy", detail: "Creative work that brings responsible viewing messages to life." },
+    { name: "RP Global", subtitle: "A wider perspective", detail: "Responsible viewing conversations and initiatives with a wider reach." },
+];
+
+const resourceLinks = [
+    { title: "MTRCB Official Website", detail: "Visit the MTRCB website for agency information and official updates.", href: "https://mtrcb.gov.ph", kind: "MTRCB" },
+    { title: "Movie Ratings", detail: "Review the movie classification pictograms and their age guidance.", href: "/parental-guidance#movie-ratings", kind: "FILM" },
+    { title: "Television Ratings", detail: "Explore television ratings and the SPG content descriptors.", href: "/parental-guidance#tv-ratings", kind: "TV" },
+    { title: "PROTECT Campaign", detail: "Watch the MTRCB PROTECT campaign video for parents and caregivers.", href: "https://www.youtube.com/watch?v=nQDe50L2Jhw", kind: "WATCH" },
+    { title: "MTRCB on YouTube", detail: "Browse video updates and advocacy content on the official channel.", href: "https://www.youtube.com/@MTRCBgov", kind: "VIDEO" },
+    { title: "MTRCB on Facebook", detail: "Follow the official MTRCB page for announcements and updates.", href: "https://www.facebook.com/MTRCBgov", kind: "SOCIAL" },
+];
+
+const movieRatings = [
+    ["G", "G.png", "General Audiences"],
+    ["PG", "PG.png", "Parental Guidance"],
+    ["R-13", "R-13.png", "Restricted to ages 13 and above"],
+    ["R-16", "R-16.png", "Restricted to ages 16 and above"],
+    ["R-18", "R-18.png", "Restricted to ages 18 and above"],
+];
+const televisionRatings = [
+    ["G", "G.png", "General Audiences"],
+    ["PG", "PG.png", "Parental Guidance"],
+    ["SPG", "SPG WITH DESCRIPTORS.png", "Strong Parental Guidance; check the content descriptors"],
+];
+
+function ActivitiesPage() {
+    return (
+        <>
+            <PageHero eyebrow="LEARN · JOIN · SHARE" title="Activities" description="Browse Responsableng Panonood initiatives, learning sessions, community conversations, and creative advocacy." />
+            <section className="portal-section section-shell">
+                <div className="portal-section-heading">
+                    <span className="section-eyebrow">EXPLORE BY CATEGORY</span>
+                    <h2>RP playlists and stories</h2>
+                    <p>Choose a category to explore related content on MTRCB’s official YouTube channel.</p>
+                </div>
+                <div className="activity-category-grid">
+                    {activityCategories.map((category, index) => (
+                        <a
+                            className="activity-category-card"
+                            href={`https://www.youtube.com/@MTRCBgov/search?query=${encodeURIComponent(category.name)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            key={category.name}
+                        >
+                            <span className="category-index">0{index + 1}</span>
+                            <span className="category-title">{category.name}</span>
+                            <strong>{category.subtitle}</strong>
+                            <p>{category.detail}</p>
+                            <span className="category-link">Explore videos ↗</span>
+                        </a>
+                    ))}
+                </div>
+            </section>
+            <section className="featured-video-section">
+                <div className="section-shell featured-video-layout">
+                    <div className="featured-video-copy">
+                        <span className="section-eyebrow">FEATURED CAMPAIGN VIDEO</span>
+                        <h2>Tara, Nood Tayo!</h2>
+                        <p>Watch the MTRCB campaign video promoting responsible viewing and Filipino stories.</p>
+                        <a className="button button-primary" href="https://www.youtube.com/watch?v=yGWK91dUfv0" target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
+                    </div>
+                    <div className="featured-video-frame">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/yGWK91dUfv0?rel=0"
+                            title="Tara, Nood Tayo! — MTRCB campaign video"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allowFullScreen
+                        />
+                    </div>
+                </div>
+            </section>
+        </>
+    );
+}
+
+function DiscoverPage() {
+    const [selectedIndex, setSelectedIndex] = useState(0);
+    const letterButtons = useRef<Array<HTMLButtonElement | null>>([]);
+    const selected = protectLetters[selectedIndex];
+
+    const selectTip = (index: number, moveFocus = false) => {
+        const nextIndex = (index + protectLetters.length) % protectLetters.length;
+        setSelectedIndex(nextIndex);
+        if (moveFocus) letterButtons.current[nextIndex]?.focus();
+    };
+
+    return (
+        <>
+            <PageHero eyebrow="A PRACTICAL FAMILY VIEWING GUIDE" title="Discover RP PROTECT" description="Seven reminders to help families build thoughtful viewing habits and stronger media awareness." />
+            <section className="portal-section section-shell">
+                <div className="portal-section-heading">
+                    <span className="section-eyebrow">THE PROTECT GUIDE</span>
+                    <h2>Choose a letter. Explore its tip.</h2>
+                    <p>The full-size guide appears below. Choose another letter anytime to replace it.</p>
+                </div>
+                <div className="protect-letter-row" role="tablist" aria-label="Choose a PROTECT letter">
+                    {protectLetters.map((item, index) => (
+                        <button
+                            ref={(element) => { letterButtons.current[index] = element; }}
+                            className={`protect-letter-button protect-${item.color}${selectedIndex === index ? " is-selected" : ""}`}
+                            id={`protect-tab-${index}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={selectedIndex === index}
+                            aria-controls="protect-tip-panel"
+                            aria-label={`Show ${item.letter}: ${item.title}`}
+                            tabIndex={selectedIndex === index ? 0 : -1}
+                            key={`${item.letter}-${item.title}`}
+                            onClick={() => selectTip(index)}
+                            onKeyDown={(event) => {
+                                if (event.key === "ArrowRight") {
+                                    event.preventDefault();
+                                    selectTip(selectedIndex + 1, true);
+                                } else if (event.key === "ArrowLeft") {
+                                    event.preventDefault();
+                                    selectTip(selectedIndex - 1, true);
+                                } else if (event.key === "Home") {
+                                    event.preventDefault();
+                                    selectTip(0, true);
+                                } else if (event.key === "End") {
+                                    event.preventDefault();
+                                    selectTip(protectLetters.length - 1, true);
+                                }
+                            }}
+                        >
+                            <img
+                                src={`/images/PROTECT/Stack%20up%20Blocks/Blocks/${encodeURIComponent(item.image)}`}
+                                alt=""
+                                aria-hidden="true"
+                            />
+                        </button>
+                    ))}
+                </div>
+                <article
+                    className={`protect-tip-panel protect-${selected.color}`}
+                    id="protect-tip-panel"
+                    role="tabpanel"
+                    aria-labelledby={`protect-tab-${selectedIndex}`}
+                    key={selectedIndex}
+                >
+                    <div className="protect-tip-heading" aria-live="polite">
+                        <span className="protect-tip-step">TIP {String(selectedIndex + 1).padStart(2, "0")} <i /> 07</span>
+                        <span className="protect-tip-letter" aria-hidden="true">{selected.letter}</span>
+                        <h3>{selected.title}</h3>
+                        <p>PROTECT family viewing guide</p>
+                    </div>
+                    <div className="protect-tip-image-wrap">
+                        <img
+                            className="protect-tip-image"
+                            src={`/images/PROTECT/Stack%20up%20Blocks/Full/${encodeURIComponent(selected.full)}`}
+                            alt={`${selected.title}: full-size PROTECT tip`}
+                        />
+                    </div>
+                </article>
+                <div className="protect-tip-controls">
+                    <button type="button" onClick={() => selectTip(selectedIndex - 1)} aria-label="Previous PROTECT tip">← <span>Previous</span></button>
+                    <div className="protect-progress" aria-label={`Tip ${selectedIndex + 1} of ${protectLetters.length}`}>
+                        <span style={{ width: `${((selectedIndex + 1) / protectLetters.length) * 100}%` }} />
+                    </div>
+                    <button type="button" onClick={() => selectTip(selectedIndex + 1)} aria-label="Next PROTECT tip"><span>Next</span> →</button>
+                </div>
+            </section>
+        </>
+    );
+}
+
+function ResourcesPage() {
+    return (
+        <>
+            <PageHero eyebrow="USEFUL LINKS AND GUIDES" title="Resources" description="Quick links to official MTRCB channels, campaign videos, and practical viewing guidance." />
+            <section className="portal-section section-shell">
+                <div className="resource-grid">
+                    {resourceLinks.map((resource) => {
+                        const external = resource.href.startsWith("http");
+                        return (
+                            <a className="resource-card" href={resource.href} key={resource.title} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                                <span className="resource-kind">{resource.kind}</span>
+                                <h2>{resource.title}</h2>
+                                <p>{resource.detail}</p>
+                                <span className="resource-open">Open resource <span aria-hidden="true">↗</span></span>
+                            </a>
+                        );
+                    })}
+                </div>
+                <div className="resource-note">
+                    <strong>Looking for something specific?</strong>
+                    <p>Start with the rating guides or browse the official MTRCB channels for current announcements and materials.</p>
+                </div>
+            </section>
+        </>
+    );
+}
+
+function RatingsGroup({
+    id,
+    title,
+    description,
+    ratings,
+    folder,
+}: {
+    id: string;
+    title: string;
+    description: string;
+    ratings: string[][];
+    folder: "Movie" | "Television";
+}) {
+    return (
+        <section className="ratings-group" id={id}>
+            <div className="portal-section-heading">
+                <span className="section-eyebrow">{folder === "Movie" ? "FOR FILMS" : "FOR TELEVISION"}</span>
+                <h2>{title}</h2>
+                <p>{description}</p>
+            </div>
+            <div className="ratings-grid">
+                {ratings.map(([label, file, meaning]) => (
+                    <article className="rating-card" key={label}>
+                        <img src={`/images/Ratings%20Pictogram/${folder}/${encodeURIComponent(file)}`} alt={`${folder} rating ${label}`} loading="lazy" />
+                        <h3>{label}</h3>
+                        <p>{meaning}</p>
+                    </article>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+function ParentalPage() {
+    return (
+        <>
+            <PageHero eyebrow="A GUIDE FOR PARENTS AND CAREGIVERS" title="Parental Guidance" description="Use MTRCB classifications as a starting point when choosing age-appropriate movies and television programs." />
+            <section className="portal-section section-shell rating-guidance">
+                <RatingsGroup id="movie-ratings" title="Movie ratings" description="Check the classification before watching a film together." ratings={movieRatings} folder="Movie" />
+                <RatingsGroup id="tv-ratings" title="Television ratings" description="Look at the TV rating and, for SPG, read the content descriptors shown with the program." ratings={televisionRatings} folder="Television" />
+                <aside className="ratings-disclaimer">
+                    <span className="disclaimer-mark" aria-hidden="true">i</span>
+                    <div>
+                        <strong>A note for parents and caregivers</strong>
+                        <p>These pictograms are general viewing guides. Always check the current classification and any content descriptors, and use your judgment about a child’s age, maturity, and needs. For the official classification of a specific title, consult MTRCB’s current information.</p>
+                    </div>
+                    <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">Visit MTRCB ↗</a>
+                </aside>
+            </section>
+        </>
+    );
+}
+
+function PartnersPage() {
+    return (
+        <>
+            <PageHero eyebrow="A SHARED COMMITMENT" title="Partners" description="Responsible viewing grows through the support of families, educators, communities, and public partners." />
+            <section className="portal-section section-shell">
+                <div className="portal-section-heading">
+                    <span className="section-eyebrow">CAMPAIGN AND GUIDANCE IDENTITIES</span>
+                    <h2>Working together for informed viewing</h2>
+                    <p>Official and campaign marks, alongside the communities that help bring responsible viewing conversations to life.</p>
+                </div>
+                <div className="partner-logo-grid">
+                    <a className="partner-logo-card" href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
+                        <img src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png" alt="MTRCB" loading="lazy" />
+                        <span>Campaign lead</span>
+                    </a>
+                    <div className="partner-logo-card partner-bp-card">
+                        <img src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png" alt="Bagong Pilipinas" loading="lazy" />
+                        <span>Bagong Pilipinas</span>
+                    </div>
+                    <div className="partner-logo-card">
+                        <img src="/images/Logos/PROTECT/PROTECT%20RP%20BLUE%20TEXT.png" alt="PROTECT RP" loading="lazy" />
+                        <span>PROTECT RP</span>
+                    </div>
+                    <div className="partner-logo-card">
+                        <img src="/images/Logos/Always%20Check%20Parent%20Protect/ACPPRP%20BLACK.png" alt="Always Check Parent Protect" loading="lazy" />
+                        <span>Always Check Parent Protect</span>
+                    </div>
+                </div>
+                <div className="partner-community-grid">
+                    {[
+                        ["01", "Families", "Parents and caregivers who guide viewing choices at home."],
+                        ["02", "Educators", "Teachers and schools who build media awareness with learners."],
+                        ["03", "Communities", "Local groups who make space for shared learning and conversation."],
+                        ["04", "Media partners", "Organizations that help bring responsible viewing messages to audiences."],
+                    ].map(([number, title, description]) => (
+                        <article className="partner-community-card" key={title}>
+                            <span>{number}</span>
+                            <h3>{title}</h3>
+                            <p>{description}</p>
+                        </article>
+                    ))}
+                </div>
+                <div className="partner-contact">
+                    <div>
+                        <span className="section-eyebrow">JOIN THE CONVERSATION</span>
+                        <h2>Help make responsible viewing part of everyday life.</h2>
+                    </div>
+                    <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer" className="button button-primary">Connect with MTRCB ↗</a>
+                </div>
+            </section>
+        </>
+    );
+}
+
+const pageMeta: Record<PageKey, { title: string; active: string; content: () => JSX.Element }> = {
+    activities: { title: "Activities", active: "activities", content: ActivitiesPage },
+    discover: { title: "Discover RP", active: "discover", content: DiscoverPage },
+    resources: { title: "Resources", active: "resources", content: ResourcesPage },
+    parental: { title: "Parental Guidance", active: "parental", content: ParentalPage },
+    partners: { title: "Partners", active: "partners", content: PartnersPage },
+};
+
+export default function PortalPage({ page }: Props) {
+    const config = pageMeta[page] ?? pageMeta.activities;
+    const Content = config.content;
+    return (
+        <PortalLayout title={config.title} active={config.active}>
+            <Content />
+        </PortalLayout>
+    );
+}

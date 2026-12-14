@@ -1,0 +1,180 @@
+import { ReactNode, useState } from "react";
+import { Head, Link } from "@inertiajs/react";
+
+export const portalNavigation = [
+    { label: "Home", href: "/", id: "home" },
+    { label: "Activities", href: "/activities", id: "activities" },
+    { label: "Discover RP", href: "/discover", id: "discover" },
+    { label: "Resources", href: "/resources", id: "resources" },
+    { label: "Parental Guidance", href: "/parental-guidance", id: "parental" },
+    { label: "Partners", href: "/partners", id: "partners" },
+];
+
+export function PortalLayout({
+    title,
+    active,
+    children,
+}: {
+    title: string;
+    active: string;
+    children: ReactNode;
+}) {
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    return (
+        <>
+            <Head title={`${title} | Responsableng Panonood`}>
+                <meta
+                    name="description"
+                    content={`${title} — MTRCB's Responsableng Panonood advocacy.`}
+                />
+            </Head>
+            <div className="rp-site">
+                <div className="gov-masthead">
+                    <a
+                        className="gov-mtrcb-mark"
+                        href="https://mtrcb.gov.ph"
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Visit the official MTRCB website"
+                    >
+                        <img
+                            src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png"
+                            alt="MTRCB"
+                        />
+                    </a>
+                    <div className="gov-agency-name">
+                        <span>Republic of the Philippines</span>
+                        <strong>Movie and Television Review</strong>
+                        <strong>and Classification Board</strong>
+                    </div>
+                    <img
+                        className="gov-bagong-pilipinas"
+                        src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png"
+                        alt="Bagong Pilipinas"
+                    />
+                </div>
+                <header className="rp-header">
+                    <Link
+                        className="rp-brand"
+                        href="/"
+                        aria-label="Responsableng Panonood, Home"
+                        onClick={() => setMenuOpen(false)}
+                    >
+                        <span className="rp-wordmark">
+                            <span className="rp-wordmark-text">
+                                <strong>Responsableng Panonood</strong>
+                            </span>
+                        </span>
+                    </Link>
+                    <button
+                        className={`mobile-menu-button${menuOpen ? " is-open" : ""}`}
+                        type="button"
+                        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+                        aria-expanded={menuOpen}
+                        aria-controls="primary-navigation"
+                        onClick={() => setMenuOpen(!menuOpen)}
+                    >
+                        <span />
+                        <span />
+                        <span />
+                    </button>
+                    <nav
+                        id="primary-navigation"
+                        className={`rp-nav${menuOpen ? " is-open" : ""}`}
+                        aria-label="Main navigation"
+                    >
+                        <div className="rp-nav-links">
+                            {portalNavigation.map((item) => (
+                                <Link
+                                    key={item.id}
+                                    className={active === item.id ? "active" : ""}
+                                    href={item.href}
+                                    aria-current={active === item.id ? "page" : undefined}
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    {item.label}
+                                </Link>
+                            ))}
+                        </div>
+                    </nav>
+                </header>
+                <main>{children}</main>
+                <footer className="rp-footer">
+                    <div className="footer-main section-shell">
+                        <div className="footer-about">
+                            <Link href="/" aria-label="Responsableng Panonood, Home">
+                                <span className="rp-wordmark rp-wordmark-light">
+                                    <span className="rp-wordmark-text">
+                                        <strong>Responsableng Panonood</strong>
+                                    </span>
+                                </span>
+                            </Link>
+                            <p>
+                                An MTRCB advocacy for informed and responsible
+                                viewing across Filipino families.
+                            </p>
+                        </div>
+                        <div className="footer-column">
+                            <h2>Explore</h2>
+                            <div>
+                                {portalNavigation.map((item) => (
+                                    <Link key={item.id} href={item.href}>
+                                        {item.label}
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                        <div className="footer-column">
+                            <h2>Official Channels</h2>
+                            <div>
+                                <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
+                                    MTRCB official website ↗
+                                </a>
+                                <a href="https://www.facebook.com/MTRCBgov" target="_blank" rel="noreferrer">
+                                    MTRCB on Facebook ↗
+                                </a>
+                                <a href="https://www.youtube.com/@MTRCBgov" target="_blank" rel="noreferrer">
+                                    MTRCB on YouTube ↗
+                                </a>
+                            </div>
+                        </div>
+                        <div className="footer-agency">
+                            <img
+                                className="mtrcb-logo portal-footer-logo"
+                                src="/images/Logos/MTRCB/MTRCB%20LOGO%20WHITE%20TEXT%20HIGH%20RES.png"
+                                alt="MTRCB"
+                            />
+                            <small>MOVIE AND TELEVISION REVIEW<br />AND CLASSIFICATION BOARD</small>
+                        </div>
+                    </div>
+                    <div className="footer-bottom section-shell">
+                        <span>© {new Date().getFullYear()} Movie and Television Review and Classification Board</span>
+                        <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">Official MTRCB Website ↗</a>
+                        <span>Republic of the Philippines</span>
+                    </div>
+                </footer>
+            </div>
+        </>
+    );
+}
+
+export function PageHero({
+    eyebrow,
+    title,
+    description,
+}: {
+    eyebrow: string;
+    title: string;
+    description: string;
+}) {
+    return (
+        <section className="content-hero">
+            <div className="section-shell content-hero-inner">
+                <span className="section-eyebrow">{eyebrow}</span>
+                <h1>{title}</h1>
+                <p>{description}</p>
+            </div>
+        </section>
+    );
+}
