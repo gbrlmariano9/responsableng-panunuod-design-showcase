@@ -10,10 +10,11 @@ const protectVideo = "nQDe50L2Jhw";
 
 const navigation = [
     { label: "Home", href: "#home", id: "home" },
-    { label: "Discover RP", href: "#discover", id: "discover" },
     { label: "Activities", href: "#activities", id: "activities" },
-    { label: "Parent Guidance", href: "#parental", id: "parental" },
+    { label: "Discover RP", href: "#discover", id: "discover" },
     { label: "Resources", href: "#resources", id: "resources" },
+    { label: "Parent Guidance", href: "#parental", id: "parental" },
+    { label: "Partners", href: "#partners", id: "partners" },
 ];
 
 function ArrowIcon() {

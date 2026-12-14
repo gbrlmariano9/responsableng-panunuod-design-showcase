@@ -35,6 +35,9 @@ a { color: inherit; }
 .rp-header { position: sticky; z-index: 20; top: 0; height: 78px; padding-inline: max(calc((100vw - 1180px) / 2), 32px); display: flex; align-items: center; justify-content: space-between; background: rgb(255 255 255 / 96%); border-bottom: 1px solid #e9eef0; box-shadow: 0 3px 12px rgb(20 43 67 / 3%); backdrop-filter: blur(14px); }
 .rp-brand { display: inline-flex; text-decoration: none; flex: 0 0 auto; }
 .rp-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--navy); }
+.rp-brand .rp-wordmark-text { gap: 4px; }
+.rp-brand .rp-wordmark-text strong { font-size: 14px; font-weight: 800; letter-spacing: .045em; }
+.rp-brand .rp-wordmark-text small { width: fit-content; padding: 3px 6px; border-radius: 2px; color: white; background: var(--blue); font-size: 9px; font-weight: 800; letter-spacing: .2em; }
 .rp-wordmark-seal { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid var(--blue); border-radius: 50%; color: var(--blue); font: 700 12px/1 Figtree, sans-serif; letter-spacing: -.04em; }
 .rp-wordmark-text { display: flex; flex-direction: column; gap: 2px; font-size: 10px; line-height: 1.1; letter-spacing: .105em; }
 .rp-wordmark-text strong { font-size: 11px; letter-spacing: .075em; }
@@ -220,6 +223,8 @@ a { color: inherit; }
     .gov-agency-name span { margin-bottom: 2px; font-size: clamp(6px, 1.65vw, 9px); letter-spacing: .07em; }
     .gov-agency-name strong { font-size: clamp(9px, 2.5vw, 14px); letter-spacing: 0; }
     .rp-header { height: 66px; padding-inline: 20px; }
+    .rp-brand .rp-wordmark-text strong { font-size: 12px; }
+    .rp-brand .rp-wordmark-text small { padding: 2px 5px; font-size: 8px; }
     .rp-wordmark-seal { width: 35px; height: 35px; font-size: 10px; }
     .rp-wordmark-text strong { font-size: 9px; }.rp-wordmark-text small { font-size: 8px; }
     .mobile-menu-button { width: 40px; height: 40px; padding: 10px; border: 1px solid #dce6e9; background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; }
