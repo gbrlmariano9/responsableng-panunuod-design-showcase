@@ -233,21 +233,17 @@ export default function Welcome({ auth, canLogin }: Props) {
                                     PROTECT
                                 </div>
                                 <h1 id="hero-title">
-                                    Protecting every Filipino through{" "}
-                                    <span>responsible viewing.</span>
+                                    Watch with <span>care.</span>
                                 </h1>
                                 <p className="hero-lede">
-                                    Discover how responsible media consumption
-                                    helps create a safer and more informed
-                                    viewing environment for every Filipino
-                                    family.
+                                    Responsableng Panonood for every Filipino family.
                                 </p>
                                 <div className="hero-buttons">
                                     <a
-                                        href="#discover"
+                                        href="/discover"
                                         className="button button-primary"
                                     >
-                                        Discover Responsableng Panonood{" "}
+                                        Explore PROTECT{" "}
                                         <ArrowIcon />
                                     </a>
                                     <a
