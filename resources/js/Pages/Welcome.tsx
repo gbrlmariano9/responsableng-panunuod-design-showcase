@@ -1,12 +1,10 @@
 import { useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
-import { SocialIcon } from "@/Components/PortalLayout";
+import { PortalFooter } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
 
 type Props = PageProps<{ canLogin: boolean }>;
 
-const mtrcbLogo =
-    "https://upload.wikimedia.org/wikipedia/commons/1/1e/Movie_and_Television_Review_and_Classification_Board_%28MTRCB%29.svg";
 const protectVideo = "nQDe50L2Jhw";
 
 const navigation = [
@@ -32,24 +30,13 @@ function ArrowIcon() {
     );
 }
 
-function RPWordmark({ light = false }: { light?: boolean }) {
+function RPWordmark() {
     return (
-        <span className={`rp-wordmark${light ? " rp-wordmark-light" : ""}`}>
+        <span className="rp-wordmark">
             <span className="rp-wordmark-text">
                 <strong>Responsableng Panonood</strong>
             </span>
         </span>
-    );
-}
-
-function MTRCBLogo({ className = "" }: { className?: string }) {
-    return (
-        <img
-            className={`mtrcb-logo ${className}`}
-            src={mtrcbLogo}
-            alt="Movie and Television Review and Classification Board (MTRCB)"
-            loading="lazy"
-        />
     );
 }
 
@@ -579,83 +566,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                     </section>
                 </main>
 
-                <footer className="rp-footer">
-                    <div className="footer-main section-shell">
-                        <div className="footer-about">
-                            <a
-                                href="#home"
-                                aria-label="Responsableng Panonood, Home"
-                            >
-                                <RPWordmark light />
-                            </a>
-                            <MTRCBLogo className="footer-mtrcb-logo" />
-                            <p>
-                                An MTRCB advocacy for more informed and
-                                responsible viewing across Filipino families.
-                            </p>
-                        </div>
-                        <div className="footer-column">
-                            <h2>Quick Links</h2>
-                            <div>
-                                {navigation.map((item) => (
-                                    <Link key={item.id} href={item.href}>{item.label}</Link>
-                                ))}
-                            </div>
-                        </div>
-                        <div className="footer-column">
-                            <h2>Official Channels</h2>
-                            <div>
-                                <a
-                                    className="footer-social-link"
-                                    href="https://www.facebook.com/MTRCBgov"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    <SocialIcon network="facebook" />
-                                    MTRCB on Facebook <span>↗</span>
-                                </a>
-                                <a
-                                    className="footer-social-link"
-                                    href="https://www.youtube.com/@MTRCBgov"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    <SocialIcon network="youtube" />
-                                    MTRCB on YouTube <span>↗</span>
-                                </a>
-                                <a
-                                    href="https://mtrcb.gov.ph"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    MTRCB official website <span>↗</span>
-                                </a>
-                            </div>
-                        </div>
-                        <div className="footer-agency">
-                            <MTRCBLogo />
-                            <small>
-                                MOVIE AND TELEVISION REVIEW
-                                <br />
-                                AND CLASSIFICATION BOARD
-                            </small>
-                        </div>
-                    </div>
-                    <div className="footer-bottom section-shell">
-                        <span>
-                            © {new Date().getFullYear()} Movie and Television
-                            Review and Classification Board
-                        </span>
-                        <a
-                            href="https://mtrcb.gov.ph"
-                            target="_blank"
-                            rel="noreferrer"
-                        >
-                            Official MTRCB Website <ArrowIcon />
-                        </a>
-                        <span>Republic of the Philippines</span>
-                    </div>
-                </footer>
+                <PortalFooter />
             </div>
         </>
     );

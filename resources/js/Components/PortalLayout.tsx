@@ -22,6 +22,76 @@ export function SocialIcon({ network }: { network: "facebook" | "youtube" }) {
     );
 }
 
+export function PortalFooter() {
+    return (
+        <footer className="rp-footer">
+            <div className="footer-main section-shell">
+                <div className="footer-about">
+                    <Link href="/" aria-label="Responsableng Panonood, Home">
+                        <span className="rp-wordmark rp-wordmark-light">
+                            <span className="rp-wordmark-text">
+                                <strong>Responsableng Panonood</strong>
+                            </span>
+                        </span>
+                    </Link>
+                    <img
+                        className="footer-mtrcb-logo"
+                        src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png"
+                        alt="MTRCB"
+                        loading="lazy"
+                    />
+                    <p>
+                        An MTRCB advocacy for more informed and responsible
+                        viewing across Filipino families.
+                    </p>
+                </div>
+                <div className="footer-column">
+                    <h2>Quick Links</h2>
+                    <div>
+                        {portalNavigation.map((item) => (
+                            <Link key={item.id} href={item.href}>
+                                {item.label}
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+                <div className="footer-column">
+                    <h2>Official Channels</h2>
+                    <div>
+                        <a className="footer-social-link" href="https://www.facebook.com/MTRCBgov" target="_blank" rel="noreferrer">
+                            <SocialIcon network="facebook" />
+                            MTRCB on Facebook <span>↗</span>
+                        </a>
+                        <a className="footer-social-link" href="https://www.youtube.com/@MTRCBgov" target="_blank" rel="noreferrer">
+                            <SocialIcon network="youtube" />
+                            MTRCB on YouTube <span>↗</span>
+                        </a>
+                        <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
+                            MTRCB official website <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+                <div className="footer-agency">
+                    <img
+                        className="mtrcb-logo portal-footer-logo"
+                        src="/images/Logos/MTRCB/MTRCB%20LOGO%20WHITE%20TEXT%20HIGH%20RES.png"
+                        alt="MTRCB"
+                        loading="lazy"
+                    />
+                    <small>MOVIE AND TELEVISION REVIEW<br />AND CLASSIFICATION BOARD</small>
+                </div>
+            </div>
+            <div className="footer-bottom section-shell">
+                <span>© {new Date().getFullYear()} Movie and Television Review and Classification Board</span>
+                <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
+                    Official MTRCB Website <span>↗</span>
+                </a>
+                <span>Republic of the Philippines</span>
+            </div>
+        </footer>
+    );
+}
+
 export function PortalLayout({
     title,
     active,
@@ -112,62 +182,7 @@ export function PortalLayout({
                     </nav>
                 </header>
                 <main>{children}</main>
-                <footer className="rp-footer">
-                    <div className="footer-main section-shell">
-                        <div className="footer-about">
-                            <Link href="/" aria-label="Responsableng Panonood, Home">
-                                <span className="rp-wordmark rp-wordmark-light">
-                                    <span className="rp-wordmark-text">
-                                        <strong>Responsableng Panonood</strong>
-                                    </span>
-                                </span>
-                            </Link>
-                            <p>
-                                An MTRCB advocacy for informed and responsible
-                                viewing across Filipino families.
-                            </p>
-                        </div>
-                        <div className="footer-column">
-                            <h2>Explore</h2>
-                            <div>
-                                {portalNavigation.map((item) => (
-                                    <Link key={item.id} href={item.href}>
-                                        {item.label}
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                        <div className="footer-column">
-                            <h2>Official Channels</h2>
-                            <div>
-                                <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
-                                    MTRCB official website ↗
-                                </a>
-                                <a className="footer-social-link" href="https://www.facebook.com/MTRCBgov" target="_blank" rel="noreferrer">
-                                    <SocialIcon network="facebook" />
-                                    MTRCB on Facebook ↗
-                                </a>
-                                <a className="footer-social-link" href="https://www.youtube.com/@MTRCBgov" target="_blank" rel="noreferrer">
-                                    <SocialIcon network="youtube" />
-                                    MTRCB on YouTube ↗
-                                </a>
-                            </div>
-                        </div>
-                        <div className="footer-agency">
-                            <img
-                                className="mtrcb-logo portal-footer-logo"
-                                src="/images/Logos/MTRCB/MTRCB%20LOGO%20WHITE%20TEXT%20HIGH%20RES.png"
-                                alt="MTRCB"
-                            />
-                            <small>MOVIE AND TELEVISION REVIEW<br />AND CLASSIFICATION BOARD</small>
-                        </div>
-                    </div>
-                    <div className="footer-bottom section-shell">
-                        <span>© {new Date().getFullYear()} Movie and Television Review and Classification Board</span>
-                        <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">Official MTRCB Website ↗</a>
-                        <span>Republic of the Philippines</span>
-                    </div>
-                </footer>
+                <PortalFooter />
             </div>
         </>
     );
