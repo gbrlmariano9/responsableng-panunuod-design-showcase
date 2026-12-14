@@ -46,6 +46,8 @@ const televisionRatings = [
 ];
 
 function ActivitiesPage() {
+    const [activeCategory, setActiveCategory] = useState(0);
+    const active = activityCategories[activeCategory];
     return (
         <>
             <PageHero eyebrow="LEARN · JOIN · SHARE" title="Activities" description="Browse Responsableng Panonood initiatives, learning sessions, community conversations, and creative advocacy." />
@@ -55,22 +57,28 @@ function ActivitiesPage() {
                     <h2>RP playlists and stories</h2>
                     <p>Choose a category to explore related content on MTRCB’s official YouTube channel.</p>
                 </div>
-                <div className="activity-category-grid">
+                <div className="activity-category-grid" role="tablist" aria-label="Activity playlists">
                     {activityCategories.map((category, index) => (
-                        <a
-                            className="activity-category-card"
-                            href={`https://www.youtube.com/@MTRCBgov/search?query=${encodeURIComponent(category.name)}`}
-                            target="_blank"
-                            rel="noreferrer"
+                        <button
+                            className={`activity-category-card${activeCategory === index ? " is-active" : ""}`}
+                            type="button"
+                            role="tab"
+                            aria-selected={activeCategory === index}
+                            aria-controls="activity-category-panel"
                             key={category.name}
+                            onClick={() => setActiveCategory(index)}
                         >
                             <span className="category-index">0{index + 1}</span>
                             <span className="category-title">{category.name}</span>
                             <strong>{category.subtitle}</strong>
                             <p>{category.detail}</p>
-                            <span className="category-link">Explore videos ↗</span>
-                        </a>
+                            <span className="category-link">{activeCategory === index ? "Selected · browse playlist ↗" : "Choose to preview →"}</span>
+                        </button>
                     ))}
+                </div>
+                <div className="activity-selection" id="activity-category-panel" role="tabpanel" aria-live="polite">
+                    <div><span className="section-eyebrow">NOW EXPLORING</span><h3>{active.name}</h3><p>{active.detail}</p></div>
+                    <a className="button button-nav" href={`https://www.youtube.com/@MTRCBgov/search?query=${encodeURIComponent(active.name)}`} target="_blank" rel="noreferrer">Browse playlist <span aria-hidden="true">↗</span></a>
                 </div>
             </section>
             <section className="featured-video-section">
@@ -188,12 +196,22 @@ function DiscoverPage() {
 }
 
 function ResourcesPage() {
+    const [query, setQuery] = useState("");
+    const filteredResources = resourceLinks.filter((resource) =>
+        `${resource.title} ${resource.detail} ${resource.kind}`.toLowerCase().includes(query.trim().toLowerCase()),
+    );
     return (
         <>
             <PageHero eyebrow="USEFUL LINKS AND GUIDES" title="Resources" description="Quick links to official MTRCB channels, campaign videos, and practical viewing guidance." />
             <section className="portal-section section-shell">
+                <div className="resource-search">
+                    <span aria-hidden="true">⌕</span>
+                    <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search official links and guides" aria-label="Search resources" />
+                    {query && <button type="button" onClick={() => setQuery("")}>Clear</button>}
+                </div>
+                <p className="resource-result-count" aria-live="polite">{filteredResources.length} {filteredResources.length === 1 ? "resource" : "resources"} available</p>
                 <div className="resource-grid">
-                    {resourceLinks.map((resource) => {
+                    {filteredResources.map((resource) => {
                         const external = resource.href.startsWith("http");
                         return (
                             <a className="resource-card" href={resource.href} key={resource.title} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
@@ -205,6 +223,7 @@ function ResourcesPage() {
                         );
                     })}
                 </div>
+                {filteredResources.length === 0 && <div className="resource-empty">No matching resources yet. Try “ratings”, “video”, or “MTRCB”.</div>}
                 <div className="resource-note">
                     <strong>Looking for something specific?</strong>
                     <p>Start with the rating guides or browse the official MTRCB channels for current announcements and materials.</p>

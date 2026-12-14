@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from "react";
+﻿import { useState } from "react";
 import { Head, Link } from "@inertiajs/react";
 import { PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
@@ -6,6 +6,7 @@ import { PageProps } from "@/types";
 type Props = PageProps<{ canLogin: boolean }>;
 
 const protectVideo = "nQDe50L2Jhw";
+const heroVideo = "/videos/%5Bfor%20website%5D%20MTRCB%20Umbrella%20AVP%20rev%209%20VER1%20BM.mp4";
 
 const navigation = [
     { label: "Home", href: "/", id: "home" },
@@ -53,22 +54,7 @@ export default function Welcome({ auth, canLogin }: Props) {
     useScrollReveal();
     const [menuOpen, setMenuOpen] = useState(false);
     const [activeActivity, setActiveActivity] = useState(0);
-    const [videoOpen, setVideoOpen] = useState(false);
-    const videoFrameRef = useRef<HTMLIFrameElement>(null);
-    const [reduceMotion] = useState(
-        () =>
-            typeof window !== "undefined" &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    );
-
-    const playCampaignVideo = () => {
-        setVideoOpen(true);
-        videoFrameRef.current?.contentWindow?.postMessage(
-            JSON.stringify({ event: "command", func: "playVideo", args: [] }),
-            "https://www.youtube-nocookie.com",
-        );
-    };
-
+    const [heroSoundOn, setHeroSoundOn] = useState(false);
     const closeMenu = () => setMenuOpen(false);
 
     return (
@@ -186,43 +172,36 @@ export default function Welcome({ auth, canLogin }: Props) {
                             className="hero-media"
                             aria-label="MTRCB PROTECT campaign film"
                         >
-                            <img
-                                className="hero-poster"
-                                src={`https://i.ytimg.com/vi/${protectVideo}/maxresdefault.jpg`}
-                                alt=""
-                                fetchPriority="high"
+                                                        <video
+                                className="hero-video-embed"
+                                src={heroVideo}
+                                title="MTRCB Umbrella advocacy video"
+                                aria-label="MTRCB Umbrella advocacy video"
+                                autoPlay
+                                muted={!heroSoundOn}
+                                loop
+                                playsInline
+                                preload="metadata"
                             />
-                            {(!reduceMotion || videoOpen) && (
-                                <iframe
-                                    ref={videoFrameRef}
-                                    className="hero-video-embed"
-                                    src={`https://www.youtube-nocookie.com/embed/${protectVideo}?autoplay=${reduceMotion && !videoOpen ? 0 : 1}&mute=1&loop=1&playlist=${protectVideo}&controls=1&playsinline=1&enablejsapi=1&rel=0&modestbranding=1`}
-                                    title="MTRCB PROTECT: Empowering Parents for Safe and Responsible Viewing"
-                                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                                    referrerPolicy="strict-origin-when-cross-origin"
-                                    allowFullScreen
-                                />
-                            )}
-                            {reduceMotion && !videoOpen && (
-                                <button
-                                    className="motion-play"
-                                    type="button"
-                                    onClick={playCampaignVideo}
-                                >
-                                    Play campaign video{" "}
-                                    <span aria-hidden="true">â–¶</span>
-                                </button>
-                            )}
+                            <button
+                                className="hero-sound-toggle"
+                                type="button"
+                                onClick={() => setHeroSoundOn((soundOn) => !soundOn)}
+                                aria-label={heroSoundOn ? "Mute hero video" : "Turn hero video sound on"}
+                                aria-pressed={heroSoundOn}
+                            >
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 10v4h4l5 4V6l-5 4H4Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                                    {heroSoundOn ? (
+                                        <path d="M16 9a5 5 0 0 1 0 6m2-9a8 8 0 0 1 0 12" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                                    ) : (
+                                        <path d="m17 9 5 6m0-6-5 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+                                    )}
+                                </svg>
+                                <span>{heroSoundOn ? "Sound on" : "Sound off"}</span>
+                            </button>
                         </div>
                         <div className="hero-grid section-shell">
-                            <button
-                                className="mobile-video-play"
-                                type="button"
-                                onClick={playCampaignVideo}
-                                aria-label="Play the MTRCB PROTECT campaign video"
-                            >
-                                <span aria-hidden="true">â–¶</span> Play campaign video
-                            </button>
                             <div className="hero-copy reveal-in">
                                 <div className="agency-tag">
                                     <span className="agency-tag-line" /> MTRCB
