@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
 import { PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
@@ -48,6 +48,19 @@ export default function Welcome({ auth, canLogin }: Props) {
     const [activeActivity, setActiveActivity] = useState(0);
     const [heroSoundOn, setHeroSoundOn] = useState(false);
     const closeMenu = () => setMenuOpen(false);
+    useEffect(() => {
+        if (!menuOpen) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setMenuOpen(false);
+        };
+        document.addEventListener("keydown", closeOnEscape);
+        const mobile = window.matchMedia("(max-width: 760px)").matches;
+        if (mobile) document.body.style.overflow = "hidden";
+        return () => {
+            document.removeEventListener("keydown", closeOnEscape);
+            if (mobile) document.body.style.overflow = "";
+        };
+    }, [menuOpen]);
 
     return (
         <>

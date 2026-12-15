@@ -138,6 +138,19 @@ export function PortalLayout({
 }) {
     const [menuOpen, setMenuOpen] = useState(false);
     useScrollReveal();
+    useEffect(() => {
+        if (!menuOpen) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setMenuOpen(false);
+        };
+        document.addEventListener("keydown", closeOnEscape);
+        const mobile = window.matchMedia("(max-width: 760px)").matches;
+        if (mobile) document.body.style.overflow = "hidden";
+        return () => {
+            document.removeEventListener("keydown", closeOnEscape);
+            if (mobile) document.body.style.overflow = "";
+        };
+    }, [menuOpen]);
 
     return (
         <>

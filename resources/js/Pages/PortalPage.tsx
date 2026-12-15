@@ -40,6 +40,7 @@ const televisionRatings = [
 function ActivitiesPage() {
     const [activeCategory, setActiveCategory] = useState(0);
     const [showAll, setShowAll] = useState(false);
+    const activityButtons = useRef<Array<HTMLButtonElement | null>>([]);
     useEffect(() => {
         const categoryFromHash = Number(window.location.hash.replace("#category-", ""));
         if (window.location.hash.startsWith("#category-") && Number.isInteger(categoryFromHash) && categoryFromHash >= 0 && categoryFromHash < activityCategories.length) {
@@ -60,14 +61,28 @@ function ActivitiesPage() {
                 <div className="activity-category-grid" role="tablist" aria-label="Activity playlists">
                     {activityCategories.map((category, index) => (
                         <button
+                            ref={(element) => { activityButtons.current[index] = element; }}
                             className={`activity-category-card${activeCategory === index ? " is-active" : ""}`}
                             id={`category-${index}`}
                             type="button"
                             role="tab"
                             aria-selected={activeCategory === index}
                             aria-controls="activity-category-panel"
+                            tabIndex={activeCategory === index ? 0 : -1}
                             key={category.name}
                             onClick={() => { setActiveCategory(index); setShowAll(false); }}
+                            onKeyDown={(event) => {
+                                let nextIndex = activeCategory;
+                                if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (activeCategory + 1) % activityCategories.length;
+                                else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (activeCategory - 1 + activityCategories.length) % activityCategories.length;
+                                else if (event.key === "Home") nextIndex = 0;
+                                else if (event.key === "End") nextIndex = activityCategories.length - 1;
+                                else return;
+                                event.preventDefault();
+                                setActiveCategory(nextIndex);
+                                setShowAll(false);
+                                activityButtons.current[nextIndex]?.focus();
+                            }}
                         >
                             <span className="category-index">0{index + 1}</span>
                             <span className="category-title">{category.name}</span>
