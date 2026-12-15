@@ -241,17 +241,22 @@ export function PageHero({
     eyebrow,
     title,
     description,
+    backgroundImage,
 }: {
     eyebrow: string;
     title: string;
-    description: string;
+    description?: string;
+    backgroundImage?: string;
 }) {
     return (
-        <section className="content-hero">
+        <section
+            className={`content-hero${backgroundImage ? " content-hero-has-image" : ""}`}
+            style={backgroundImage ? { backgroundImage: `linear-gradient(105deg, rgb(9 27 42 / 88%) 0%, rgb(15 45 63 / 74%) 58%, rgb(12 34 51 / 48%) 100%), url("${backgroundImage}")` } : undefined}
+        >
             <div className="section-shell content-hero-inner">
                 <span className="section-eyebrow">{eyebrow}</span>
                 <h1>{title}</h1>
-                <p>{description}</p>
+                {description && <p>{description}</p>}
             </div>
         </section>
     );

@@ -257,8 +257,8 @@ export default function Welcome({ auth, canLogin }: Props) {
                                     <strong>PROTECT</strong> &nbsp; An MTRCB
                                     guide for parents and caregivers.
                                 </p>
-                                <a href="/parental-guidance">
-                                    Explore parent guidance <ArrowIcon />
+                                <a href="/discover">
+                                    Explore PROTECT tips <ArrowIcon />
                                 </a>
                                 <a
                                     className="watch-film-link"
@@ -345,26 +345,6 @@ export default function Welcome({ auth, canLogin }: Props) {
                             <div className="home-resource-mark" aria-hidden="true">RP</div>
                             <span className="home-summary-link">Browse resources <ArrowIcon /></span>
                         </Link>
-                    </section>
-
-                    <section className="home-parental-section" aria-labelledby="home-parental-title">
-                        <div className="home-parental-content">
-                            <div className="home-page-intro">
-                                <span className="section-eyebrow">FOR PARENTS AND CAREGIVERS</span>
-                                <h2 id="home-parental-title">Parental Controls</h2>
-                                <p>Use movie and television ratings to guide what children watch.</p>
-                            </div>
-                            <Link className="home-parental-card" href="/parental-guidance">
-                                <span className="home-card-kicker">KNOW WHAT THEY WATCH</span>
-                                <div className="home-rating-preview" aria-hidden="true">
-                                    <img src="/images/Ratings%20Pictogram/Movie/PG.png" alt="" loading="lazy" />
-                                    <img src="/images/Ratings%20Pictogram/Television/SPG%20WITH%20DESCRIPTORS.png" alt="" loading="lazy" />
-                                </div>
-                                <span className="home-parental-card-title">Movie and TV ratings</span>
-                                <span className="home-parental-card-copy">Check classifications and content descriptors, then choose what works for your family.</span>
-                                <span className="home-summary-link">Explore parental controls <ArrowIcon /></span>
-                            </Link>
-                        </div>
                     </section>
 
                     <section className="home-page-section section-shell" aria-labelledby="home-partners-title">

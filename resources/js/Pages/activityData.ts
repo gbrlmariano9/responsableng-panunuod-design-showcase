@@ -11,7 +11,7 @@ export type ActivityCategory = {
 const samples: Record<string, ActivityVideo[]> = {
     "RP Seminars": [
         { title: "Media Literacy for Every Family", detail: "Seminar highlights - Example video" },
-        { title: "Understanding Movie and TV Ratings", detail: "Learning session - Example video" },
+        { title: "Healthy Screen Time for Every Family", detail: "Learning session - Example video" },
         { title: "Guiding Young Viewers Online and at Home", detail: "Parent seminar - Example video" },
     ],
     "RP Paggabay": [
