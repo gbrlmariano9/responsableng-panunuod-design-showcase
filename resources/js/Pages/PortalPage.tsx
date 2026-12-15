@@ -6,13 +6,13 @@ type PageKey = "activities" | "discover" | "resources" | "parental" | "partners"
 type Props = { page: PageKey };
 
 const protectLetters = [
-    { letter: "P", title: "Provide Guidance", image: "P BLOCK.jpg", full: "P.jpg", color: "blue" },
-    { letter: "R", title: "Regulate Screen Time", image: "R BLOCK.jpg", full: "r.jpg", color: "green" },
-    { letter: "O", title: "Observe Co-viewing", image: "O BLOCK.jpg", full: "o.jpg", color: "gold" },
-    { letter: "T", title: "Teach Media Literacy", image: "T GREEN BLOCK.jpg", full: "t.jpg", color: "teal" },
-    { letter: "E", title: "Educate", image: "E BLOCK.jpg", full: "e.jpg", color: "coral" },
-    { letter: "C", title: "Create a Family Media Plan", image: "C BLOCK.jpg", full: "c.jpg", color: "violet" },
-    { letter: "T", title: "Take the Lead", image: "T YELLOW BLOCK.jpg", full: "t(1).jpg", color: "navy" },
+    { letter: "P", title: "Provide Guidance", image: "P BLOCK.jpg", full: "P.jpg", brochure: ["BROCHURE 2 P.png", "BROCHURE 2 P BACK.png"], color: "green", accent: "#258548", tint: "#edf7ef", summary: "You can’t pour from an empty cup. Parental figures are encouraged to stay informed and equip themselves with knowledge of essential tools when it comes to guiding children in the content that they consume, whether these be films or television programs. One educational tool is the MTRCB’s ratings and classifications, which can be used to guide child-viewers. Here’s a good rule of thumb to remember:", points: ["General Patronage is GREEN. Like the green traffic light signal ‘GO,’ materials classified as G are suitable for all ages.", "Parental Guidance is BLUE. Some scenes in these materials may require parental guidance.", "Strong Parental Guidance is RED. These materials may contain mature themes. If the child under your care is a minor, it is best to switch to a different channel.", "R-13, R-16, and R-18. Steer clear if your child is below 13, 16, or 18 years of age. These materials are for older viewers only.", "In making your home a safe viewing space, inform children about these color codes and what they mean so they can distinguish and know when and what to watch."] },
+    { letter: "R", title: "Regulate Screen Time", image: "R BLOCK.jpg", full: "r.jpg", brochure: ["BROCHURE 2 R.png", "BROCHURE 2 R BACK.png"], color: "blue", accent: "#1688bd", tint: "#eaf7fc", summary: "Limit screen time. Placing importance on a child’s overall well-being involves a balance of digital and recreational hours. The primer notes that excessive screen time can affect sleep, physical activity, social skills, mental health, and cognitive abilities.", points: ["Use in-app parental controls to regulate screen time and manage what media a child can access and when.", "Examples listed in the primer include Netflix, YouTube Kids, Disney+, iOS and Android settings, PlayStation, and Xbox.", "Parental controls are a tool for caregivers to use alongside active guidance."] },
+    { letter: "O", title: "Observe Co-viewing", image: "O BLOCK.jpg", full: "o.jpg", brochure: ["BROCHURE 2 O.png", "BROCHURE 2 O BACK.png"], color: "red", accent: "#d63c3c", tint: "#fff0ef", summary: "Observe and watch media together. Co-viewing gives your family a chance to understand what children are seeing and talk about it while it is happening.", points: ["Ask questions about the story and how your child feels about it.", "Clarify confusing or concerning scenes and check that the content is appropriate for them.", "Welcome questions, listen, and explain your point of view."] },
+    { letter: "T", title: "Teach Media Literacy", image: "T GREEN BLOCK.jpg", full: "t.jpg", brochure: ["BROCHURE 2 T1.png", "BROCHURE 2 T1 BACK.png"], color: "gold", accent: "#d5a11d", tint: "#fff8e6", summary: "Teach children to fact-check. Media literacy includes discerning truth in media, especially online. The primer cites a 2022 Pulse Asia survey finding that social media influencers, bloggers, and vloggers were seen by most Filipino adults (58%) as peddlers of fake news.", points: ["Stop and read before clicking a ‘share’ or ‘react’ button.", "Check the content. Headlines are often crafted as clickbait to elicit emotions, so remain wary.", "Ask yourself and your child: ‘How did this make you feel?’"] },
+    { letter: "E", title: "Educate", image: "E BLOCK.jpg", full: "e.jpg", brochure: ["BROCHURE 2 E.png", "BROCHURE 2 E BACK.png"], color: "orange", accent: "#e87522", tint: "#fff3e9", summary: "Media has both positive and negative effects and can influence children. Help them recognize these effects and use media as an opportunity to learn and create.", points: ["Discuss how programs, games, and online content can shape feelings, ideas, and behavior.", "Explore media that supports creativity, learning, and understanding of other cultures.", "Help children consider the message and audience across different genres and types of content."] },
+    { letter: "C", title: "Create a Family Media Plan", image: "C BLOCK.jpg", full: "c.jpg", brochure: ["BROCHURE 2 C.png", "BROCHURE 2 C BACK.png"], color: "cyan", accent: "#25a0c0", tint: "#eaf8fb", summary: "Make a family media plan together so everyone understands when, where, and how screens fit into daily life.", points: ["Set daily recreational screen-time limits and agree on device rules.", "Choose screen-free places and screen-free times, such as meals or family activities.", "Set a screen curfew and build a routine that gives priority to physical activity, sleep, and development."] },
+    { letter: "T", title: "Take the Lead", image: "T YELLOW BLOCK.jpg", full: "t(1).jpg", brochure: ["BROCHURE 2 T.png", "BROCHURE 2 T BACK.png"], color: "green", accent: "#258548", tint: "#edf7ef", summary: "Take the lead by modeling responsible behavior. Children learn from what adults do, so guardians should demonstrate balanced media consumption and make time to talk.", points: ["Talk regularly with your child about what they do and experience online.", "Teach safer online habits and agree on steps to take when something feels wrong.", "Lead by example and work together toward healthier, safer internet use. Let’s PROTECT children through Responsible Guidance and Responsableng Panonood."] },
 ];
 
 const resourceLinks = [
@@ -144,17 +144,38 @@ function DiscoverPage() {
     return (
         <>
             <PageHero eyebrow="A PRACTICAL FAMILY VIEWING GUIDE" title="Discover RP PROTECT" description="Seven reminders to help families build thoughtful viewing habits and stronger media awareness." />
+            <section className="portal-section section-shell protect-intro-section">
+                <div className="protect-intro-copy">
+                    <span className="section-eyebrow">RESPONSABLENG PANONOOD · RESPONSIBLE VIEWING CAMPAIGN</span>
+                    <h2>Guidance that helps protect child-viewers</h2>
+                    <p>The Movie and Television Review and Classification Board (MTRCB), created by virtue of Presidential Decree No. 1986, is a government agency under the Office of the President mandated to review film and television, assigning such materials with age-appropriate classifications not just for the guidance of all audiences, but primarily for the protection of child-viewers.</p>
+                    <p>No rule can replace responsibility. This is why the MTRCB believes that fostering a safe viewing culture requires a close-knit partnership with parents and educators who are at the forefront of child-rearing and care.</p>
+                    <h3>The Responsableng Panonood Campaign</h3>
+                    <p>The Responsableng Panonood (“Responsible Viewing”) Campaign or RP Campaign is an active call to action that empowers and equips parents, educators, persons exercising parental authority, and stakeholders alike in fostering awareness and guided discernment regarding age-appropriate media content to promote healthy viewing habits and media consumption for children.</p>
+                    <p>The RP Campaign envisions a nation wherein every Filipino child grows to become informed, mindful, and perceptive of the media content they consume. Along with the guidance of their parents, guardians, and the Agency, the campaign provides resources and best practices in ensuring a safer viewing experience for the country’s child-viewers.</p>
+                    <div className="protect-question-card">
+                        <h3>How can I protect my child from harmful content?</h3>
+                        <p>It is a core principle of the RP Campaign to recognize the active roles of key players in embodying and practicing self-regulatory measures—not only to protect children under their care, but to equip them with the necessary tools to discern content suitable for their age.</p>
+                        <p>We compiled a list of practical tips so that you too can apply the RP Campaign at home. Just remember the term: <strong>PROTECT</strong>.</p>
+                    </div>
+                </div>
+                <figure className="protect-intro-art">
+                    <img src="/images/PROTECT/Brochure/FRONT%20PAGE.png" alt="Responsableng Panonood Responsible Viewing Campaign primer cover" loading="lazy" />
+                    <figcaption>From the MTRCB PROTECT primer</figcaption>
+                </figure>
+            </section>
             <section className="portal-section section-shell">
                 <div className="portal-section-heading">
                     <span className="section-eyebrow">THE PROTECT GUIDE</span>
                     <h2>Choose a letter. Explore its tip.</h2>
-                    <p>The full-size guide appears below. Choose another letter anytime to replace it.</p>
+                    <p>Choose a colored letter to see its guidance and the matching original primer pages.</p>
                 </div>
                 <div className="protect-letter-row" role="tablist" aria-label="Choose a PROTECT letter">
                     {protectLetters.map((item, index) => (
                         <button
                             ref={(element) => { letterButtons.current[index] = element; }}
-                            className={`protect-letter-button protect-${item.color}${selectedIndex === index ? " is-selected" : ""}`}
+                            className={`protect-letter-button${selectedIndex === index ? " is-selected" : ""}`}
+                            style={{ "--protect-accent": item.accent, "--protect-tint": item.tint } as React.CSSProperties}
                             id={`protect-tab-${index}`}
                             type="button"
                             role="tab"
@@ -189,7 +210,8 @@ function DiscoverPage() {
                     ))}
                 </div>
                 <article
-                    className={`protect-tip-panel protect-${selected.color}`}
+                    className="protect-tip-panel"
+                    style={{ "--protect-accent": selected.accent, "--protect-tint": selected.tint } as React.CSSProperties}
                     id="protect-tip-panel"
                     role="tabpanel"
                     aria-labelledby={`protect-tab-${selectedIndex}`}
@@ -201,12 +223,24 @@ function DiscoverPage() {
                         <h3>{selected.title}</h3>
                         <p>PROTECT family viewing guide</p>
                     </div>
-                    <div className="protect-tip-image-wrap">
-                        <img
-                            className="protect-tip-image"
-                            src={`/images/PROTECT/Stack%20up%20Blocks/Full/${encodeURIComponent(selected.full)}`}
-                            alt={`${selected.title}: full-size PROTECT tip`}
-                        />
+                    <div className="protect-tip-content-grid">
+                        <div className="protect-tip-copy">
+                            <p>{selected.summary}</p>
+                            <ul>{selected.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                        </div>
+                        <div className="protect-tip-image-wrap">
+                            <span className="protect-brochure-label">ORIGINAL PRIMER PAGES</span>
+                            {selected.brochure.map((page, index) => (
+                                <a className="protect-brochure-page" href={`/images/PROTECT/Brochure/${encodeURIComponent(page)}`} target="_blank" rel="noreferrer" key={page}>
+                                    <img
+                                        src={`/images/PROTECT/Brochure/${encodeURIComponent(page)}`}
+                                        alt={`${selected.title}, original primer page ${index + 1} of ${selected.brochure.length}`}
+                                        loading="lazy"
+                                    />
+                                    <span>Open full-size page {index + 1} ↗</span>
+                                </a>
+                            ))}
+                        </div>
                     </div>
                 </article>
                 <div className="protect-tip-controls">
