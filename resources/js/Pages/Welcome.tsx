@@ -334,7 +334,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                         </div>
                     </section>
 
-                    <section className="home-page-section section-shell" aria-labelledby="home-resources-title">
+                    <section className="home-page-section home-resources-section section-shell" aria-labelledby="home-resources-title">
                         <div className="home-page-intro">
                             <span className="section-eyebrow">TOOLS FOR RESPONSIBLE VIEWING</span>
                             <h2 id="home-resources-title">Resources</h2>
@@ -347,7 +347,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                         </Link>
                     </section>
 
-                    <section className="home-page-section section-shell" aria-labelledby="home-partners-title">
+                    <section className="home-page-section home-partners-section section-shell" aria-labelledby="home-partners-title">
                         <div className="home-page-intro">
                             <span className="section-eyebrow">A SHARED COMMITMENT</span>
                             <h2 id="home-partners-title">Partners</h2>
