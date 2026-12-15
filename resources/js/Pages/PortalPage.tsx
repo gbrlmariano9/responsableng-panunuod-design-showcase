@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PageHero, PortalLayout } from "@/Components/PortalLayout";
+import { activityCategories, videoSearchUrl } from "./activityData";
 
 type PageKey = "activities" | "discover" | "resources" | "parental" | "partners";
 type Props = { page: PageKey };
@@ -12,15 +13,6 @@ const protectLetters = [
     { letter: "E", title: "Educate", image: "E BLOCK.jpg", full: "e.jpg", color: "coral" },
     { letter: "C", title: "Create a Family Media Plan", image: "C BLOCK.jpg", full: "c.jpg", color: "violet" },
     { letter: "T", title: "Take the Lead", image: "T YELLOW BLOCK.jpg", full: "t(1).jpg", color: "navy" },
-];
-
-const activityCategories = [
-    { name: "RP", subtitle: "Responsableng Panonood", detail: "Campaign updates, public information, and responsible viewing stories." },
-    { name: "RP Seminars", subtitle: "Learn together", detail: "Seminars and learning sessions about media awareness and classification." },
-    { name: "RP Paggabay", subtitle: "Guidance for families", detail: "Practical guidance for parents, caregivers, and young viewers." },
-    { name: "RP Pulong", subtitle: "Conversations", detail: "Dialogues and community conversations around responsible viewing." },
-    { name: "RP Paglikha", subtitle: "Creative advocacy", detail: "Creative work that brings responsible viewing messages to life." },
-    { name: "RP Global", subtitle: "A wider perspective", detail: "Responsible viewing conversations and initiatives with a wider reach." },
 ];
 
 const resourceLinks = [
@@ -47,7 +39,15 @@ const televisionRatings = [
 
 function ActivitiesPage() {
     const [activeCategory, setActiveCategory] = useState(0);
+    const [showAll, setShowAll] = useState(false);
+    useEffect(() => {
+        const categoryFromHash = Number(window.location.hash.replace("#category-", ""));
+        if (window.location.hash.startsWith("#category-") && Number.isInteger(categoryFromHash) && categoryFromHash >= 0 && categoryFromHash < activityCategories.length) {
+            setActiveCategory(categoryFromHash);
+        }
+    }, []);
     const active = activityCategories[activeCategory];
+    const previewVideos = showAll ? [...active.videos, ...Array.from({ length: active.count - active.videos.length }, (_, index) => ({ title: `${active.name}: Featured video ${String(index + 4).padStart(2, "0")}`, detail: "Playlist selection · Example video" }))] : active.videos;
     return (
         <>
             <PageHero eyebrow="LEARN · JOIN · SHARE" title="Activities" description="Browse Responsableng Panonood initiatives, learning sessions, community conversations, and creative advocacy." />
@@ -61,25 +61,36 @@ function ActivitiesPage() {
                     {activityCategories.map((category, index) => (
                         <button
                             className={`activity-category-card${activeCategory === index ? " is-active" : ""}`}
+                            id={`category-${index}`}
                             type="button"
                             role="tab"
                             aria-selected={activeCategory === index}
                             aria-controls="activity-category-panel"
                             key={category.name}
-                            onClick={() => setActiveCategory(index)}
+                            onClick={() => { setActiveCategory(index); setShowAll(false); }}
                         >
                             <span className="category-index">0{index + 1}</span>
                             <span className="category-title">{category.name}</span>
                             <strong>{category.subtitle}</strong>
                             <p>{category.detail}</p>
-                            <span className="category-link">{activeCategory === index ? "Selected · browse playlist ↗" : "Choose to preview →"}</span>
+                            <span className="category-link">{category.count} videos · {activeCategory === index ? "Selected" : "Preview videos →"}</span>
                         </button>
                     ))}
                 </div>
                 <div className="activity-selection" id="activity-category-panel" role="tabpanel" aria-live="polite">
-                    <div><span className="section-eyebrow">NOW EXPLORING</span><h3>{active.name}</h3><p>{active.detail}</p></div>
-                    <a className="button button-nav" href={`https://www.youtube.com/@MTRCBgov/search?query=${encodeURIComponent(active.name)}`} target="_blank" rel="noreferrer">Browse playlist <span aria-hidden="true">↗</span></a>
+                    <div><span className="section-eyebrow">NOW EXPLORING - {active.count} VIDEOS</span><h3>{active.name}</h3><p>{active.detail}</p></div>
+                    <button className="button button-nav" type="button" onClick={() => setShowAll((shown) => !shown)}>{showAll ? "Show fewer" : "See all videos"} <span aria-hidden="true">{showAll ? "-" : "+"}</span></button>
                 </div>
+                <div className="activity-video-grid" aria-live="polite">
+                    {previewVideos.map((video, index) => (
+                        <a className="activity-video-card" href={videoSearchUrl(video.title)} target="_blank" rel="noreferrer" key={`${active.name}-${index}`}>
+                            <span className="activity-video-art"><span aria-hidden="true">Play</span><small>EXAMPLE VIDEO {String(index + 1).padStart(2, "0")}</small></span>
+                            <span className="activity-video-detail">{video.detail}</span><strong>{video.title}</strong>
+                            <span className="activity-video-link">Find this video <span aria-hidden="true">&gt;</span></span>
+                        </a>
+                    ))}
+                </div>
+                <p className="activity-sample-note">Sample playlist content for layout preview. Replace the example titles with approved RP uploads.</p>
             </section>
             <section className="featured-video-section">
                 <div className="section-shell featured-video-layout">
@@ -189,6 +200,19 @@ function DiscoverPage() {
                         <span style={{ width: `${((selectedIndex + 1) / protectLetters.length) * 100}%` }} />
                     </div>
                     <button type="button" onClick={() => selectTip(selectedIndex + 1)} aria-label="Next PROTECT tip"><span>Next</span> →</button>
+                </div>
+            </section>
+            <section className="featured-video-section discover-facts-section">
+                <div className="section-shell featured-video-layout">
+                    <div className="featured-video-copy">
+                        <span className="section-eyebrow">FAST FACTS - SAMPLE VIDEO</span>
+                        <h2>Responsible Viewing, in a minute</h2>
+                        <p>A quick example video section for bite-sized RP tips. Replace this sample with the approved Fast and Facts video when it is ready.</p>
+                        <a className="button button-primary" href={videoSearchUrl("Responsableng Panonood Fast Facts MTRCB")} target="_blank" rel="noreferrer">Find RP Fast Facts</a>
+                    </div>
+                    <div className="featured-video-frame">
+                        <iframe src="https://www.youtube-nocookie.com/embed/nQDe50L2Jhw?rel=0" title="Sample RP Fast Facts video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+                    </div>
                 </div>
             </section>
         </>
@@ -312,6 +336,18 @@ function PartnersPage() {
                     <div className="partner-logo-card">
                         <img src="/images/Logos/Always%20Check%20Parent%20Protect/ACPPRP%20BLACK.png" alt="Always Check Parent Protect" loading="lazy" />
                         <span>Always Check Parent Protect</span>
+                    </div>
+                    <div className="partner-logo-card">
+                        <img src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20HIGH%20RES.png" alt="MTRCB official seal" loading="lazy" />
+                        <span>MTRCB - Official seal</span>
+                    </div>
+                    <div className="partner-logo-card partner-logo-dark">
+                        <img src="/images/Logos/PROTECT/PROTECT%20RP%20WHITE%20TEXT.png" alt="PROTECT RP" loading="lazy" />
+                        <span>PROTECT RP - Campaign mark</span>
+                    </div>
+                    <div className="partner-logo-card partner-logo-dark">
+                        <img src="/images/Logos/Always%20Check%20Parent%20Protect/ACPPRP%20WHITE.png" alt="Always Check Parent Protect" loading="lazy" />
+                        <span>Always Check Parent Protect - Campaign mark</span>
                     </div>
                 </div>
                 <div className="partner-community-grid">

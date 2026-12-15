@@ -557,6 +557,23 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .activity-category-card strong { font-size: 21px; }
 .activity-category-card p { line-height: 1.65; }
 .category-link { font-size: 12px; }
+.activity-video-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.activity-video-card { overflow: hidden; display: flex; flex-direction: column; border: 1px solid #dfe8eb; border-radius: 10px; color: inherit; background: #fff; text-decoration: none; box-shadow: 0 7px 22px rgb(17 43 63 / 4%); transition: transform .2s ease, box-shadow .2s ease; }
+.activity-video-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgb(17 43 63 / 10%); }
+.activity-video-art { min-height: 145px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: white; background: radial-gradient(circle at 80% 10%, rgb(65 145 166 / 60%), transparent 30%), linear-gradient(135deg, #10263b, #1b6178); }
+.activity-video-art > span { width: 42px; height: 42px; display: grid; place-items: center; padding-left: 3px; border: 1px solid rgb(255 255 255 / 65%); border-radius: 50%; background: rgb(255 255 255 / 12%); }
+.activity-video-art small { font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.activity-video-detail { margin: 16px 18px 0; color: #32839b; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.activity-video-card strong { margin: 6px 18px 18px; color: var(--navy); font-size: 16px; line-height: 1.35; }
+.activity-video-link { margin: auto 18px 16px; color: #247691; font-size: 11px; font-weight: 800; }
+.activity-sample-note { margin: 14px 0 0; color: #74848c; font-size: 11px; }
+.activity-video-card:focus-visible { outline: 3px solid #39a2bf; outline-offset: 4px; }
+.home-activity-video-links { margin-top: 15px; display: grid; gap: 8px; }
+.home-activity-video-links a { display: flex; justify-content: space-between; gap: 12px; color: #355b6b; font-size: 11px; font-weight: 700; text-decoration: none; }
+.home-activity-video-links a:hover { color: #176f8b; }
+.home-activity-video-links a span { color: #3889a1; }
+.discover-facts-section { margin-top: 12px; }
+@media (max-width: 760px) { .activity-video-grid { grid-template-columns: 1fr; gap: 11px; }.activity-video-card { display: grid; grid-template-columns: 110px 1fr; grid-template-rows: auto 1fr auto; }.activity-video-art { min-height: 110px; grid-row: 1 / 4; }.activity-video-art > span { width: 34px; height: 34px; }.activity-video-detail { margin: 13px 13px 0; }.activity-video-card strong { margin: 5px 13px 8px; font-size: 14px; }.activity-video-link { margin: 0 13px 12px; } }
 .activity-selection { margin-top: 18px; padding: 24px 27px; display: flex; align-items: center; justify-content: space-between; gap: 24px; border: 1px solid #dce8ec; border-radius: 10px; background: #f3f8f9; animation: rise-in .24s ease both; }
 .activity-selection h3 { margin: 5px 0; color: var(--navy); font-size: 24px; }
 .activity-selection p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
@@ -586,6 +603,9 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .partner-logo-card { min-height: 205px; border-radius: 10px; box-shadow: 0 7px 22px rgb(17 43 63 / 4%); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
 .partner-logo-card:hover { transform: translateY(-4px); border-color: #a9cbd4; box-shadow: 0 16px 34px rgb(17 43 63 / 9%); }
 .partner-logo-card span, .partner-community-card p { font-size: 12px; }
+.partner-logo-dark { border-color: #173a52; background: linear-gradient(145deg, #10263b, #1b5268); }
+.partner-logo-dark span { color: #d4e8ee; }
+.partner-logo-dark img { max-width: 180px; }
 .partner-community-card { padding: 23px; border-radius: 9px; transition: transform .2s ease, background .2s ease; }
 .partner-community-card:hover { transform: translateY(-3px); background: #eef6f7; }
 .partner-contact { padding: clamp(25px, 4vw, 42px); border-radius: 12px; background: linear-gradient(115deg, #10263b, #1b5a73); }

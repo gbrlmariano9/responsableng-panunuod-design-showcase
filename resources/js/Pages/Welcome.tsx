@@ -2,6 +2,7 @@
 import { Head, Link } from "@inertiajs/react";
 import { PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
+import { activityCategories, videoSearchUrl } from "./activityData";
 
 type Props = PageProps<{ canLogin: boolean }>;
 
@@ -15,15 +16,6 @@ const navigation = [
     { label: "Resources", href: "/resources", id: "resources" },
     { label: "Parental Controls", href: "/parental-guidance", id: "parental" },
     { label: "Partners", href: "/partners", id: "partners" },
-];
-
-const homeActivityCategories = [
-    { name: "RP", subtitle: "Responsableng Panonood", detail: "Campaign updates and stories about responsible viewing." },
-    { name: "RP Seminars", subtitle: "Learn together", detail: "Seminars and learning sessions about media awareness and classification." },
-    { name: "RP Paggabay", subtitle: "Guidance for families", detail: "Practical conversations for parents, caregivers, and young viewers." },
-    { name: "RP Pulong", subtitle: "Community conversations", detail: "Dialogues that bring responsible viewing into the community." },
-    { name: "RP Paglikha", subtitle: "Creative advocacy", detail: "Creative work that shares responsible viewing messages." },
-    { name: "RP Global", subtitle: "A wider perspective", detail: "Responsible viewing initiatives and conversations with a wider reach." },
 ];
 
 function ArrowIcon() {
@@ -275,7 +267,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                         </div>
                         <div className="home-activities-explorer">
                             <div className="home-activity-tabs" role="tablist" aria-label="Activity categories">
-                                {homeActivityCategories.map((category, index) => (
+                                {activityCategories.map((category, index) => (
                                     <button
                                         key={category.name}
                                         id={`home-activity-tab-${index}`}
@@ -293,10 +285,13 @@ export default function Welcome({ auth, canLogin }: Props) {
                             <div className="home-activity-panel" id="home-activity-panel" role="tabpanel" aria-labelledby={`home-activity-tab-${activeActivity}`}>
                                 <span className="home-activity-number">0{activeActivity + 1}</span>
                                 <div>
-                                    <span className="section-eyebrow">{homeActivityCategories[activeActivity].subtitle}</span>
-                                    <h3>{homeActivityCategories[activeActivity].name}</h3>
-                                    <p>{homeActivityCategories[activeActivity].detail}</p>
-                                    <a className="home-summary-link" href={`https://www.youtube.com/@MTRCBgov/search?query=${encodeURIComponent(homeActivityCategories[activeActivity].name)}`} target="_blank" rel="noreferrer">Explore this playlist <ArrowIcon /></a>
+                                    <span className="section-eyebrow">{activityCategories[activeActivity].subtitle} · {activityCategories[activeActivity].count} videos</span>
+                                    <h3>{activityCategories[activeActivity].name}</h3>
+                                    <p>{activityCategories[activeActivity].detail}</p>
+                                    <div className="home-activity-video-links">
+                                        {activityCategories[activeActivity].videos.map((video) => <a href={videoSearchUrl(video.title)} key={video.title} target="_blank" rel="noreferrer">{video.title}<span aria-hidden="true">↗</span></a>)}
+                                    </div>
+                                    <Link className="home-summary-link" href={`/activities#category-${activeActivity}`}>See all {activityCategories[activeActivity].count} videos <ArrowIcon /></Link>
                                 </div>
                             </div>
                             <div className="home-activities-footer">
