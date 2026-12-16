@@ -764,3 +764,183 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .home-more-card { border-radius: 16px; box-shadow: 0 12px 34px rgb(17 43 63 / 5%); }
 .home-more-card:hover { box-shadow: 0 20px 42px rgb(17 43 63 / 11%); }
 .home-partners-section .home-more-card { background: #fff; }
+
+/* Keep the campaign headline below the full-width film. */
+.rp-site .hero-section { aspect-ratio: auto; background: var(--navy); }
+.rp-site .hero-section::before { display: none; }
+.rp-site .hero-section .hero-media {
+    position: relative !important;
+    height: auto !important;
+    aspect-ratio: 17 / 9;
+}
+.rp-site .hero-section video.hero-video-embed { object-fit: cover; }
+.rp-site .hero-section .hero-grid {
+    position: relative;
+    left: auto;
+    transform: none;
+    margin: auto;
+    padding: 24px 0 30px;
+}
+.rp-site .hero-section .hero-copy h1 { margin-top: 0; }
+
+.rp-choices {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+.rp-choices button, .rp-feature figcaption button {
+    border-radius: 40px;
+    padding: 10px 19px;
+    min-height: 44px;
+    border: 1px solid #c8dce3;
+    background: white;
+    color: var(--navy);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.rp-choices button:hover, .rp-feature figcaption button:hover { background: #daf2f8; }
+.rp-choices button[aria-pressed=true] { background: var(--navy); color: white; }
+.rp-feature {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    background: #eef7fa;
+    border-radius: 24px;
+    overflow: hidden;
+    color: var(--navy);
+}
+.rp-feature figure { position: relative; margin: 0; align-self: stretch; background: var(--navy); }
+.rp-feature img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+.rp-feature figcaption {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    color: white;
+    background: #10283fe6;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 40px;
+    padding: 4px;
+}
+.rp-feature figcaption button { padding: 0; width: 44px; font-size: 22px; }
+.rp-story, .rp-checks { padding: clamp(22px, 3vw, 44px); }
+.rp-story h3 { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.1; margin: 12px 0 18px; }
+.rp-story p { line-height: 1.6; margin-bottom: 20px; }
+.rp-story progress { width: 100%; accent-color: #137756; }
+.rp-checks { display: grid; gap: 12px; }
+.rp-checks label {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+.rp-checks input { flex: none; }
+.rp-checks label:has(:checked) { background: #d7f4e5; }
+.screen-time-tool-group > strong { font-size: 14px; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+    .rp-feature { grid-template-columns: 1fr; }
+    .rp-feature figure { aspect-ratio: 16 / 9; width: 100%; }
+    .rp-choices button { padding-inline: 12px; font-size: 14px; }
+    .rp-checks { padding-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .rp-feature, .rp-feature img { animation: protect-content-rise .35s ease-out; }
+}
+
+.activity-mosaic, .activity-albums {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.activity-mosaic { grid-template-columns: 1.4fr 1fr 1fr; }
+.activity-mosaic a {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    min-height: clamp(150px, 15vw, 215px);
+    background: var(--navy);
+}
+.activity-mosaic a:first-child { grid-row: span 2; }
+.activity-mosaic img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.activity-mosaic span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    padding: 20px;
+    font-size: clamp(18px, 1.7vw, 25px);
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(transparent 25%, #071f37ed);
+}
+.activity-mosaic a:first-child span { font-size: clamp(24px, 2.4vw, 36px); }
+.activity-preview-footer { text-align: center; margin-top: 24px; }
+.activity-albums button {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    text-align: left;
+    overflow: hidden;
+    border: 1px solid #dce8ee;
+    border-radius: 18px;
+    background: white;
+    color: var(--navy);
+    padding-bottom: 24px;
+}
+.activity-albums img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 22px; }
+.activity-albums span, .activity-albums strong { margin-inline: 22px; }
+.activity-albums strong { font-size: 23px; line-height: 1.2; margin-block: 10px 24px; }
+.album-link { margin-top: auto; font-weight: 700; color: #116581; }
+.activity-dialog {
+    width: min(800px, 94vw);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 22px;
+    max-height: 90dvh;
+}
+.activity-dialog::backdrop { background: #081c32cc; }
+.activity-dialog .rp-feature { display: block; }
+.activity-dialog figure { width: 100%; aspect-ratio: 16 / 9; }
+.activity-dialog .rp-story { padding: 24px; }
+.activity-dialog .rp-story h3 { font-size: 26px; }
+.album-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    background: white;
+    border-radius: 50%;
+    font-size: 26px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .activity-mosaic img, .activity-albums button { transition: transform .3s ease; }
+    .activity-mosaic a:is(:hover,:focus-visible) img { transform: scale(1.06); }
+    .activity-albums button:is(:hover,:focus-visible) { transform: translateY(-5px); }
+    .activity-albums { animation: protect-content-rise .3s ease-out; }
+}
+@media (max-width: 850px) {
+    .activity-mosaic, .activity-albums { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .activity-mosaic a:first-child { grid-row: auto; grid-column: span 2; min-height: 220px; }
+    .activity-mosaic span { padding: 12px; font-size: 16px; }
+}
+@media (max-width: 560px) {
+    .activity-albums { grid-template-columns: 1fr; }
+    .activity-mosaic b { display: none; }
+}

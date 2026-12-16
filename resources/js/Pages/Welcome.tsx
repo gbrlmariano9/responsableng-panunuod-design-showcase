@@ -1,22 +1,13 @@
 import { useEffect, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
-import { PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
+import { portalNavigation as navigation, PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
-import { activityCategories, videoSearchUrl } from "./activityData";
+import { ActivityPreview } from "./ActivityStories";
 
 type Props = PageProps<{ canLogin: boolean }>;
 
 const protectVideo = "nQDe50L2Jhw";
 const heroVideo = "/videos/%5Bfor%20website%5D%20MTRCB%20Umbrella%20AVP%20rev%209%20VER1%20BM.mp4";
-
-const navigation = [
-    { label: "Home", href: "/", id: "home" },
-    { label: "Activities", href: "/activities", id: "activities" },
-    { label: "Discover RP", href: "/discover", id: "discover" },
-    { label: "Resources", href: "/resources", id: "resources" },
-    { label: "Parental Controls", href: "/parental-guidance", id: "parental" },
-    { label: "Partners", href: "/partners", id: "partners" },
-];
 
 function ArrowIcon() {
     return (
@@ -45,7 +36,6 @@ function RPWordmark() {
 export default function Welcome({ auth, canLogin }: Props) {
     useScrollReveal();
     const [menuOpen, setMenuOpen] = useState(false);
-    const [activeActivity, setActiveActivity] = useState(0);
     const [heroSoundOn, setHeroSoundOn] = useState(false);
     const closeMenu = () => setMenuOpen(false);
     useEffect(() => {
@@ -208,12 +198,6 @@ export default function Welcome({ auth, canLogin }: Props) {
                         </div>
                         <div className="hero-grid section-shell">
                             <div className="hero-copy reveal-in">
-                                <div className="agency-tag">
-                                    <span className="agency-tag-line" /> MTRCB
-                                    ADVOCACY{" "}
-                                    <span className="agency-tag-dot">â€¢</span> RP
-                                    PROTECT
-                                </div>
                                 <h1 id="hero-title">
                                     Watch with <span>care.</span>
                                 </h1>
@@ -275,43 +259,9 @@ export default function Welcome({ auth, canLogin }: Props) {
                     <section className="home-spotlight-section section-shell" aria-labelledby="home-spotlight-title">
                         <div className="home-section-heading">
                             <span className="section-eyebrow">LEARN · JOIN · SHARE</span>
-                            <h2 id="home-spotlight-title">Explore Responsableng Panonood activities.</h2>
-                            <p>Choose a playlist to preview its focus, then explore the latest videos.</p>
+                            <h2 id="home-spotlight-title">Explore activities</h2>
                         </div>
-                        <div className="home-activities-explorer">
-                            <div className="home-activity-tabs" role="tablist" aria-label="Activity categories">
-                                {activityCategories.map((category, index) => (
-                                    <button
-                                        key={category.name}
-                                        id={`home-activity-tab-${index}`}
-                                        className={`home-activity-tab${activeActivity === index ? " is-active" : ""}`}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={activeActivity === index}
-                                        aria-controls="home-activity-panel"
-                                        onClick={() => setActiveActivity(index)}
-                                    >
-                                        <span>0{index + 1}</span>{category.name}
-                                    </button>
-                                ))}
-                            </div>
-                            <div className="home-activity-panel" id="home-activity-panel" role="tabpanel" aria-labelledby={`home-activity-tab-${activeActivity}`}>
-                                <span className="home-activity-number">0{activeActivity + 1}</span>
-                                <div>
-                                    <span className="section-eyebrow">{activityCategories[activeActivity].subtitle} · {activityCategories[activeActivity].count} videos</span>
-                                    <h3>{activityCategories[activeActivity].name}</h3>
-                                    <p>{activityCategories[activeActivity].detail}</p>
-                                    <div className="home-activity-video-links">
-                                        {activityCategories[activeActivity].videos.map((video) => <a href={videoSearchUrl(video.title)} key={video.title} target="_blank" rel="noreferrer">{video.title}<span aria-hidden="true">↗</span></a>)}
-                                    </div>
-                                    <Link className="home-summary-link" href={`/activities#category-${activeActivity}`}>See all {activityCategories[activeActivity].count} videos <ArrowIcon /></Link>
-                                </div>
-                            </div>
-                            <div className="home-activities-footer">
-                                <span>Six ways to learn, connect, and take part.</span>
-                                <Link className="home-summary-link" href="/activities">View all activities <ArrowIcon /></Link>
-                            </div>
-                        </div>
+                        <ActivityPreview />
                     </section>
 
                     <section className="home-protect-section" aria-labelledby="home-protect-title">

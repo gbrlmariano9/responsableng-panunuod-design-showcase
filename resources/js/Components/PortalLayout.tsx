@@ -3,8 +3,8 @@ import { Head, Link } from "@inertiajs/react";
 
 export const portalNavigation = [
     { label: "Home", href: "/", id: "home" },
-    { label: "Activities", href: "/activities", id: "activities" },
     { label: "Discover RP", href: "/discover", id: "discover" },
+    { label: "Activities", href: "/activities", id: "activities" },
     { label: "Resources", href: "/resources", id: "resources" },
     { label: "Parental Controls", href: "/parental-guidance", id: "parental" },
     { label: "Partners", href: "/partners", id: "partners" },

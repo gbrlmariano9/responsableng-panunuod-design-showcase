@@ -1,6 +1,8 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { useRef, useState } from "react";
 import { PageHero, PortalLayout } from "@/Components/PortalLayout";
-import { activityCategories, videoSearchUrl } from "./activityData";
+import { ActivityStories } from "./ActivityStories";
+import { PlatformGuides } from "./PlatformGuides";
+import { videoSearchUrl } from "./activityData";
 
 type PageKey = "activities" | "discover" | "resources" | "parental" | "partners";
 type Props = { page: PageKey };
@@ -13,6 +15,14 @@ const protectLetters = [
     { letter: "E", title: "Educate", image: "E BLOCK.jpg", color: "orange", accent: "#e87522", tint: "#fff3e9", summary: "Media has both positive and negative effects and can influence children. Help them recognize these effects and use media as an opportunity to learn and create.", points: ["Discuss how programs, games, and online content can shape feelings, ideas, and behavior.", "Explore media that supports creativity, learning, and understanding of other cultures.", "Help children consider the message and audience across different genres and types of content."] },
     { letter: "C", title: "Create a Family Media Plan", image: "C BLOCK.jpg", color: "cyan", accent: "#25a0c0", tint: "#eaf8fb", summary: "Make a family media plan together so everyone understands when, where, and how screens fit into daily life.", points: ["Set daily recreational screen-time limits and agree on device rules.", "Choose screen-free places and screen-free times, such as meals or family activities.", "Set a screen curfew and build a routine that gives priority to physical activity, sleep, and development."] },
     { letter: "T", title: "Take the Lead", image: "T YELLOW BLOCK.jpg", color: "green", accent: "#258548", tint: "#edf7ef", summary: "Take the lead by modeling responsible behavior. Children learn from what adults do, so guardians should demonstrate balanced media consumption and make time to talk.", points: ["Talk regularly with your child about what they do and experience online.", "Teach safer online habits and agree on steps to take when something feels wrong.", "Lead by example and work together toward healthier, safer internet use. Let’s PROTECT children through Responsible Guidance and Responsableng Panonood."] },
+];
+
+const tipActions = [
+    [["👀", "Watch together"], ["💬", "Ask about feelings"], ["👂", "Listen closely"]],
+    [["⏸", "Pause before sharing"], ["🔎", "Check the source"], ["💭", "Reflect together"]],
+    [["💡", "Find a lesson"], ["🎨", "Create together"], ["🌍", "Explore cultures"]],
+    [["⏰", "Set limits"], ["🍽", "Keep meals screen-free"], ["🌙", "Plan bedtime"]],
+    [["🤝", "Model good habits"], ["💬", "Check in often"], ["🛡", "Practice online safety"]],
 ];
 
 const protectRatings = [
@@ -33,74 +43,11 @@ const resourceLinks = [
 
 
 function ActivitiesPage() {
-    const [activeCategory, setActiveCategory] = useState(0);
-    const [showAll, setShowAll] = useState(false);
-    const activityButtons = useRef<Array<HTMLButtonElement | null>>([]);
-    useEffect(() => {
-        const categoryFromHash = Number(window.location.hash.replace("#category-", ""));
-        if (window.location.hash.startsWith("#category-") && Number.isInteger(categoryFromHash) && categoryFromHash >= 0 && categoryFromHash < activityCategories.length) {
-            setActiveCategory(categoryFromHash);
-        }
-    }, []);
-    const active = activityCategories[activeCategory];
-    const previewVideos = showAll ? [...active.videos, ...Array.from({ length: active.count - active.videos.length }, (_, index) => ({ title: `${active.name}: Featured video ${String(index + 4).padStart(2, "0")}`, detail: "Playlist selection · Example video" }))] : active.videos;
     return (
         <>
             <PageHero eyebrow="LEARN · JOIN · SHARE" title="Activities" description="Browse Responsableng Panonood initiatives, learning sessions, community conversations, and creative advocacy." backgroundImage="/images/Family%20Vector%20arts/PG/Mother%20And%20Son%20(PG).png" />
             <section className="portal-section section-shell">
-                <div className="portal-section-heading">
-                    <span className="section-eyebrow">EXPLORE BY CATEGORY</span>
-                    <h2>RP playlists and stories</h2>
-                    <p>Choose a category to explore related content on MTRCB’s official YouTube channel.</p>
-                </div>
-                <div className="activity-category-grid" role="tablist" aria-label="Activity playlists">
-                    {activityCategories.map((category, index) => (
-                        <button
-                            ref={(element) => { activityButtons.current[index] = element; }}
-                            className={`activity-category-card${activeCategory === index ? " is-active" : ""}`}
-                            id={`category-${index}`}
-                            type="button"
-                            role="tab"
-                            aria-selected={activeCategory === index}
-                            aria-controls="activity-category-panel"
-                            tabIndex={activeCategory === index ? 0 : -1}
-                            key={category.name}
-                            onClick={() => { setActiveCategory(index); setShowAll(false); }}
-                            onKeyDown={(event) => {
-                                let nextIndex = activeCategory;
-                                if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (activeCategory + 1) % activityCategories.length;
-                                else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (activeCategory - 1 + activityCategories.length) % activityCategories.length;
-                                else if (event.key === "Home") nextIndex = 0;
-                                else if (event.key === "End") nextIndex = activityCategories.length - 1;
-                                else return;
-                                event.preventDefault();
-                                setActiveCategory(nextIndex);
-                                setShowAll(false);
-                                activityButtons.current[nextIndex]?.focus();
-                            }}
-                        >
-                            <span className="category-index">0{index + 1}</span>
-                            <span className="category-title">{category.name}</span>
-                            <strong>{category.subtitle}</strong>
-                            <p>{category.detail}</p>
-                            <span className="category-link">{category.count} videos · {activeCategory === index ? "Selected" : "Preview videos →"}</span>
-                        </button>
-                    ))}
-                </div>
-                <div className="activity-selection" id="activity-category-panel" role="tabpanel" aria-live="polite">
-                    <div><span className="section-eyebrow">NOW EXPLORING - {active.count} VIDEOS</span><h3>{active.name}</h3><p>{active.detail}</p></div>
-                    <button className="button button-nav" type="button" onClick={() => setShowAll((shown) => !shown)}>{showAll ? "Show fewer" : "See all videos"} <span aria-hidden="true">{showAll ? "-" : "+"}</span></button>
-                </div>
-                <div className="activity-video-grid" aria-live="polite">
-                    {previewVideos.map((video, index) => (
-                        <a className="activity-video-card" href={videoSearchUrl(video.title)} target="_blank" rel="noreferrer" key={`${active.name}-${index}`}>
-                            <span className="activity-video-art"><span aria-hidden="true">Play</span><small>EXAMPLE VIDEO {String(index + 1).padStart(2, "0")}</small></span>
-                            <span className="activity-video-detail">{video.detail}</span><strong>{video.title}</strong>
-                            <span className="activity-video-link">Find this video <span aria-hidden="true">&gt;</span></span>
-                        </a>
-                    ))}
-                </div>
-                <p className="activity-sample-note">Sample playlist content for layout preview. Replace the example titles with approved RP uploads.</p>
+                <ActivityStories />
             </section>
             <section className="featured-video-section">
                 <div className="section-shell featured-video-layout">
@@ -248,6 +195,16 @@ function DiscoverPage() {
                                 </div>
                             </div>
                         )}
+                        {selectedIndex >= 2 && (
+                            <div className="screen-time-tools">
+                                {tipActions[selectedIndex - 2].map(([icon, label]) => (
+                                    <div className="screen-time-tool-group" key={label}>
+                                        <span aria-hidden="true" className="screen-time-tool-icon">{icon}</span>
+                                        <strong>{label}</strong>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
                         <ul>{selected.points.map((point) => <li key={point}>{point}</li>)}</ul>
                     </div>
                 </article>
@@ -316,7 +273,10 @@ function ResourcesPage() {
 
 function ParentalPage() {
     return (
-        <PageHero eyebrow="TOOLS FOR PARENTS AND CAREGIVERS" title="Parental Controls" backgroundImage="/images/Family%20Vector%20arts/PG/Lola%20(PG).png" />
+        <>
+            <PageHero eyebrow="TOOLS FOR PARENTS AND CAREGIVERS" title="Parental Controls" backgroundImage="/images/Family%20Vector%20arts/PG/Lola%20(PG).png" />
+            <PlatformGuides />
+        </>
     );
 }
 
