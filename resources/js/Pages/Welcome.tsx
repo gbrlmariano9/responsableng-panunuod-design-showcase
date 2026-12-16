@@ -6,7 +6,6 @@ import { ActivityPreview } from "./ActivityStories";
 
 type Props = PageProps<{ canLogin: boolean }>;
 
-const protectVideo = "nQDe50L2Jhw";
 const heroVideo = "/videos/%5Bfor%20website%5D%20MTRCB%20Umbrella%20AVP%20rev%209%20VER1%20BM.mp4";
 
 function ArrowIcon() {
@@ -195,63 +194,14 @@ export default function Welcome({ auth, canLogin }: Props) {
                                 </svg>
                             </button>
                         </div>
-                        <div className="hero-grid section-shell">
-                            <div className="hero-copy reveal-in">
-                                <h1 id="hero-title">
-                                    Watch with <span>care.</span>
-                                </h1>
-                                <p className="hero-lede">
-                                    Responsableng Panonood for every Filipino family.
-                                </p>
-                                <div className="hero-buttons">
-                                    <a
-                                        href="/discover"
-                                        className="button button-primary"
-                                    >
-                                        Explore PROTECT{" "}
-                                        <ArrowIcon />
-                                    </a>
-                                    <a
-                                        href="/activities"
-                                        className="button button-quiet"
-                                    >
-                                        Explore activities{" "}
-                                        <span aria-hidden="true">â†“</span>
-                                    </a>
-                                </div>
-                                <div className="hero-note">
-                                    <span
-                                        className="hero-note-icon"
-                                        aria-hidden="true"
-                                    >
-                                        i
-                                    </span>
-                                    <span>
-                                        A practical guide for parents, teachers,
-                                        young people, and viewers.
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="hero-ribbon">
-                            <div className="section-shell ribbon-content">
-                                <span className="ribbon-mark">RP</span>
-                                <p>
-                                    <strong>PROTECT</strong> &nbsp; An MTRCB
-                                    guide for parents and caregivers.
-                                </p>
-                                <a href="/discover">
-                                    Explore PROTECT tips <ArrowIcon />
-                                </a>
-                                <a
-                                    className="watch-film-link"
-                                    href={`https://www.youtube.com/watch?v=${protectVideo}`}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    Watch the film <ArrowIcon />
-                                </a>
-                            </div>
+                        <div className="hero-caption">
+                            <h1 id="hero-title">
+                                <strong>Responsableng Panonood</strong>{" "}
+                                for every Filipino family.
+                            </h1>
+                            <a href="/discover" className="button button-primary">
+                                Explore PROTECT <ArrowIcon />
+                            </a>
                         </div>
                     </section>
 
