@@ -539,7 +539,7 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .footer-column a, .footer-about p { font-size: 14px; }
 .footer-bottom { min-height: 54px; font-size: 14px; }
 @media (min-width: 761px) { .rp-site .hero-section { height: calc(100svh - 182px); } }
-.hero-sound-toggle { position: absolute; right: clamp(16px, 3vw, 38px); bottom: clamp(16px, 3vw, 34px); min-height: 44px; padding: 0 15px; display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgb(255 255 255 / 56%); border-radius: 999px; color: #fff; background: rgb(8 27 41 / 76%); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px); transition: background .2s ease, transform .2s ease; }
+.hero-sound-toggle { position: absolute; right: clamp(16px, 3vw, 38px); bottom: clamp(16px, 3vw, 34px); width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 56%); border-radius: 999px; color: #fff; background: rgb(8 27 41 / 76%); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; backdrop-filter: blur(12px); transition: background .2s ease, transform .2s ease; }
 .hero-sound-toggle:hover { transform: translateY(-2px); background: rgb(8 27 41 / 94%); }
 .hero-sound-toggle svg { width: 19px; height: 19px; }
 .rp-site main > section:not(.hero-section) { scroll-margin-top: 24px; }
@@ -771,9 +771,12 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .rp-site .hero-section .hero-media {
     position: relative !important;
     height: auto !important;
-    aspect-ratio: 17 / 9;
+    aspect-ratio: 18 / 9;
 }
-.rp-site .hero-section video.hero-video-embed { object-fit: cover; }
+.rp-site .hero-section video.hero-video-embed {
+    object-fit: cover;
+    object-position: center 80%;
+}
 .rp-site .hero-section .hero-grid {
     position: relative;
     left: auto;

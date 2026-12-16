@@ -193,7 +193,6 @@ export default function Welcome({ auth, canLogin }: Props) {
                                         <path d="m17 9 5 6m0-6-5 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
                                     )}
                                 </svg>
-                                <span>{heroSoundOn ? "Sound on" : "Sound off"}</span>
                             </button>
                         </div>
                         <div className="hero-grid section-shell">
