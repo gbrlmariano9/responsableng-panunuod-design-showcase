@@ -225,10 +225,10 @@ export default function Welcome({ auth, canLogin }: Props) {
                                 <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/P%20BLOCK.jpg" alt="P" loading="lazy" />
                                 <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/R%20BLOCK.jpg" alt="R" loading="lazy" />
                                 <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/O%20BLOCK.jpg" alt="O" loading="lazy" />
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/T%20GREEN%20BLOCK.jpg" alt="T" loading="lazy" />
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/T%20YELLOW%20BLOCK.jpg" alt="T" loading="lazy" />
                                 <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/E%20BLOCK.jpg" alt="E" loading="lazy" />
                                 <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/C%20BLOCK.jpg" alt="C" loading="lazy" />
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/T%20YELLOW%20BLOCK.jpg" alt="T" loading="lazy" />
+                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/T%20GREEN%20BLOCK.jpg" alt="T" loading="lazy" />
                             </div>
                         </div>
                     </section>
