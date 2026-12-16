@@ -1,21 +1,13 @@
+import { protectLetters, resourceLinks, ResourceIcon } from "./portalContent";
 import { useRef, useState } from "react";
 import { PageHero, PortalLayout } from "@/Components/PortalLayout";
 import { ActivityStories } from "./ActivityStories";
+import { PartnerStories } from "./PartnerStories";
 import { PlatformGuides } from "./PlatformGuides";
 import { videoSearchUrl } from "./activityData";
 
 type PageKey = "activities" | "discover" | "resources" | "parental" | "partners";
 type Props = { page: PageKey };
-
-const protectLetters = [
-    { letter: "P", title: "Provide Guidance", image: "P BLOCK.jpg", color: "green", accent: "#258548", tint: "#edf7ef", summary: "You can’t pour from an empty cup. Parental figures are encouraged to stay informed and equip themselves with knowledge of essential tools when it comes to guiding children in the content that they consume, whether these be films or television programs. One educational tool is the MTRCB’s ratings and classifications, which can be used to guide child-viewers. Here’s a good rule of thumb to remember:", points: ["General Patronage is GREEN. Like the green traffic light signal ‘GO,’ materials classified as G are suitable for all ages.", "Parental Guidance is BLUE. Some scenes in these materials may require parental guidance.", "Strong Parental Guidance is RED. These materials may contain mature themes. If the child under your care is a minor, it is best to switch to a different channel.", "R-13, R-16, and R-18. Steer clear if your child is below 13, 16, or 18 years of age. These materials are for older viewers only.", "In making your home a safe viewing space, inform children about these color codes and what they mean so they can distinguish and know when and what to watch."] },
-    { letter: "R", title: "Regulate Screen Time", image: "R BLOCK.jpg", color: "blue", accent: "#1688bd", tint: "#eaf7fc", summary: "Limit screen time. Placing importance on a child’s overall well-being involves a balance of digital and recreational hours. The primer notes that excessive screen time can affect sleep, physical activity, social skills, mental health, and cognitive abilities.", points: ["Use in-app parental controls to regulate screen time and manage what media a child can access and when.", "Examples listed in the primer include Netflix, YouTube Kids, Disney+, iOS and Android settings, PlayStation, and Xbox.", "Parental controls are a tool for caregivers to use alongside active guidance."] },
-    { letter: "O", title: "Observe Co-viewing", image: "O BLOCK.jpg", color: "red", accent: "#d63c3c", tint: "#fff0ef", summary: "Observe and watch media together. Co-viewing gives your family a chance to understand what children are seeing and talk about it while it is happening.", points: ["Ask questions about the story and how your child feels about it.", "Clarify confusing or concerning scenes and check that the content is appropriate for them.", "Welcome questions, listen, and explain your point of view."] },
-    { letter: "T", title: "Teach Media Literacy", image: "T YELLOW BLOCK.jpg", color: "gold", accent: "#d5a11d", tint: "#fff8e6", summary: "Teach children to fact-check. Media literacy includes discerning truth in media, especially online. The primer cites a 2022 Pulse Asia survey finding that social media influencers, bloggers, and vloggers were seen by most Filipino adults (58%) as peddlers of fake news.", points: ["Stop and read before clicking a ‘share’ or ‘react’ button.", "Check the content. Headlines are often crafted as clickbait to elicit emotions, so remain wary.", "Ask yourself and your child: ‘How did this make you feel?’"] },
-    { letter: "E", title: "Educate", image: "E BLOCK.jpg", color: "orange", accent: "#e87522", tint: "#fff3e9", summary: "Media has both positive and negative effects and can influence children. Help them recognize these effects and use media as an opportunity to learn and create.", points: ["Discuss how programs, games, and online content can shape feelings, ideas, and behavior.", "Explore media that supports creativity, learning, and understanding of other cultures.", "Help children consider the message and audience across different genres and types of content."] },
-    { letter: "C", title: "Create a Family Media Plan", image: "C BLOCK.jpg", color: "cyan", accent: "#25a0c0", tint: "#eaf8fb", summary: "Make a family media plan together so everyone understands when, where, and how screens fit into daily life.", points: ["Set daily recreational screen-time limits and agree on device rules.", "Choose screen-free places and screen-free times, such as meals or family activities.", "Set a screen curfew and build a routine that gives priority to physical activity, sleep, and development."] },
-    { letter: "T", title: "Take the Lead", image: "T GREEN BLOCK.jpg", color: "green", accent: "#258548", tint: "#edf7ef", summary: "Take the lead by modeling responsible behavior. Children learn from what adults do, so guardians should demonstrate balanced media consumption and make time to talk.", points: ["Talk regularly with your child about what they do and experience online.", "Teach safer online habits and agree on steps to take when something feels wrong.", "Lead by example and work together toward healthier, safer internet use. Let’s PROTECT children through Responsible Guidance and Responsableng Panonood."] },
-];
 
 const tipActions = [
     [["👀", "Watch together"], ["💬", "Ask about feelings"], ["👂", "Listen closely"]],
@@ -34,19 +26,12 @@ const protectRatings = [
     { label: "R-18", name: "Restricted to ages 18+", color: "navy", file: "Movie/R-18.png" },
 ];
 
-const resourceLinks = [
-    { title: "MTRCB Official Website", detail: "Visit the MTRCB website for agency information and official updates.", href: "https://mtrcb.gov.ph", kind: "MTRCB" },
-    { title: "PROTECT Campaign", detail: "Watch the MTRCB PROTECT campaign video for parents and caregivers.", href: "https://www.youtube.com/watch?v=nQDe50L2Jhw", kind: "WATCH" },
-    { title: "MTRCB on YouTube", detail: "Browse video updates and advocacy content on the official channel.", href: "https://www.youtube.com/@MTRCBgov", kind: "VIDEO" },
-    { title: "MTRCB on Facebook", detail: "Follow the official MTRCB page for announcements and updates.", href: "https://www.facebook.com/MTRCBgov", kind: "SOCIAL" },
-];
-
-
 function ActivitiesPage() {
     return (
         <>
             <PageHero eyebrow="LEARN · JOIN · SHARE" title="Activities" description="Browse Responsableng Panonood initiatives, learning sessions, community conversations, and creative advocacy." backgroundImage="/images/Family%20Vector%20arts/PG/Mother%20And%20Son%20(PG).png" />
             <section className="portal-section section-shell">
+                <div className="portal-section-heading"><h2>RP Programs</h2></div>
                 <ActivityStories />
             </section>
             <section className="featured-video-section">
@@ -73,7 +58,10 @@ function ActivitiesPage() {
 }
 
 function DiscoverPage() {
-    const [selectedIndex, setSelectedIndex] = useState(0);
+    const [selectedIndex, setSelectedIndex] = useState(() => {
+        const match = /^#protect-([1-7])$/.exec(window.location.hash);
+        return match ? Number(match[1]) - 1 : 0;
+    });
     const letterButtons = useRef<Array<HTMLButtonElement | null>>([]);
     const selected = protectLetters[selectedIndex];
 
@@ -108,7 +96,7 @@ function DiscoverPage() {
                     <h2>Choose a letter. Explore its tip.</h2>
                     <p>Choose a colored letter to read its guidance and key reminders.</p>
                 </div>
-                <div className="protect-letter-row" role="tablist" aria-label="Choose a PROTECT letter">
+                <div id={`protect-${selectedIndex + 1}`} className="protect-letter-row" role="tablist" aria-label="Choose a PROTECT letter">
                     {protectLetters.map((item, index) => (
                         <button
                             ref={(element) => { letterButtons.current[index] = element; }}
@@ -235,6 +223,7 @@ function DiscoverPage() {
 
 function ResourcesPage() {
     const [query, setQuery] = useState("");
+    const search = useRef<HTMLInputElement>(null);
     const filteredResources = resourceLinks.filter((resource) =>
         `${resource.title} ${resource.detail} ${resource.kind}`.toLowerCase().includes(query.trim().toLowerCase()),
     );
@@ -242,17 +231,22 @@ function ResourcesPage() {
         <>
             <PageHero eyebrow="USEFUL LINKS AND GUIDES" title="Resources" description="Quick links to official MTRCB channels, campaign videos, and practical viewing guidance." backgroundImage="/images/Family%20Vector%20arts/PG/Tatay%20(PG).png" />
             <section className="portal-section section-shell">
-                <div className="resource-search">
-                    <span aria-hidden="true">⌕</span>
-                    <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search official links and guides" aria-label="Search resources" />
-                    {query && <button type="button" onClick={() => setQuery("")}>Clear</button>}
+                <div className="resource-toolbar">
+                    <div className="resource-search" role="search">
+                        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
+                            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+                        </svg>
+                        <input ref={search} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search official links and guides" aria-label="Search resources" />
+                        {query && <button type="button" onClick={() => { setQuery(""); search.current?.focus(); }}>Clear</button>}
+                    </div>
+                    <p className="resource-result-count" aria-live="polite">{filteredResources.length} {filteredResources.length === 1 ? "resource" : "resources"} available</p>
                 </div>
-                <p className="resource-result-count" aria-live="polite">{filteredResources.length} {filteredResources.length === 1 ? "resource" : "resources"} available</p>
                 <div className="resource-grid">
                     {filteredResources.map((resource) => {
                         const external = resource.href.startsWith("http");
                         return (
-                            <a className="resource-card" href={resource.href} key={resource.title} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                            <a className="resource-card" data-kind={resource.kind} href={resource.href} key={resource.title} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                                <span className="resource-icon"><ResourceIcon kind={resource.kind} /></span>
                                 <span className="resource-kind">{resource.kind}</span>
                                 <h2>{resource.title}</h2>
                                 <p>{resource.detail}</p>
@@ -263,8 +257,13 @@ function ResourcesPage() {
                 </div>
                 {filteredResources.length === 0 && <div className="resource-empty">No matching resources yet. Try “ratings”, “video”, or “MTRCB”.</div>}
                 <div className="resource-note">
-                    <strong>Looking for something specific?</strong>
-                    <p>Start with the rating guides or browse the official MTRCB channels for current announcements and materials.</p>
+                    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                        <circle cx="12" cy="12" r="10" /><path d="M12 11v6m0-10v.2" />
+                    </svg>
+                    <div>
+                        <strong>Looking for something specific?</strong>
+                        <p>Start with the rating guides or browse the official MTRCB channels for current announcements and materials.</p>
+                    </div>
                 </div>
             </section>
         </>
@@ -286,9 +285,9 @@ function PartnersPage() {
             <PageHero eyebrow="A SHARED COMMITMENT" title="Partners" description="Responsible viewing grows through the support of families, educators, communities, and public partners." backgroundImage="/images/Family%20Vector%20arts/R13/Teacher%20(R-13).png" />
             <section className="portal-section section-shell">
                 <div className="portal-section-heading">
-                    <span className="section-eyebrow">CAMPAIGN AND GUIDANCE IDENTITIES</span>
+                    <span className="section-eyebrow">CAMPAIGNS AND PARTNERS</span>
                     <h2>Working together for informed viewing</h2>
-                    <p>Official and campaign marks, alongside the communities that help bring responsible viewing conversations to life.</p>
+                    <p>Meet the people and organizations bringing responsible viewing into homes, schools, and communities.</p>
                 </div>
                 <div className="partner-logo-grid">
                     <a className="partner-logo-card" href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
@@ -307,33 +306,16 @@ function PartnersPage() {
                         <img src="/images/Logos/Always%20Check%20Parent%20Protect/ACPPRP%20BLACK.png" alt="Always Check Parent Protect" loading="lazy" />
                         <span>Always Check Parent Protect</span>
                     </div>
-                    <div className="partner-logo-card">
-                        <img src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20HIGH%20RES.png" alt="MTRCB official seal" loading="lazy" />
-                        <span>MTRCB - Official seal</span>
-                    </div>
-                    <div className="partner-logo-card partner-logo-dark">
-                        <img src="/images/Logos/PROTECT/PROTECT%20RP%20WHITE%20TEXT.png" alt="PROTECT RP" loading="lazy" />
-                        <span>PROTECT RP - Campaign mark</span>
-                    </div>
-                    <div className="partner-logo-card partner-logo-dark">
-                        <img src="/images/Logos/Always%20Check%20Parent%20Protect/ACPPRP%20WHITE.png" alt="Always Check Parent Protect" loading="lazy" />
-                        <span>Always Check Parent Protect - Campaign mark</span>
-                    </div>
+                    <a className="partner-logo-card" href="https://lu.edu.ph/" target="_blank" rel="noreferrer">
+                        <img src="/images/partners/laguna-university.webp" alt="Laguna University seal" loading="lazy" />
+                        <span>Laguna University</span>
+                    </a>
+                    <a className="partner-logo-card" href="https://malabon.gov.ph/" target="_blank" rel="noreferrer">
+                        <img src="/images/partners/malabon.png" alt="City of Malabon seal" loading="lazy" />
+                        <span>City of Malabon</span>
+                    </a>
                 </div>
-                <div className="partner-community-grid">
-                    {[
-                        ["01", "Families", "Parents and caregivers who guide viewing choices at home."],
-                        ["02", "Educators", "Teachers and schools who build media awareness with learners."],
-                        ["03", "Communities", "Local groups who make space for shared learning and conversation."],
-                        ["04", "Media partners", "Organizations that help bring responsible viewing messages to audiences."],
-                    ].map(([number, title, description]) => (
-                        <article className="partner-community-card" key={title}>
-                            <span>{number}</span>
-                            <h3>{title}</h3>
-                            <p>{description}</p>
-                        </article>
-                    ))}
-                </div>
+                <PartnerStories />
                 <div className="partner-contact">
                     <div>
                         <span className="section-eyebrow">JOIN THE CONVERSATION</span>

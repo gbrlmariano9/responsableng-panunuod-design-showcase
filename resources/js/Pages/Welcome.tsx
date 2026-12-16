@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
 import { portalNavigation as navigation, PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
-import { ActivityPreview } from "./ActivityStories";
+import { HomeSections } from "./HomeSections";
 
 type Props = PageProps<{ canLogin: boolean }>;
 
@@ -36,6 +36,8 @@ export default function Welcome({ auth, canLogin }: Props) {
     useScrollReveal();
     const [menuOpen, setMenuOpen] = useState(false);
     const [heroSoundOn, setHeroSoundOn] = useState(false);
+    const video = useRef<HTMLVideoElement>(null);
+    const [paused, setPaused] = useState(true);
     const closeMenu = () => setMenuOpen(false);
     useEffect(() => {
         if (!menuOpen) return;
@@ -166,7 +168,10 @@ export default function Welcome({ auth, canLogin }: Props) {
                             className="hero-media"
                             aria-label="MTRCB PROTECT campaign film"
                         >
-                                                        <video
+                            <video
+                                ref={video}
+                                onPlay={() => setPaused(false)}
+                                onPause={() => setPaused(true)}
                                 className="hero-video-embed"
                                 src={heroVideo}
                                 title="MTRCB Umbrella advocacy video"
@@ -177,6 +182,21 @@ export default function Welcome({ auth, canLogin }: Props) {
                                 playsInline
                                 preload="metadata"
                             />
+                            <button
+                                type="button"
+                                className="hero-sound-toggle hero-playback"
+                                aria-label={paused ? "Play hero video" : "Pause hero video"}
+                                onClick={() => {
+                                    const player = video.current;
+                                    if (!player) return;
+                                    if (player.paused) player.play().catch(() => setPaused(true));
+                                    else player.pause();
+                                }}
+                            >
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d={paused ? "M6 3v18l15-9Z" : "M5 4h5v16H5zm9 0h5v16h-5z"} />
+                                </svg>
+                            </button>
                             <button
                                 className="hero-sound-toggle"
                                 type="button"
@@ -205,62 +225,8 @@ export default function Welcome({ auth, canLogin }: Props) {
                         </div>
                     </section>
 
-                    <section className="home-spotlight-section section-shell" aria-labelledby="home-spotlight-title">
-                        <div className="home-section-heading">
-                            <span className="section-eyebrow">LEARN · JOIN · SHARE</span>
-                            <h2 id="home-spotlight-title">Explore activities</h2>
-                        </div>
-                        <ActivityPreview />
-                    </section>
-
-                    <section className="home-protect-section" aria-labelledby="home-protect-title">
-                        <div className="section-shell home-protect-layout">
-                            <div className="home-protect-copy">
-                                <span className="section-eyebrow">A QUICK GUIDE FOR FAMILIES</span>
-                                <h2 id="home-protect-title">Discover RP PROTECT</h2>
-                                <p>Seven practical reminders for more thoughtful family viewing.</p>
-                                <Link className="home-summary-link" href="/discover">View the PROTECT tips <ArrowIcon /></Link>
-                            </div>
-                            <div className="home-protect-letters" aria-label="P R O T E C T">
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/P%20BLOCK.jpg" alt="P" loading="lazy" />
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/R%20BLOCK.jpg" alt="R" loading="lazy" />
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/O%20BLOCK.jpg" alt="O" loading="lazy" />
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/T%20YELLOW%20BLOCK.jpg" alt="T" loading="lazy" />
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/E%20BLOCK.jpg" alt="E" loading="lazy" />
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/C%20BLOCK.jpg" alt="C" loading="lazy" />
-                                <img src="/images/PROTECT/Stack%20up%20Blocks/Blocks/T%20GREEN%20BLOCK.jpg" alt="T" loading="lazy" />
-                            </div>
-                        </div>
-                    </section>
-
-                    <section className="home-page-section home-resources-section section-shell" aria-labelledby="home-resources-title">
-                        <div className="home-page-intro">
-                            <span className="section-eyebrow">TOOLS FOR RESPONSIBLE VIEWING</span>
-                            <h2 id="home-resources-title">Resources</h2>
-                            <p>Find useful links, official channels, and materials in one place.</p>
-                        </div>
-                        <Link className="home-more-card" href="/resources">
-                            <span className="home-card-kicker">LINKS AND GUIDES</span>
-                            <div className="home-resource-mark" aria-hidden="true">RP</div>
-                            <span className="home-summary-link">Browse resources <ArrowIcon /></span>
-                        </Link>
-                    </section>
-
-                    <section className="home-page-section home-partners-section section-shell" aria-labelledby="home-partners-title">
-                        <div className="home-page-intro">
-                            <span className="section-eyebrow">A SHARED COMMITMENT</span>
-                            <h2 id="home-partners-title">Partners</h2>
-                            <p>Responsible viewing grows stronger with the support of our partners and communities.</p>
-                        </div>
-                        <Link className="home-more-card" href="/partners">
-                            <span className="home-card-kicker">CAMPAIGN IDENTITIES</span>
-                            <div className="home-partner-preview" aria-hidden="true">
-                                <img src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png" alt="" loading="lazy" />
-                                <img src="/images/Logos/PROTECT/PROTECT%20RP%20BLUE%20TEXT.png" alt="" loading="lazy" />
-                            </div>
-                            <span className="home-summary-link">Meet our partners <ArrowIcon /></span>
-                        </Link>
-                    </section></main>
+                    <HomeSections />
+                </main>
 
                 <PortalFooter />
             </div>
