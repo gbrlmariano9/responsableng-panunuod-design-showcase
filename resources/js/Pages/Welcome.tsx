@@ -1,3 +1,4 @@
+import { DisplaySettings } from "@/Components/DisplaySettings";
 import { useEffect, useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
 import { portalNavigation as navigation, PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
@@ -156,6 +157,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                             )}
                         </div>
                     </nav>
+                    <DisplaySettings closeMenu={() => setMenuOpen(false)} />
                 </header>
 
                 <main>

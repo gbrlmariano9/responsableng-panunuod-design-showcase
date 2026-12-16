@@ -1,3 +1,4 @@
+import { DisplaySettings } from "@/Components/DisplaySettings";
 import { ReactNode, useEffect, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
 
@@ -229,6 +230,7 @@ export function PortalLayout({
                             ))}
                         </div>
                     </nav>
+                    <DisplaySettings closeMenu={() => setMenuOpen(false)} />
                 </header>
                 <main>{children}</main>
                 <PortalFooter />
