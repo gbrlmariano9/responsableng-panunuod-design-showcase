@@ -12,7 +12,8 @@ type Post = {
     program: number;
     title: string;
     headline?: string;
-    date?: string;
+    postedOn?: string;
+    eventDate?: string;
     caption: string;
     location?: string;
     facebook?: string;
@@ -26,11 +27,11 @@ const wellbeingPhotos = Object.keys(import.meta.glob(
     { query: "?url" }
 )).sort().map(path => path.split("/activities/")[1]);
 
-const posts: Post[] = [
+const activities: Post[] = [
     {
         program: 0, title: "Healthy minds pave the way for Productive lives",
         headline: "Healthy minds pave the way for Productive lives",
-        date: "October 13, 2023",
+        eventDate: "2023-10-13",
         hashtags: ["MTRCBCares"],
         caption: `In compliance with Republic Act No. 11036 (Mental Health Act), the Movie and Television Review and Classification Board (MTRCB) organized a seminar on 13th October 2023, titled "Loving My Own Story." The act provides evidence-based mental health programs for the workplace to promote mental health awareness and eliminate stigma and discrimination.
 
@@ -42,7 +43,7 @@ The seminar formed part of the initiatives of the Agency's Health and Wellness C
     {
         program: 0, title: "The Art of Well-being",
         headline: "The Art of Well-being: A Happiness Psychology Seminar",
-        date: "April 5, 2024",
+        eventDate: "2024-04-05",
         caption: `On 05 April 2024, the MTRCB Health and Wellness Committee headed by Dr. Lillian "Ali" Ng-Gui conducted a stress management seminar for the MTRCB workforce, Resource Person Psalms Dominic Gregorio, Registered Psychometrician and Human Resource Associate led an engaging workshop that encouraged employees to gain a deeper understanding on how to attain happiness in the workplace.
 
 The conduct of the event is a manifestation of the commitment of the Agency to journey towards empowerment and provide adequate support to uplift the spirit of its human resources achieving a workplace where every voice is heard, every individual is valued, and every smile reflects genuine well-being.`,
@@ -54,7 +55,7 @@ The conduct of the event is a manifestation of the commitment of the Agency to j
     {
         program: 0, title: "Laguna University educational tour",
         headline: "MTRCB, conducts Responsableng Panonood Seminar for Laguna University Student during Educational Tour",
-        date: "November 12",
+        eventDate: "2025-11-12",
         location: "MTRCB Office, Quezon City",
         hashtags: ["MTRCBServes", "ResponsablengPanonood"],
         caption: `The Movie and Television Review and Classification Board (MTRCB) welcomed Communication Arts students from Laguna University for an educational tour and Responsableng Panonood (RP) Seminar on Wednesday, November 12 at the MTRCB office in Quezon City.
@@ -83,6 +84,13 @@ As part of the tour, the students also explored various facilities of the Board,
         caption: "Families in different countries compare local film ratings in an online discussion.", photos: [],
     },
 ];
+
+// ISO dates sort chronologically. Use the event date until a publication date is available.
+const sortDate = (post: Post) => post.postedOn ?? post.eventDate ?? "";
+const posts = [...activities].sort((a, b) => sortDate(b).localeCompare(sortDate(a)));
+const dateLabel = new Intl.DateTimeFormat("en-US", {
+    month: "long", day: "numeric", year: "numeric", timeZone: "UTC",
+});
 
 function currentCategory() {
     const match = /^#category-(\d+)$/.exec(window.location.hash);
@@ -126,7 +134,7 @@ function AlbumGrid({ stories }: { stories: Post[] }) {
             <div className="activity-albums" aria-live="polite">
                 {stories.map(post => (
                     <button type="button" key={post.title} onClick={() => open(post)} aria-haspopup="dialog" aria-label={`Open ${post.title}`}>
-                        {post.date && <span className="program-date">{post.date}</span>}
+                        {sortDate(post) && <span className="program-date">{dateLabel.format(new Date(sortDate(post)))}</span>}
                         {post.photos.length ? (
                             <img src={`/images/activities/${post.photos[0]}`} alt="" loading="lazy" />
                         ) : <div className="program-placeholder" aria-hidden="true" />}
