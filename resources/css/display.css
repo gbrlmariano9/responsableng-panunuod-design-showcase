@@ -122,7 +122,7 @@ html[data-rp-theme=dark] .rp-site {
     --line: var(--edge);
 }
 html[data-rp-theme=dark] .rp-site :is(.rp-header,.rp-nav,.mobile-menu-button,.display-trigger,.resource-search,
-.resource-card,.resource-shortcuts a,.program-list button,.family-preview,.program-info,.partner-track article,
+.resource-card,.resource-shortcuts a,.family-preview,.partner-track article,
 .partner-picker button,.protect-tip-copy,.protect-rating-guide,.protect-tip-controls button,
 .activity-albums button,.rp-choices button,.rp-checks label,.rp-story,.rp-feature,.guide-downloads a,.activity-dialog,.album-close,.story-controls button) {
     background: var(--surface);
@@ -137,19 +137,19 @@ html[data-rp-theme=dark] .rp-site :is(.featured-video-section,.family-strip,
     border-color: var(--edge);
 }
 html[data-rp-theme=dark] .home-spotlight-section::before { background: var(--canvas); }
-html[data-rp-theme=dark] .rp-site :is(.rp-nav-links a,.sign-in-link,.home-page-intro p,.program-info p,
+html[data-rp-theme=dark] .rp-site :is(.rp-nav-links a,.sign-in-link,.home-page-intro p,
 .partner-track p,.program-caption,.protect-intro-copy p,.protect-tip-copy p,.protect-tip-copy ul,
 .protect-question-card p,.protect-rating-heading strong,.protect-rating-card small,.screen-time-tool-group strong,
 .protect-rating-heading span:not(.protect-rating-icon),.album-link small) { color: var(--ink); }
 html[data-rp-theme=dark] .rp-site :is(.rp-nav-links a.active,.rp-nav-links a:hover,.home-summary-link,
-.program-info a,.partner-track a,.partner-track button,.section-eyebrow,.album-link,.program-location,
+.partner-track a,.partner-track button,.section-eyebrow,.album-link,.program-location,
 .resource-kind,.resource-open,.guide-status strong,.rp-checks label strong,.protect-question-card strong,
 .protect-question-card h3,.preview-actions a,.protect-tip-heading h3,.protect-tip-step,.protect-rating-card strong) {
     color: var(--action);
 }
-html[data-rp-theme=dark] .rp-site :is(.program-list button[aria-pressed=true],.rp-choices button[aria-pressed=true],
+html[data-rp-theme=dark] .rp-site :is(.rp-choices button[aria-pressed=true],
 .partner-picker button[aria-pressed=true],.preview-actions a:first-child,.guide-downloads a:first-child,
-.button-primary,.button-nav,.story-controls button:hover,.program-list button:hover,.display-trigger:hover) {
+.button-primary,.button-nav,.story-controls button:hover,.display-trigger:hover) {
     background: var(--action);
     color: #092238;
     border-color: var(--action);
@@ -185,12 +185,12 @@ html[data-rp-contrast][data-rp-theme=dark] .rp-site {
     --edge: #cee6ff;
     --action: #baf3ff;
 }
-html[data-rp-contrast] .rp-site :is(.program-caption,.program-info p,.home-page-intro p,.portal-section-heading p,
+html[data-rp-contrast] .rp-site :is(.program-caption,.home-page-intro p,.portal-section-heading p,
 .partner-track p,.protect-intro-copy p,.protect-tip-copy p,.protect-tip-copy ul,.protect-question-card p,
 .protect-rating-card small,.sign-in-link,.rp-nav-links a,.resource-card p) { color: var(--muted); }
 html[data-rp-contrast] .rp-site :is(.rp-footer,.content-hero,.home-protect-section,.hero-caption,.partner-contact) :is(p,span,a:not(.button)) { color: white; }
 html[data-rp-contrast] .rp-site :is(.resource-card,.resource-search,.activity-albums button,.display-panel,
-.rp-checks label,.partner-picker button,.program-list button,.rp-choices button,.display-panel button,.display-trigger) {
+.rp-checks label,.partner-picker button,.rp-choices button,.display-panel button,.display-trigger) {
     border-color: var(--edge);
 }
 html[data-rp-contrast] .rp-site a { text-decoration: underline; text-underline-offset: .2em; }

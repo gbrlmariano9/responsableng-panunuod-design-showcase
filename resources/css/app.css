@@ -257,7 +257,25 @@ a { color: inherit; }
 .partner-contact .button { flex: 0 0 auto; }
 
 .rp-footer { background: #10263b; color: #fff; }
-.footer-main { padding-block: 42px 35px; display: grid; grid-template-columns: 1.35fr .8fr 1fr .8fr; gap: 42px; }
+.back-to-top {
+    position: fixed;
+    z-index: 15;
+    right: calc(clamp(16px, 3vw, 32px) + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgb(255 255 255 / 65%);
+    border-radius: 50%;
+    background: #10263b;
+    color: white;
+    box-shadow: 0 4px 14px rgb(8 27 41 / 24%);
+    cursor: pointer;
+}
+.back-to-top:hover { background: #176f8b; }
+.back-to-top:focus-visible { outline: 3px solid #39c5e6; outline-offset: 3px; }
+.footer-main { padding-block: 42px 35px; display: grid; grid-template-columns: 1.35fr .8fr 1fr max-content; gap: 42px; }
 .footer-about>.rp-wordmark, .footer-about>a { text-decoration: none; }
 .mtrcb-logo { display: block; width: 124px; height: auto; object-fit: contain; background: white; }
 .footer-mtrcb-logo { margin-top: 19px; width: 101px; padding: 4px; box-sizing: border-box; }
@@ -268,10 +286,10 @@ a { color: inherit; }
 .footer-column a:hover { color: #a9d7e9; }.footer-column a span { color: #8dbed1; }
 .footer-column a.footer-social-link { display: inline-flex; align-items: center; gap: 8px; }
 .footer-social-icon { width: 15px; height: 15px; flex: 0 0 15px; color: #91cfe4; }
-.footer-agency { align-self: start; justify-self: end; text-align: center; }
-.footer-agency .mtrcb-logo { width: 112px; margin-bottom: 8px; }
+.footer-agency { display: grid; justify-items: center; align-self: start; justify-self: end; text-align: center; gap: 12px; }
+.footer-agency .mtrcb-logo { width: 112px; }
 .footer-agency .portal-footer-logo { background: transparent; }
-.footer-agency small { color: #c2cdd4; font-size: 0.875rem; line-height: 1.5; letter-spacing: .1em; }
+.footer-agency small { color: #c2cdd4; font-size: 0.875rem; line-height: 1.5; letter-spacing: .04em; text-wrap: balance; }
 .footer-bottom { min-height: 45px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid rgb(255 255 255 / 14%); color: #aebdc7; font-size: 0.875rem; }
 .footer-bottom a { display: inline-flex; align-items: center; gap: 6px; color: #d3e0e6; text-decoration: none; }
 .footer-bottom a svg { width: 12px; }
@@ -514,6 +532,13 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .rp-nav-links a.active { color: #146f8b; font-weight: 800; }
 .rp-brand .rp-wordmark-text strong { font-size: clamp(1.375rem, 1.8vw, 1.625rem); }
 .footer-main { padding-block: 54px 43px; }
+@media (min-width: 761px) and (max-width: 960px) {
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .footer-agency { grid-area: 1 / 2; justify-self: start; }
+}
+@media (max-width: 760px) {
+    .footer-agency { grid-column: 1 / -1; justify-self: center; }
+}
 .footer-column h2 { font-size: 0.9375rem; }
 .footer-column a, .footer-about p { font-size: 0.875rem; }
 .footer-bottom { min-height: 54px; font-size: 0.875rem; }
@@ -1358,74 +1383,6 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
     grid-template-columns: 1fr auto;
     align-items: center;
 }
-.home-spotlight-section .section-eyebrow { grid-column: 1 / -1; }
-.program-browser {
-    display: grid;
-    grid-template-columns: minmax(275px, 1fr) minmax(0, 2fr);
-    gap: clamp(20px, 3vw, 42px);
-}
-.program-list { display: grid; gap: 10px; }
-.program-list button {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 16px 12px 12px;
-    border-radius: 16px;
-    background: white;
-    border: 1px solid #dce7ec;
-    color: var(--navy);
-    font-size: clamp(1rem, 1.45vw, 1.25rem);
-    font-weight: 700;
-}
-.program-list img { width: 68px; height: 58px; object-fit: cover; border-radius: 10px; }
-.program-list svg { width: 18px; margin-left: auto; }
-.program-list button:hover { border-color: #3a91a6; }
-.program-list button[aria-pressed=true] {
-    background: var(--navy);
-    color: white;
-    border-color: var(--navy);
-    box-shadow: 0 8px 18px #132c431c;
-}
-.program-list button:focus-visible { outline: 3px solid #2794ac; outline-offset: 2px; }
-#program-feature {
-    background: white;
-    display: grid;
-    grid-template-rows: 1fr auto;
-    overflow: hidden;
-    border-radius: 22px;
-    box-shadow: 0 8px 30px #142b4310;
-}
-.program-photo { position: relative; min-height: clamp(240px, 24vw, 330px); background: #d9e8ef; }
-.program-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
-.program-photo span {
-    position: absolute;
-    left: 18px;
-    top: 18px;
-    border-radius: 24px;
-    background: #102940e8;
-    padding: 7px 14px;
-    color: white;
-    font-weight: 700;
-    font-size: 0.875rem;
-}
-.program-info { padding: clamp(20px, 2.3vw, 32px); }
-.program-info h3 { font-size: clamp(1.4375rem, 2.2vw, 2rem); line-height: 1.15; color: var(--navy); font-weight: 700; }
-.program-info p { line-height: 1.55; color: #465d70; margin: 10px 0 16px; }
-.program-info a { color: #126481; font-weight: 700; }
-.program-info a:hover { text-decoration: underline; }
-@media (prefers-reduced-motion: no-preference) {
-    .program-photo img { animation: program-fade .35s ease-out; }
-    .program-list button { transition: background .2s, color .2s, border-color .2s; }
-    @keyframes program-fade { from { opacity: .45; } to { opacity: 1; } }
-}
-@media (max-width: 800px) {
-    .program-browser { grid-template-columns: 1fr; gap: 18px; }
-    .program-list { display: flex; flex-wrap: wrap; gap: 8px; }
-    .program-list button { padding: 8px 12px; min-height: 44px; font-size: 0.875rem; border-radius: 24px; }
-    .program-list img, .program-list svg { display: none; }
-    .program-photo { aspect-ratio: 16 / 9; min-height: 0; }
-}
 @media (max-width: 540px) {
     .home-spotlight-section .home-section-heading { display: block; }
-    .program-list button { flex: 1 0 auto; justify-content: center; }
 }

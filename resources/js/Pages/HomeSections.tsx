@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@inertiajs/react";
-import { ActivityPreview } from "./ActivityStories";
+import { RecentPosts } from "./ActivityStories";
 import { guides } from "./PlatformGuides";
 import { groups, cards } from "./PartnerStories";
 import { protectLetters, resourceLinks, ResourceIcon } from "./portalContent";
@@ -110,11 +110,10 @@ export function HomeSections() {
         <>
             <section className="home-spotlight-section section-shell" aria-labelledby="home-spotlight-title">
                 <div className="home-section-heading">
-                    <span className="section-eyebrow">RP Programs</span>
-                    <h2 id="home-spotlight-title">Explore activities</h2>
+                    <h2 id="home-spotlight-title">Recent Posts</h2>
                     <Link className="home-summary-link" href="/activities">View all activities →</Link>
                 </div>
-                <ActivityPreview />
+                <RecentPosts />
             </section>
             <HomeProtect />
             <section className="section-shell home-split" aria-labelledby="home-resources-title">

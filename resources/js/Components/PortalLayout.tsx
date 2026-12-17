@@ -58,6 +58,37 @@ export function SocialIcon({ network }: { network: "facebook" | "youtube" }) {
     );
 }
 
+function BackToTop() {
+    const [visible, setVisible] = useState(false);
+
+    useEffect(() => {
+        const update = () => setVisible(window.scrollY > 300);
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        return () => window.removeEventListener("scroll", update);
+    }, []);
+
+    if (!visible) return null;
+
+    return (
+        <button
+            type="button"
+            className="back-to-top"
+            aria-label="Back to top"
+            title="Back to top"
+            onClick={() => {
+                document.querySelector<HTMLElement>(".rp-header a")?.focus({ preventScroll: true });
+                window.scrollTo({ top: 0 });
+            }}
+        >
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 20V4m-7 7 7-7 7 7" />
+            </svg>
+        </button>
+    );
+}
+
 export function PortalFooter() {
     return (
         <footer className="rp-footer">
@@ -124,6 +155,7 @@ export function PortalFooter() {
                 </a>
                 <span>Republic of the Philippines</span>
             </div>
+            <BackToTop />
         </footer>
     );
 }

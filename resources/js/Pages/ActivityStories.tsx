@@ -1,12 +1,11 @@
-import { Link } from "@inertiajs/react";
 import { useEffect, useRef, useState } from "react";
 
 const programs = [
-    { name: "RP Seminars", cover: "1A5RvRdbeg.jpg" },
-    { name: "RP Paggabay", cover: "4.webp" },
-    { name: "RP Pulong", cover: "43.webp" },
-    { name: "RP Paglikha", cover: "63.webp" },
-    { name: "RP Global", cover: "66.webp" },
+    { name: "RP Seminars" },
+    { name: "RP Paggabay" },
+    { name: "RP Pulong" },
+    { name: "RP Paglikha" },
+    { name: "RP Global" },
 ];
 
 type Post = {
@@ -29,19 +28,16 @@ const wellbeingPhotos = Object.keys(import.meta.glob(
 
 const posts: Post[] = [
     {
-        program: 0, title: "Laguna University educational tour",
-        headline: "MTRCB, conducts Responsableng Panonood Seminar for Laguna University Student during Educational Tour",
-        date: "November 12",
-        location: "MTRCB Office, Quezon City",
-        hashtags: ["MTRCBServes", "ResponsablengPanonood"],
-        caption: `The Movie and Television Review and Classification Board (MTRCB) welcomed Communication Arts students from Laguna University for an educational tour and Responsableng Panonood (RP) Seminar on Wednesday, November 12 at the MTRCB office in Quezon City.
+        program: 0, title: "Healthy minds pave the way for Productive lives",
+        headline: "Healthy minds pave the way for Productive lives",
+        date: "October 13, 2023",
+        hashtags: ["MTRCBCares"],
+        caption: `In compliance with Republic Act No. 11036 (Mental Health Act), the Movie and Television Review and Classification Board (MTRCB) organized a seminar on 13th October 2023, titled "Loving My Own Story." The act provides evidence-based mental health programs for the workplace to promote mental health awareness and eliminate stigma and discrimination.
 
-Facilitated by the Public Information Unit, the visit aimed to deepen the students’ understanding of the agency’s mandate, particularly in promoting media literacy and responsible viewing among the youth.
+Dr. Carmencita "Chit" Salonga, a renowned professional with extensive experience in guidance counseling and psychology, served as the event's resource person. During the seminar, Dr. Salonga emphasized the importance of self-care and shared practical coping practices to overcome stress and anxiety.
 
-Board Member Racquel Maria Cruz led an engaging discussion on the history of the Board, its mandate and core functions, as well as the ratings and classification system applied to films and television programs.
-
-As part of the tour, the students also explored various facilities of the Board, including the Registration Area, Preview Rooms, Mini Theater, and the Monitoring Area where all cable and free television channels in the Philippines are monitored.`,
-        facebook: "1A5RvRdbeg", photos: ["1A5RvRdbeg.jpg"],
+The seminar formed part of the initiatives of the Agency's Health and Wellness Committee and was attended by MTRCB Board Members, Officials, and Employees.`,
+        location: "Luxent Hotel", facebook: "18mzv9SVyP", photos: ["18mzv9SVyP.jpg"], related: true,
     },
     {
         program: 0, title: "The Art of Well-being",
@@ -56,16 +52,19 @@ The conduct of the event is a manifestation of the commitment of the Agency to j
         related: true,
     },
     {
-        program: 0, title: "Healthy minds and productive lives",
-        headline: "Healthy minds pave the way for Productive lives",
-        date: "October 13, 2023",
-        hashtags: ["MTRCBCares"],
-        caption: `In compliance with Republic Act No. 11036 (Mental Health Act), the Movie and Television Review and Classification Board (MTRCB) organized a seminar on 13th October 2023, titled "Loving My Own Story." The act provides evidence-based mental health programs for the workplace to promote mental health awareness and eliminate stigma and discrimination.
+        program: 0, title: "Laguna University educational tour",
+        headline: "MTRCB, conducts Responsableng Panonood Seminar for Laguna University Student during Educational Tour",
+        date: "November 12",
+        location: "MTRCB Office, Quezon City",
+        hashtags: ["MTRCBServes", "ResponsablengPanonood"],
+        caption: `The Movie and Television Review and Classification Board (MTRCB) welcomed Communication Arts students from Laguna University for an educational tour and Responsableng Panonood (RP) Seminar on Wednesday, November 12 at the MTRCB office in Quezon City.
 
-Dr. Carmencita "Chit" Salonga, a renowned professional with extensive experience in guidance counseling and psychology, served as the event's resource person. During the seminar, Dr. Salonga emphasized the importance of self-care and shared practical coping practices to overcome stress and anxiety.
+Facilitated by the Public Information Unit, the visit aimed to deepen the students’ understanding of the agency’s mandate, particularly in promoting media literacy and responsible viewing among the youth.
 
-The seminar formed part of the initiatives of the Agency's Health and Wellness Committee and was attended by MTRCB Board Members, Officials, and Employees.`,
-        location: "Luxent Hotel", facebook: "18mzv9SVyP", photos: ["18mzv9SVyP.jpg"], related: true,
+Board Member Racquel Maria Cruz led an engaging discussion on the history of the Board, its mandate and core functions, as well as the ratings and classification system applied to films and television programs.
+
+As part of the tour, the students also explored various facilities of the Board, including the Registration Area, Preview Rooms, Mini Theater, and the Monitoring Area where all cable and free television channels in the Philippines are monitored.`,
+        facebook: "1A5RvRdbeg", photos: ["1A5RvRdbeg.jpg"],
     },
     {
         program: 1, title: "Family viewing workshop",
@@ -84,46 +83,6 @@ The seminar formed part of the initiatives of the Agency's Health and Wellness C
         caption: "Families in different countries compare local film ratings in an online discussion.", photos: [],
     },
 ];
-const previews = [
-    "Join Laguna University students on a tour of MTRCB’s monitoring room and learn how programs are rated.",
-    "Explore simple ways to choose age-appropriate shows and set viewing routines together.",
-    "See how parents and educators can start a conversation about difficult scenes.",
-    "Turn a responsible viewing message into a poster with young artists.",
-    "Explore how Filipino families abroad navigate different film rating systems.",
-];
-
-export function ActivityPreview() {
-    const [active, select] = useState(0);
-    const program = programs[active];
-    const story = posts.find(post => post.program === active)!;
-    return (
-        <div className="program-browser">
-            <div className="program-list" role="group" aria-label="Preview an RP program">
-                {programs.map((item, i) => (
-                    <button type="button" key={item.name} aria-pressed={active === i}
-                        aria-controls="program-feature" onClick={() => select(i)}>
-                        <img src={`/images/activities/${item.cover}`} loading="lazy" alt="" />
-                        {item.name}
-                        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="m7 4 6 6-6 6" />
-                        </svg>
-                    </button>
-                ))}
-            </div>
-            <article id="program-feature" aria-live="polite">
-                <div key={program.name} className="program-photo">
-                    <img src={`/images/activities/${program.cover}`} alt="" loading="lazy" />
-                    <span>{story.facebook ? program.name : `${program.name} · Sample`}</span>
-                </div>
-                <div className="program-info">
-                    <h3>{story.title}</h3>
-                    <p>{previews[active]}</p>
-                    <Link href={`/activities#category-${active}`}>Explore {program.name} →</Link>
-                </div>
-            </article>
-        </div>
-    );
-}
 
 function currentCategory() {
     const match = /^#category-(\d+)$/.exec(window.location.hash);
@@ -132,7 +91,6 @@ function currentCategory() {
 
 export function ActivityStories() {
     const [category, select] = useState(currentCategory);
-    const [opened, open] = useState<number | null>(null);
     useEffect(() => {
         const sync = () => select(currentCategory());
         window.addEventListener("hashchange", sync);
@@ -152,9 +110,22 @@ export function ActivityStories() {
                     }}>{name}</button>
                 ))}
             </div>
+            <AlbumGrid stories={posts.filter(post => category === -1 || category === post.program)} />
+        </>
+    );
+}
+
+export function RecentPosts() {
+    return <AlbumGrid stories={posts.filter(post => post.facebook).slice(0, 3)} />;
+}
+
+function AlbumGrid({ stories }: { stories: Post[] }) {
+    const [opened, open] = useState<Post | null>(null);
+    return (
+        <>
             <div className="activity-albums" aria-live="polite">
-                {posts.map((post, i) => (category === -1 || category === post.program) && (
-                    <button type="button" key={post.title} onClick={() => open(i)} aria-haspopup="dialog" aria-label={`Open ${post.title}`}>
+                {stories.map(post => (
+                    <button type="button" key={post.title} onClick={() => open(post)} aria-haspopup="dialog" aria-label={`Open ${post.title}`}>
                         {post.date && <span className="program-date">{post.date}</span>}
                         {post.photos.length ? (
                             <img src={`/images/activities/${post.photos[0]}`} alt="" loading="lazy" />
@@ -169,7 +140,7 @@ export function ActivityStories() {
                     </button>
                 ))}
             </div>
-            {opened !== null && <Album post={posts[opened]} close={() => open(null)} />}
+            {opened && <Album post={opened} close={() => open(null)} />}
         </>
     );
 }
