@@ -1142,6 +1142,53 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 }
 
 /* Parental controls */
+.parental-intro {
+    --intro-space: clamp(20px, 3vw, 40px);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--intro-space);
+    margin-top: clamp(28px, 4vw, 52px);
+    padding: var(--intro-space);
+    background: color-mix(in srgb, #32a6ae 9%, var(--paper));
+    border-radius: 22px;
+}
+.parental-intro > div + div {
+    border-left: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+    padding-left: var(--intro-space);
+}
+.parental-intro h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+}
+.parental-intro svg {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    background: #126478;
+    border-radius: 50%;
+    fill: none;
+    stroke: white;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.parental-intro p { margin: 14px 0 0; color: var(--ink); line-height: 1.7; }
+.parental-intro + .family-guides { padding-top: clamp(32px, 4vw, 52px); }
+@media (max-width: 840px) {
+    .parental-intro { grid-template-columns: 1fr; }
+    .parental-intro > div + div {
+        border-left: 0;
+        padding-left: 0;
+        border-top: 1px solid color-mix(in srgb, var(--muted) 35%, transparent);
+        padding-top: var(--intro-space);
+    }
+}
 .family-guides { --platform: #195dc3; }
 .family-guides[data-platform=YouTube] { --platform: #b51e33; }
 .family-guides[data-platform=Netflix] { --platform: #981b31; }

@@ -274,6 +274,28 @@ function ParentalPage() {
     return (
         <>
             <PageHero eyebrow="TOOLS FOR PARENTS AND CAREGIVERS" title="Parental Controls" backgroundImage="/images/Family%20Vector%20arts/PG/Lola%20(PG).png" />
+            <section className="section-shell parental-intro" aria-label="About parental controls">
+                <div>
+                    <h2>
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+                            <circle cx="9" cy="7" r="2" />
+                            <circle cx="15" cy="17" r="2" />
+                        </svg>
+                        What are parental controls?
+                    </h2>
+                    <p>Parental Controls are settings or features that allow parents or guardians to manage, monitor, and restrict children's use of apps, streaming services, websites, and devices.</p>
+                </div>
+                <div>
+                    <h2>
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5zM8.5 12l2.5 2.5 5-5" />
+                        </svg>
+                        Why do they matter?
+                    </h2>
+                    <p>These features help ensure that children are exposed only to age-appropriate content and use digital platforms safely and responsibly.</p>
+                </div>
+            </section>
             <PlatformGuides />
         </>
     );
