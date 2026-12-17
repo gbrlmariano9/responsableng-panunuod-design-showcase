@@ -42,7 +42,8 @@ export function PlatformGuides() {
         <section id={guide.name.toLowerCase()} className="portal-section section-shell family-guides" data-platform={guide.name}>
             <div className="portal-section-heading">
                 <h2>Which app does your family use?</h2>
-                <p>Follow along in the app. These checklists only track your progress while this page is open. Menus may vary by device and account.</p>
+                <p>Select the apps, streaming services, and digital platforms your family regularly uses.</p>
+                <p className="pt-3">Follow the step-by-step guides to enable parental controls, set age restrictions, filter inappropriate content, manage screen time, restrict app access, and keep children safe online.</p>
             </div>
             <div className="rp-choices" role="group" aria-label="Choose a platform">
                 {guides.map(({ name }, i) => (

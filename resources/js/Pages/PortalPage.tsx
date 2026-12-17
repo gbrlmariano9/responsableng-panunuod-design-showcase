@@ -273,7 +273,7 @@ function ResourcesPage() {
 function ParentalPage() {
     return (
         <>
-            <PageHero eyebrow="TOOLS FOR PARENTS AND CAREGIVERS" title="Parental Controls" backgroundImage="/images/Family%20Vector%20arts/PG/Lola%20(PG).png" />
+            <PageHero eyebrow="TOOLS FOR PARENTS AND GUARDIANS" title="Parental Controls" backgroundImage="/images/Family%20Vector%20arts/PG/Lola%20(PG).png" />
             <section className="section-shell parental-intro" aria-label="About parental controls">
                 <div>
                     <h2>
