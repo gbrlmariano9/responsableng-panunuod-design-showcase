@@ -46,7 +46,16 @@ export function useScrollReveal() {
     }, []);
 }
 
-export function SocialIcon({ network }: { network: "facebook" | "youtube" }) {
+export function SocialIcon({ network }: { network: "facebook" | "youtube" | "website" }) {
+    if (network === "website") {
+        return (
+            <svg className="footer-social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <circle cx="12" cy="12" r="10" />
+                <ellipse cx="12" cy="12" rx="4" ry="10" />
+                <path d="M2 12h20" />
+            </svg>
+        );
+    }
     return network === "facebook" ? (
         <svg className="footer-social-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
             <path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.3H7.7V13h2.7v8h3.1z" />
@@ -89,6 +98,29 @@ function BackToTop() {
     );
 }
 
+export function AgencyMasthead() {
+    return (
+        <div className="gov-masthead">
+            <a
+                className="gov-mtrcb-mark"
+                href="https://mtrcb.gov.ph"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Visit the official MTRCB website"
+            >
+                <img
+                    src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png"
+                    alt="MTRCB"
+                />
+            </a>
+            <div className="gov-agency-name">
+                <span className="gov-republic">Republic of the Philippines</span>
+                Movie and Television <span className="gov-board">Review and Classification Board</span>
+            </div>
+        </div>
+    );
+}
+
 export function PortalFooter() {
     return (
         <footer className="rp-footer">
@@ -102,8 +134,8 @@ export function PortalFooter() {
                         </span>
                     </Link>
                     <img
-                        className="footer-mtrcb-logo"
-                        src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png"
+                        className="portal-footer-logo"
+                        src="/images/Logos/MTRCB/MTRCB%20LOGO%20WHITE%20TEXT%20HIGH%20RES.png"
                         alt="MTRCB"
                         loading="lazy"
                     />
@@ -133,27 +165,31 @@ export function PortalFooter() {
                             <SocialIcon network="youtube" />
                             MTRCB on YouTube <span>↗</span>
                         </a>
-                        <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
+                        <a className="footer-social-link" href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
+                            <SocialIcon network="website" />
                             MTRCB official website <span>↗</span>
                         </a>
                     </div>
                 </div>
                 <div className="footer-agency">
                     <img
-                        className="mtrcb-logo portal-footer-logo"
-                        src="/images/Logos/MTRCB/MTRCB%20LOGO%20WHITE%20TEXT%20HIGH%20RES.png"
-                        alt="MTRCB"
+                        className="portal-footer-logo"
+                        src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20white.png"
+                        alt="Bagong Pilipinas"
                         loading="lazy"
                     />
-                    <small>MOVIE AND TELEVISION REVIEW<br />AND CLASSIFICATION BOARD</small>
                 </div>
             </div>
             <div className="footer-bottom section-shell">
                 <span>© {new Date().getFullYear()} Movie and Television Review and Classification Board</span>
                 <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
+                    <SocialIcon network="website" />
                     Official MTRCB Website <span>↗</span>
                 </a>
-                <span>Republic of the Philippines</span>
+                <span className="footer-republic">
+                    <img src="/images/Logos/philippines-coat-of-arms.svg" alt="" width="27" height="30" />
+                    Republic of the Philippines
+                </span>
             </div>
             <BackToTop />
         </footer>
@@ -194,30 +230,7 @@ export function PortalLayout({
                 />
             </Head>
             <div className="rp-site">
-                <div className="gov-masthead">
-                    <a
-                        className="gov-mtrcb-mark"
-                        href="https://mtrcb.gov.ph"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Visit the official MTRCB website"
-                    >
-                        <img
-                            src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png"
-                            alt="MTRCB"
-                        />
-                    </a>
-                    <div className="gov-agency-name">
-                        <span>Republic of the Philippines</span>
-                        <strong>Movie and Television Review</strong>
-                        <strong>and Classification Board</strong>
-                    </div>
-                    <img
-                        className="gov-bagong-pilipinas"
-                        src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png"
-                        alt="Bagong Pilipinas"
-                    />
-                </div>
+                <AgencyMasthead />
                 <header className="rp-header">
                     <Link
                         className="rp-brand"

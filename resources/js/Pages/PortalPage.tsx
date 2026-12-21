@@ -1,4 +1,4 @@
-import { protectLetters, resourceLinks, ResourceIcon } from "./portalContent";
+import { downloads, protectLetters, resourceLinks, ResourceIcon } from "./portalContent";
 import { useRef, useState } from "react";
 import { PageHero, PortalLayout } from "@/Components/PortalLayout";
 import { ActivityStories } from "./ActivityStories";
@@ -221,50 +221,98 @@ function DiscoverPage() {
     );
 }
 
+const downloadTypes = { ALL: "All", VIDEO: "Videos", PDF: "PDF Guides", BROCHURE: "Brochures" };
+const pageSize = 5;
+
 function ResourcesPage() {
+    const [category, setCategory] = useState("ALL");
+    const [page, setPage] = useState(1);
+    const heading = useRef<HTMLHeadingElement>(null);
     const [query, setQuery] = useState("");
     const search = useRef<HTMLInputElement>(null);
-    const filteredResources = resourceLinks.filter((resource) =>
-        `${resource.title} ${resource.detail} ${resource.kind}`.toLowerCase().includes(query.trim().toLowerCase()),
+    const term = query.trim().toLowerCase();
+    const matches = downloads.filter(item =>
+        `download ${item.title} ${item.detail} ${downloadTypes[item.kind]} ${item.format}`.toLowerCase().includes(term),
+    );
+    const files = matches.filter(item => category === "ALL" || item.kind === category);
+    const start = (page - 1) * pageSize;
+    const pages = Math.ceil(files.length / pageSize);
+    function changePage(next: number) {
+        setPage(next);
+        heading.current?.focus({ preventScroll: true });
+        heading.current?.scrollIntoView({ block: "start" });
+    }
+    function updateSearch(value: string) {
+        setQuery(value);
+        setPage(1);
+    }
+    const channels = resourceLinks.filter(item =>
+        item.kind !== "WATCH" && `official ${item.title} ${item.detail} ${item.href}`.toLowerCase().includes(term),
     );
     return (
         <>
-            <PageHero eyebrow="USEFUL LINKS AND GUIDES" title="Resources" description="Quick links to official MTRCB channels, campaign videos, and practical viewing guidance." backgroundImage="/images/Family%20Vector%20arts/PG/Tatay%20(PG).png" />
+            <PageHero eyebrow="USEFUL LINKS AND GUIDES" title="Resources" description="Download guides, videos, and brochures for your family or visit the official MTRCB channels." backgroundImage="/images/Family%20Vector%20arts/PG/Tatay%20(PG).png" />
             <section className="portal-section section-shell">
                 <div className="resource-toolbar">
                     <div className="resource-search" role="search">
                         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
                             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
                         </svg>
-                        <input ref={search} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search official links and guides" aria-label="Search resources" />
-                        {query && <button type="button" onClick={() => { setQuery(""); search.current?.focus(); }}>Clear</button>}
+                        <input ref={search} type="search" value={query} onChange={(event) => updateSearch(event.target.value)} placeholder="Search downloads and official links" aria-label="Search resources" />
+                        {query && <button type="button" onClick={() => { updateSearch(""); search.current?.focus(); }}>Clear</button>}
                     </div>
-                    <p className="resource-result-count" aria-live="polite">{filteredResources.length} {filteredResources.length === 1 ? "resource" : "resources"} available</p>
+                    <p className="resource-result-count" aria-live="polite">{files.length ? `${start + 1}–${Math.min(start + pageSize, files.length)} of ${files.length}` : "0"} downloads</p>
                 </div>
-                <div className="resource-grid">
-                    {filteredResources.map((resource) => {
-                        const external = resource.href.startsWith("http");
-                        return (
-                            <a className="resource-card" data-kind={resource.kind} href={resource.href} key={resource.title} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
-                                <span className="resource-icon"><ResourceIcon kind={resource.kind} /></span>
-                                <span className="resource-kind">{resource.kind}</span>
-                                <h2>{resource.title}</h2>
-                                <p>{resource.detail}</p>
-                                <span className="resource-open">Open resource <span aria-hidden="true">↗</span></span>
-                            </a>
-                        );
-                    })}
-                </div>
-                {filteredResources.length === 0 && <div className="resource-empty">No matching resources yet. Try “ratings”, “video”, or “MTRCB”.</div>}
-                <div className="resource-note">
-                    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                        <circle cx="12" cy="12" r="10" /><path d="M12 11v6m0-10v.2" />
-                    </svg>
-                    <div>
-                        <strong>Looking for something specific?</strong>
-                        <p>Start with the rating guides or browse the official MTRCB channels for current announcements and materials.</p>
+                <section className="resource-group">
+                    <h2 ref={heading} tabIndex={-1}>Downloads</h2>
+                    <div className="download-filters" role="group" aria-label="Filter downloads by type">
+                        {Object.entries(downloadTypes).map(([key, label]) => (
+                            <button key={key} type="button" aria-pressed={category === key} onClick={() => { setCategory(key); setPage(1); }}>
+                                {label} ({key === "ALL" ? matches.length : matches.filter(item => item.kind === key).length})
+                            </button>
+                        ))}
                     </div>
-                </div>
+                    {files.length === 0 && <div className="resource-empty">No matching downloads. Try another category or search term.</div>}
+                    <ul className="download-list">
+                        {files.slice(start, start + pageSize).map(file => (
+                            <li className="resource-card" data-kind={file.kind} key={file.href}>
+                                <span className="resource-icon"><ResourceIcon kind={file.kind} /></span>
+                                <div>
+                                    <span className="resource-kind">{file.kind} · {file.size}</span>
+                                    <h3>{file.title}</h3>
+                                    <p>{file.detail}</p>
+                                </div>
+                                <a className="resource-open" href={file.href} download aria-label={`Download ${file.format} – ${file.title}`}>
+                                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+                                    </svg>
+                                    Download {file.format}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    {pages > 1 && (
+                        <nav className="download-pages" aria-label="Download pages">
+                            <button type="button" disabled={page === 1} onClick={() => changePage(page - 1)}>Previous</button>
+                            <span>Page {page} of {pages}</span>
+                            <button type="button" disabled={page === pages} onClick={() => changePage(page + 1)}>Next</button>
+                        </nav>
+                    )}
+                </section>
+                {channels.length > 0 && (
+                    <section className="official-links">
+                        <h2>Official Links</h2>
+                        <div className="official-channels">
+                            {channels.map(channel => (
+                                <a className="resource-channel" data-kind={channel.kind} href={channel.href} target="_blank" rel="noreferrer" key={channel.href}>
+                                    <span className="resource-icon"><ResourceIcon kind={channel.kind} /></span>
+                                    <span>{channel.title}<small>{channel.href.replace("https://", "").replace("www.", "")}</small></span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            ))}
+                        </div>
+                    </section>
+                )}
             </section>
         </>
     );

@@ -1,7 +1,7 @@
 import { DisplaySettings } from "@/Components/DisplaySettings";
 import { useEffect, useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
-import { portalNavigation as navigation, PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
+import { portalNavigation as navigation, AgencyMasthead, PortalFooter, useScrollReveal } from "@/Components/PortalLayout";
 import { PageProps } from "@/types";
 import { HomeSections } from "./HomeSections";
 
@@ -38,6 +38,20 @@ export default function Welcome({ auth, canLogin }: Props) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [heroSoundOn, setHeroSoundOn] = useState(false);
     const video = useRef<HTMLVideoElement>(null);
+    const home = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const site = home.current;
+        if (!site) return;
+        const headers = Array.from(site.querySelectorAll(":scope > .gov-masthead, :scope > .rp-header"));
+        const resize = () => {
+            const height = headers.reduce((sum, element) => sum + element.getBoundingClientRect().height, 0);
+            site.style.setProperty("--home-header-height", `${height}px`);
+        };
+        const observer = new ResizeObserver(resize);
+        headers.forEach(element => observer.observe(element));
+        resize();
+        return () => observer.disconnect();
+    }, []);
     const [paused, setPaused] = useState(true);
     const closeMenu = () => setMenuOpen(false);
     useEffect(() => {
@@ -70,31 +84,8 @@ export default function Welcome({ auth, canLogin }: Props) {
                     content="Protecting every Filipino through responsible viewing."
                 />
             </Head>
-            <div className="rp-site">
-                <div className="gov-masthead">
-                    <a
-                        className="gov-mtrcb-mark"
-                        href="https://mtrcb.gov.ph"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Visit the official MTRCB website"
-                    >
-                        <img
-                            src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png"
-                            alt="MTRCB"
-                        />
-                    </a>
-                    <div className="gov-agency-name">
-                        <span>Republic of the Philippines</span>
-                        <strong>Movie and Television Review</strong>
-                        <strong>and Classification Board</strong>
-                    </div>
-                    <img
-                        className="gov-bagong-pilipinas"
-                        src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png"
-                        alt="Bagong Pilipinas"
-                    />
-                </div>
+            <div className="rp-site" ref={home}>
+                <AgencyMasthead />
                 <header className="rp-header">
                     <a
                         className="rp-brand"

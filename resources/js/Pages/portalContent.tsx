@@ -8,17 +8,31 @@ export const protectLetters = [
     { letter: "T", title: "Take the Lead", image: "T GREEN BLOCK.jpg", color: "green", accent: "#258548", tint: "#edf7ef", summary: "Take the lead by modeling responsible behavior. Children learn from what adults do, so guardians should demonstrate balanced media consumption and make time to talk.", points: ["Talk regularly with your child about what they do and experience online.", "Teach safer online habits and agree on steps to take when something feels wrong.", "Lead by example and work together toward healthier, safer internet use. Let’s PROTECT children through Responsible Guidance and Responsableng Panonood."] },
 ];
 
+export const downloads = [
+    { kind: "PDF", title: "Netflix parental controls", detail: "Set viewing limits for your child’s Netflix profile.", href: "/guides/netflix-parental-controls.pdf", format: "PDF", size: "4.7 KB" },
+    { kind: "VIDEO", title: "Tara, Nood Tayo!", detail: "Watch the MTRCB campaign video with your family, even offline.", href: "/videos/%5Bfor%20website%5D%20MTRCB%20Umbrella%20AVP%20rev%209%20VER1%20BM.mp4", format: "MP4", size: "24.8 MB" },
+    { kind: "BROCHURE", title: "PROTECT: Provide Guidance", detail: "Print both sides of this guide to MTRCB ratings. Includes two PNG images.", href: "/guides/protect-provide-guidance.zip", format: "ZIP", size: "9.6 MB" },
+    { kind: "PDF", title: "YouTube parental controls", detail: "Review viewing settings for children on YouTube.", href: "/guides/youtube-parental-controls.pdf", format: "PDF", size: "5.1 KB" },
+    { kind: "PDF", title: "Facebook parental controls", detail: "Explore supervision settings for your family on Facebook.", href: "/guides/facebook-parental-controls.pdf", format: "PDF", size: "6.3 KB" },
+    { kind: "BROCHURE", title: "PROTECT: Regulate Screen Time", detail: "Set screen time limits that work for your family.", href: "/guides/protect-r.zip", format: "ZIP", size: "10.2 MB" },
+    { kind: "BROCHURE", title: "PROTECT: Observe Co-viewing", detail: "Start a conversation about what you watch together.", href: "/guides/protect-o.zip", format: "ZIP", size: "8 MB" },
+    { kind: "BROCHURE", title: "PROTECT: Educate", detail: "Help children learn from the media they use.", href: "/guides/protect-e.zip", format: "ZIP", size: "4.8 MB" },
+    { kind: "BROCHURE", title: "PROTECT: Create a Family Media Plan", detail: "Agree on screen-free times and shared rules at home.", href: "/guides/protect-c.zip", format: "ZIP", size: "8.3 MB" },
+] as const;
+
 export const resourceLinks = [
     { title: "MTRCB Official Website", detail: "Visit the MTRCB website for agency information and official updates.", href: "https://mtrcb.gov.ph", kind: "MTRCB" },
     { title: "PROTECT Campaign", detail: "Watch the MTRCB PROTECT campaign video for parents and caregivers.", href: "https://www.youtube.com/watch?v=nQDe50L2Jhw", kind: "WATCH" },
-    { title: "MTRCB on YouTube", detail: "Browse video updates and advocacy content on the official channel.", href: "https://www.youtube.com/@MTRCBgov", kind: "VIDEO" },
     { title: "MTRCB on Facebook", detail: "Follow the official MTRCB page for announcements and updates.", href: "https://www.facebook.com/MTRCBgov", kind: "SOCIAL" },
+    { title: "MTRCB on YouTube", detail: "Browse video updates and advocacy content on the official channel.", href: "https://www.youtube.com/@MTRCBgov", kind: "VIDEO" },
 ];
 
 
 export function ResourceIcon({ kind }: { kind: string }) {
     return (
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+            {kind === "PDF" && <path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6" />}
+            {kind === "BROCHURE" && <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17" />}
             {kind === "MTRCB" && <>
                 <circle cx="12" cy="12" r="9.5" />
                 <ellipse cx="12" cy="12" rx="4" ry="9.5" />

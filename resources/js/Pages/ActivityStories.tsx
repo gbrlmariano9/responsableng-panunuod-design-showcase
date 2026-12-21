@@ -18,6 +18,7 @@ type Post = {
     location?: string;
     facebook?: string;
     photos: string[];
+    highlight?: { youtubeId: string; title: string; sample?: boolean };
     related?: boolean;
     hashtags?: string[];
 };
@@ -26,6 +27,8 @@ const wellbeingPhotos = Object.keys(import.meta.glob(
     "../../../public/images/activities/wellbeing/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}",
     { query: "?url" }
 )).sort().map(path => path.split("/activities/")[1]);
+
+const sampleHighlight = { youtubeId: "yGWK91dUfv0", title: "Tara, Nood Tayo!", sample: true };
 
 const activities: Post[] = [
     {
@@ -42,6 +45,7 @@ The seminar formed part of the initiatives of the Agency's Health and Wellness C
     },
     {
         program: 0, title: "The Art of Well-being",
+        highlight: sampleHighlight,
         headline: "The Art of Well-being: A Happiness Psychology Seminar",
         eventDate: "2024-04-05",
         caption: `On 05 April 2024, the MTRCB Health and Wellness Committee headed by Dr. Lillian "Ali" Ng-Gui conducted a stress management seminar for the MTRCB workforce, Resource Person Psalms Dominic Gregorio, Registered Psychometrician and Human Resource Associate led an engaging workshop that encouraged employees to gain a deeper understanding on how to attain happiness in the workplace.
@@ -54,6 +58,7 @@ The conduct of the event is a manifestation of the commitment of the Agency to j
     },
     {
         program: 0, title: "Laguna University educational tour",
+        highlight: sampleHighlight,
         headline: "MTRCB, conducts Responsableng Panonood Seminar for Laguna University Student during Educational Tour",
         eventDate: "2025-11-12",
         location: "MTRCB Office, Quezon City",
@@ -69,10 +74,12 @@ As part of the tour, the students also explored various facilities of the Board,
     },
     {
         program: 1, title: "Family viewing workshop",
+        highlight: sampleHighlight,
         caption: "Parents and children practice reading TV ratings and planning a family movie night.", photos: [],
     },
     {
         program: 2, title: "Community conversations",
+        highlight: sampleHighlight,
         caption: "Parents and teachers share ways to talk with children about difficult scenes.", photos: [],
     },
     {
@@ -135,9 +142,14 @@ function AlbumGrid({ stories }: { stories: Post[] }) {
                 {stories.map(post => (
                     <button type="button" key={post.title} onClick={() => open(post)} aria-haspopup="dialog" aria-label={`Open ${post.title}`}>
                         {sortDate(post) && <span className="program-date">{dateLabel.format(new Date(sortDate(post)))}</span>}
-                        {post.photos.length ? (
-                            <img src={`/images/activities/${post.photos[0]}`} alt="" loading="lazy" />
-                        ) : <div className="program-placeholder" aria-hidden="true" />}
+                        <span className="program-cover">
+                            {post.photos.length ? (
+                                <img src={`/images/activities/${post.photos[0]}`} alt="" loading="lazy" />
+                            ) : post.highlight ? (
+                                <img src={`https://i.ytimg.com/vi/${post.highlight.youtubeId}/hqdefault.jpg`} alt="" loading="lazy" />
+                            ) : null}
+                            {post.highlight && <span className="highlight-badge">▶ Video Highlights{post.highlight.sample && " · Sample"}</span>}
+                        </span>
                         <span className="section-eyebrow">{label(post)}</span>
                         <strong>{post.title}</strong>
                         <Location post={post} />
@@ -174,6 +186,7 @@ function Location({ post }: { post: Post }) {
 function Album({ post, close }: { post: Post; close: () => void }) {
     const dialog = useRef<HTMLDialogElement>(null);
     const [photo, setPhoto] = useState(0);
+    const [showVideo, setShowVideo] = useState(Boolean(post.highlight));
     const count = post.photos.length;
     const move = (step: number) => setPhoto(n => (n + step + count) % count);
     useEffect(() => {
@@ -183,13 +196,37 @@ function Album({ post, close }: { post: Post; close: () => void }) {
     return (
         <dialog className="activity-dialog" ref={dialog} onClose={close} aria-labelledby="album-title"
             onKeyDown={event => {
-                if (count < 2) return;
+                if (showVideo || count < 2) return;
                 if (event.key === "ArrowLeft") move(-1);
                 if (event.key === "ArrowRight") move(1);
             }}>
             <button className="album-close" aria-label="Close album" onClick={() => dialog.current?.close()}>×</button>
             <div className="rp-feature">
-                {count > 0 && (
+                {post.highlight && (
+                    <div className="highlight-controls">
+                        {count > 0 ? (
+                            <div role="group" aria-label="Post media">
+                                <button type="button" aria-pressed={showVideo} onClick={() => setShowVideo(true)}>▶ Video Highlights</button>
+                                <button type="button" aria-pressed={!showVideo} onClick={() => setShowVideo(false)}>Photos ({count})</button>
+                            </div>
+                        ) : <strong>Video Highlights</strong>}
+                    </div>
+                )}
+                {showVideo && post.highlight ? (
+                    <div className="highlight-video">
+                        <iframe
+                            src={`https://www.youtube-nocookie.com/embed/${post.highlight.youtubeId}?rel=0`}
+                            title={`${post.highlight.sample ? "Sample video" : "Video highlights"} — ${post.highlight.title}`}
+                            allow="encrypted-media; picture-in-picture; web-share"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allowFullScreen
+                        />
+                        <div>
+                            <span>{post.highlight.sample && "Sample video · "}{post.highlight.title}</span>
+                            <a href={`https://www.youtube.com/watch?v=${post.highlight.youtubeId}`} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
+                        </div>
+                    </div>
+                ) : count > 0 && (
                     <figure>
                         <img key={photo} src={`/images/activities/${post.photos[photo]}`} alt={`${post.title}, photo ${photo + 1} of ${count}`} />
                         {count > 1 && (
