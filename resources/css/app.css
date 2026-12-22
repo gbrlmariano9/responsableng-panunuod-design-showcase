@@ -1009,19 +1009,59 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
     .rp-programs-intro p { border: 0; padding: 0; }
 }
 .program-filters {
-    padding: 8px;
-    border-radius: 26px;
-    background: #eff5f8;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
 }
 .program-filters button {
-    flex: 1 0 auto;
-    background: transparent;
-    border-color: transparent;
-    padding-inline: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
+    justify-items: center;
+    grid-template-rows: 26px 1fr;
+    align-items: center;
+    gap: 9px;
+    padding: 16px 8px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s, color .2s;
 }
+.program-filters svg { color: var(--blue); }
+.program-filters button:hover { background: #f0f8fc; border-color: #86b9cd; }
+.program-filters button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .program-filters button[aria-pressed=true] {
-    box-shadow: 0 4px 10px #0a324524;
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+    box-shadow: 0 5px 12px #142b4326;
+}
+.program-filters button[aria-pressed=true] svg { color: #89dafa; }
+.program-description {
+    margin: -6px 0 28px;
+    padding: 18px clamp(18px, 3vw, 36px);
+    border-radius: 14px;
+    background: #eff7fb;
+    color: var(--navy-soft);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-align: center;
+    text-wrap: pretty;
+}
+@media (max-width: 960px) {
+    .program-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .program-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .program-filters button { padding: 10px 4px; gap: 5px; font-size: .875rem; }
+    .program-description { font-size: 1rem; text-align: left; }
 }
 .activity-albums {
     overflow-anchor: none;
@@ -1063,11 +1103,6 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .activity-dialog .rp-story { padding: clamp(20px, 4vw, 40px); background: white; }
 .activity-dialog .rp-story p { line-height: 1.7; overflow-wrap: anywhere; }
 .activity-dialog .home-summary-link { max-width: 100%; white-space: normal; }
-@media (max-width: 600px) {
-    .program-filters { display: grid; grid-template-columns: 1fr 1fr; }
-    .program-filters button { padding-inline: 4px; }
-}
-
 /* Resources */
 .resource-toolbar, .resource-note {
     display: flex;

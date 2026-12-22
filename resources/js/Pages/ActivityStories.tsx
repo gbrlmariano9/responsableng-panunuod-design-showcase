@@ -1,12 +1,30 @@
 import { useEffect, useRef, useState } from "react";
 
+// Keep category links and post IDs stable when changing the display order.
 const programs = [
-    { name: "RP Seminars" },
-    { name: "RP Paggabay" },
-    { name: "RP Pulong" },
-    { name: "RP Paglikha" },
-    { name: "RP Global" },
+    {
+        id: 0, name: "RP Seminars",
+        icon: "M3 3h18v13H3z M12 16v5m-5 0 5-5 5 5 M7 8h10m-10 4h6",
+        description: "Educational seminars and orientations for parents, teachers, students, and other stakeholders on responsible viewing, media literacy, parental controls, and online safety.",
+    },
+    {
+        id: 2, name: "RP Pulong",
+        icon: "M3 4h14v10H8l-5 4z M17 8h4v13l-5-4h-5v-3 M7 9h6",
+        description: "Community dialogues and stakeholder engagements to discuss responsible media consumption and address concerns about television, movies, and digital platforms.",
+    },
+    {
+        id: 3, name: "Responsableng Paglikha",
+        icon: "M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4 M4 16l4 4 M13 21h8",
+        description: "Promotes responsible creation and sharing of media content, encouraging content creators and stakeholders to consider the impact of their materials on audiences, especially children.",
+    },
+    {
+        id: 1, name: "Responsableng Paggabay",
+        icon: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6",
+        description: "Encourages parents, guardians, and supervising adults to actively guide children in selecting age-appropriate content and developing healthy media habits.",
+    },
+    { id: 4, name: "RP Global", description: "", icon: "M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0h20 M12 2c-6 5-6 15 0 20 6-5 6-15 0-20z" },
 ];
+const filters = [{ id: -1, name: "All programs", icon: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" }, ...programs];
 
 type Post = {
     program: number;
@@ -96,11 +114,12 @@ const dateLabel = new Intl.DateTimeFormat("en-US", {
 
 function currentCategory() {
     const match = /^#category-(\d+)$/.exec(window.location.hash);
-    return match && programs[Number(match[1])] ? Number(match[1]) : -1;
+    return match ? programs.find(program => program.id === Number(match[1]))?.id ?? -1 : -1;
 }
 
 export function ActivityStories() {
     const [category, select] = useState(currentCategory);
+    const description = programs.find(program => program.id === category)?.description;
     useEffect(() => {
         const sync = () => select(currentCategory());
         window.addEventListener("hashchange", sync);
@@ -109,16 +128,25 @@ export function ActivityStories() {
 
     return (
         <>
-            <div className="rp-choices program-filters" role="group" aria-label="Filter activities">
-                {["All programs", ...programs.map(story => story.name)].map((name, i) => (
-                    <button type="button" key={name} aria-pressed={category === i - 1} onClick={() => {
-                        if (category === i - 1) return;
+            <div className="program-filters" role="group" aria-label="Filter activities">
+                {filters.map(({ id, name, icon }) => (
+                    <button type="button" key={id} aria-pressed={category === id} onClick={() => {
+                        if (category === id) return;
                         const url = new URL(window.location.href);
-                        url.hash = i ? `category-${i - 1}` : "";
+                        url.hash = id === -1 ? "" : `category-${id}`;
                         window.history.replaceState(window.history.state, "", url);
-                        select(i - 1);
-                    }}>{name}</button>
+                        select(id);
+                    }}>
+                        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                            <path d={icon} />
+                        </svg>
+                        <span>{name}</span>
+                    </button>
                 ))}
+            </div>
+            <div role="status">
+                {description && <p className="program-description">{description}</p>}
             </div>
             <AlbumGrid stories={posts.filter(post => category === -1 || category === post.program)} />
         </>
@@ -162,7 +190,7 @@ function AlbumGrid({ stories }: { stories: Post[] }) {
 
 function label(post: Post) {
     if (post.related) return "Related MTRCB seminar";
-    return programs[post.program].name + (post.facebook ? "" : " · Sample");
+    return (programs.find(program => program.id === post.program)?.name ?? "RP Programs") + (post.facebook ? "" : " · Sample");
 }
 
 function Location({ post }: { post: Post }) {
