@@ -23,72 +23,67 @@ type Post = {
     hashtags?: string[];
 };
 
-const wellbeingPhotos = Object.keys(import.meta.glob(
-    "../../../public/images/activities/wellbeing/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}",
-    { query: "?url" }
-)).sort().map(path => path.split("/activities/")[1]);
-
-const sampleHighlight = { youtubeId: "yGWK91dUfv0", title: "Tara, Nood Tayo!", sample: true };
-
+// Seminar posts are listed newest first.
 const activities: Post[] = [
     {
-        program: 0, title: "Healthy minds pave the way for Productive lives",
-        headline: "Healthy minds pave the way for Productive lives",
-        eventDate: "2023-10-13",
-        hashtags: ["MTRCBCares"],
-        caption: `In compliance with Republic Act No. 11036 (Mental Health Act), the Movie and Television Review and Classification Board (MTRCB) organized a seminar on 13th October 2023, titled "Loving My Own Story." The act provides evidence-based mental health programs for the workplace to promote mental health awareness and eliminate stigma and discrimination.
-
-Dr. Carmencita "Chit" Salonga, a renowned professional with extensive experience in guidance counseling and psychology, served as the event's resource person. During the seminar, Dr. Salonga emphasized the importance of self-care and shared practical coping practices to overcome stress and anxiety.
-
-The seminar formed part of the initiatives of the Agency's Health and Wellness Committee and was attended by MTRCB Board Members, Officials, and Employees.`,
-        location: "Luxent Hotel", facebook: "18mzv9SVyP", photos: ["18mzv9SVyP.jpg"], related: true,
-    },
-    {
-        program: 0, title: "The Art of Well-being",
-        highlight: sampleHighlight,
-        headline: "The Art of Well-being: A Happiness Psychology Seminar",
-        eventDate: "2024-04-05",
-        caption: `On 05 April 2024, the MTRCB Health and Wellness Committee headed by Dr. Lillian "Ali" Ng-Gui conducted a stress management seminar for the MTRCB workforce, Resource Person Psalms Dominic Gregorio, Registered Psychometrician and Human Resource Associate led an engaging workshop that encouraged employees to gain a deeper understanding on how to attain happiness in the workplace.
-
-The conduct of the event is a manifestation of the commitment of the Agency to journey towards empowerment and provide adequate support to uplift the spirit of its human resources achieving a workplace where every voice is heard, every individual is valued, and every smile reflects genuine well-being.`,
-        hashtags: ["MTRCBCares", "BagongPilipinas"],
-        facebook: "1L1KHe6vAL",
-        photos: ["1L1KHe6vAL.jpg", ...wellbeingPhotos],
-        related: true,
-    },
-    {
-        program: 0, title: "Laguna University educational tour",
-        highlight: sampleHighlight,
-        headline: "MTRCB, conducts Responsableng Panonood Seminar for Laguna University Student during Educational Tour",
-        eventDate: "2025-11-12",
-        location: "MTRCB Office, Quezon City",
+        program: 0, title: "Dagupan Residents Learn How Age Ratings Guide Viewing Choices", location: "Robinsons Pangasinan, Dagupan City",
+        eventDate: "2026-11-25",
         hashtags: ["MTRCBServes", "ResponsablengPanonood"],
-        caption: `The Movie and Television Review and Classification Board (MTRCB) welcomed Communication Arts students from Laguna University for an educational tour and Responsableng Panonood (RP) Seminar on Wednesday, November 12 at the MTRCB office in Quezon City.
+        caption: `The Movie and Television Review and Classification Board (MTRCB) brought its Responsableng Panonood Program to Dagupan City, Pangasinan on Wednesday, 25 November 2026, where hundreds of parents, senior citizens, youth officials, and persons with disability (PWDs) learned about age-appropriate classifications and the Agency's mandate.
 
-Facilitated by the Public Information Unit, the visit aimed to deepen the students’ understanding of the agency’s mandate, particularly in promoting media literacy and responsible viewing among the youth.
+The Agency was represented by MTRCB Vice Chairperson Juan "Johnny" Revilla and Board Member Maria Carmen "Keats" Musngi, who led lively discussions on responsible viewing and media consumption. The Dagupan City government was represented by Dagupan City Vice Mayor Dean Bryan Kua, Barangay Pantal chairperson Julita Perez, and Kagawad Owen Navarro.
 
-Board Member Racquel Maria Cruz led an engaging discussion on the history of the Board, its mandate and core functions, as well as the ratings and classification system applied to films and television programs.
+The event was held at Robinsons Pangasinan and was accompanied by a film showing of "Apol of my Ai," courtesy of Puregold Cinepanalo.`,
+        facebook: "1A5mjXnsub", photos: ["1A5mjXnsub.jpg"],
+    },
+    {
+        program: 0, title: "Swipe Right, Think Right: Media Literacy at City of Malabon University", location: "City of Malabon University",
+        eventDate: "2026-10-28",
+        hashtags: ["MTRCBServes", "ResponsablengPanonood", "CityOfMalabonUniversity"],
+        caption: `The Movie and Television Review and Classification Board (MTRCB), represented by Vice Chair Juan “Johnny” Revilla, shared the Agency’s Responsableng Panonood Program at the “Swipe Right, Think Right – Matalinong Paggamit ng Media, Ligtas na Pamilya” of the City of Malabon University (CMU) on Wednesday, 28 October 2026.
 
-As part of the tour, the students also explored various facilities of the Board, including the Registration Area, Preview Rooms, Mini Theater, and the Monitoring Area where all cable and free television channels in the Philippines are monitored.`,
-        facebook: "1A5RvRdbeg", photos: ["1A5RvRdbeg.jpg"],
+The activity is part of the MTRCB’s collaboration with its stakeholders in the education sector in promoting responsible viewing and media literacy among parents and the Filipino youth.`,
+        facebook: "1FKR2eT8FW", photos: ["1FKR2eT8FW.jpg"],
     },
     {
-        program: 1, title: "Family viewing workshop",
-        highlight: sampleHighlight,
-        caption: "Parents and children practice reading TV ratings and planning a family movie night.", photos: [],
+        program: 0, title: "Around 600 Gather in Mandaluyong to Discuss Children’s Viewing Habits", location: "Mandaluyong City Hall",
+        eventDate: "2026-10-01",
+        hashtags: ["MTRCBServes", "ResponsablengPanonood", "Mandaluyong", "MayoraMenchieAbalos"],
+        caption: `Teachers, learners, and parents warmly welcomed the Responsableng Panonood Program of the Movie and Television Review and Classification Board (MTRCB) that was conducted at the Mandaluyong City Hall on Thursday, 1 October 2026.
+
+The Agency – represented by MTRCB Vice Chairperson Juan “Johnny” Revilla, Board Members Maria Carmen “Keats” Musngi, Bobby Andrews, and Atty. Pedro Cesar “Chet” Solidum – comprehensively discussed its PROTECT Framework with local officials, educators, students, solo parents, senior citizens, other parents, and guardians.
+
+In welcoming the MTRCB, Mandaluyong City Mayor Carmelita “Menchie” Abalos agreed with the need to educate families on responsible viewing. She said this is the responsibility not just of parents, but of the government, educators, and the community as well.
+
+Around 600 participants attended the event, which was capped by a lively open forum on the importance of supervising children to mold their viewing habits and teaching them media literacy.
+
+The Agency is committed to helping parents protect their children from harmful media content through efforts to bring its developmental advocacy to communities all over the country.`,
+        facebook: "1CdNh9ZiT9", photos: ["1CdNh9ZiT9.jpg"],
     },
     {
-        program: 2, title: "Community conversations",
-        highlight: sampleHighlight,
-        caption: "Parents and teachers share ways to talk with children about difficult scenes.", photos: [],
+        program: 0, title: "Sta. Rosa Seminar Explores How Families Can Teach Responsible Viewing at Home", location: "Sta. Rosa City, Laguna",
+        headline: "Strengthening Families Through Gender and Development (GAD) and the PROTECT Framework",
+        eventDate: "2026-09-20",
+        hashtags: ["MTRCBServes", "ResponsablengPanonood", "Protect", "AlwaysCheckParentPROTECT"],
+        caption: `The Movie and Television Review and Classification Board (MTRCB) conducted its Gender and Development (GAD) and P.R.O.T.E.C.T. Seminar on Sunday, 20 September 2026 in the City of Sta. Rosa, Laguna for MTRCB employees, officials, and their families. Anchored on the theme “Building Safe, Informed, and Responsible Families,” the activity highlighted the important role of the family in teaching respect, responsibility, and positive values.
+
+The GAD and Responsableng Panonood sessions emphasized that building a culture of respect, equality, and responsible media consumption begins at home. Families were encouraged to actively guide, educate, and engage their children in teaching them safe, informed, and responsible viewing.`,
+        facebook: "1JZ7v8jNo7", photos: ["1JZ7v8jNo7.jpg"],
     },
     {
-        program: 3, title: "Poster-making session",
-        caption: "Young artists turn their favorite responsible viewing tips into posters.", photos: [],
-    },
-    {
-        program: 4, title: "Filipino families abroad",
-        caption: "Families in different countries compare local film ratings in an online discussion.", photos: [],
+        program: 0, title: "MTRCB Shares the PROTECT Framework with Parents in Naga City", location: "Naga City, Camarines Sur",
+        eventDate: "2026-08-24",
+        hashtags: ["MTRCBServes", "ResponsablengPanonood", "BagongPilipinas"],
+        caption: `As part of its proactive developmental advocacy, the Movie and Television Review and Classification Board (MTRCB) brought its Responsableng Panonood Program to Naga City, Camarines Sur on Monday, 24 August 2026 where its Board Members led lively discussions on age-appropriate ratings and the importance of guiding children in their viewing habits.
+
+In her remarks, MTRCB Chair and CEO Lala Sotto said the responsible viewing campaign of the Agency is geared towards empowering parents and adults so that they can supervise their children while watching TV, movies, etc. and protect them from potentially harmful media content.
+
+Naga City Mayor Leni Robredo also expressed her deepest thanks and appreciation to the MTRCB officials and staff for bringing the Responsableng Panonood drive to the grassroots level, citing the timeliness of the initiative amid challenges that families, educators, and the government face in safeguarding the Filipino youth from malign influences.
+
+MTRCB Vice Chair Juan “Johnny” Revilla and Board Members Eloisa “Wise” Matias, Carmen “Keats” Musngi, Almira Muhlach and Richard Reynoso tackled the MTRCB’s PROTECT framework, a key component of the Responsableng Panonood Program.
+
+The Agency’s responsible viewing caravan is part of its proactive, responsive developmental advocacy aimed at promoting Filipino values and heritage while encouraging growth and creativity in the country’s film and TV industry.`,
+        facebook: "1AFm8mofQz", photos: ["1AFm8mofQz.jpg"],
     },
 ];
 
