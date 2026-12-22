@@ -76,7 +76,18 @@ function PartnerDirectory() {
 export function PartnersPage() {
     return (
         <div className="partners-page">
-            <PageHero eyebrow="A SHARED COMMITMENT" title="Partners" description="Responsible viewing grows through the support of families, educators, communities, and public partners." backgroundImage="/images/Family%20Vector%20arts/R13/Teacher%20(R-13).png" />
+            <PageHero
+                eyebrow="A SHARED COMMITMENT"
+                title="Partners"
+                description={
+                    <>
+                        <strong>Together, We Promote Responsableng Panonood!</strong>
+                        <br />
+                        Building a community of responsible viewers starts with strong partnerships.
+                    </>
+                }
+                backgroundImage="/images/Family%20Vector%20arts/R13/Teacher%20(R-13).png"
+            />
             <PartnerDirectory />
             <div className="network-stories">
                 <div className="section-shell">
