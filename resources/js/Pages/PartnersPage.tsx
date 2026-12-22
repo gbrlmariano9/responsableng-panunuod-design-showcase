@@ -77,12 +77,8 @@ export function PartnersPage() {
             <PageHero
                 eyebrow="A SHARED COMMITMENT"
                 title="Our Partners"
-                description={
-                    <>
-                        <strong>Together, We Promote Responsableng Panonood!</strong>
-                        Building a community of responsible viewers starts with strong partnerships.
-                    </>
-                }
+                slogan="Together, We Promote Responsableng Panonood!"
+                description="Building a community of responsible viewers starts with strong partnerships."
                 backgroundImage="/images/Family%20Vector%20arts/R13/Teacher%20(R-13).png"
             />
             <PartnerDirectory />

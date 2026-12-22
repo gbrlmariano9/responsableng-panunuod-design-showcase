@@ -1085,8 +1085,8 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
 
 /* Partners */
 .partners-page { --space: clamp(38px, 5vw, 72px); color: var(--navy); }
-.partners-page .content-hero p { max-width: 40em; text-wrap: balance; }
-.partners-page .content-hero strong {
+.content-hero .content-hero-inner p { max-width: 40em; text-wrap: balance; }
+.content-hero strong {
     display: block;
     margin-bottom: 6px;
     color: #fff;

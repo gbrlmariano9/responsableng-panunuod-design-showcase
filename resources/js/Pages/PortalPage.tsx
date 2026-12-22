@@ -29,7 +29,13 @@ const protectRatings = [
 function ActivitiesPage() {
     return (
         <>
-            <PageHero eyebrow="LEARN · JOIN · SHARE" title="Activities" description="Browse Responsableng Panonood initiatives, learning sessions, community conversations, and creative advocacy." backgroundImage="/images/Family%20Vector%20arts/PG/Mother%20And%20Son%20(PG).png" />
+            <PageHero
+                eyebrow="PROMOTING RESPONSIBLE VIEWING"
+                title="Activities"
+                slogan="Together, We Build a Culture of Responsible Viewing!"
+                description="Through meaningful activities, information campaigns, and community engagement, we strengthen awareness and encourage responsible media consumption among parents, children, and the Filipino public."
+                backgroundImage="/images/Family%20Vector%20arts/PG/Mother%20And%20Son%20(PG).png"
+            />
             <section className="portal-section section-shell">
                 <ActivityStories />
             </section>
@@ -72,7 +78,13 @@ function DiscoverPage() {
 
     return (
         <>
-            <PageHero eyebrow="A PRACTICAL FAMILY VIEWING GUIDE" title="Discover RP PROTECT" description="Seven reminders to help families build thoughtful viewing habits and stronger media awareness." backgroundImage="/images/Family%20Vector%20arts/G/Father%20and%20Daughter%20(G).png" />
+            <PageHero
+                eyebrow="BUILDING RESPONSIBLE VIEWING HABITS"
+                title="Discover RP"
+                slogan="Learn, Understand, and Practice Responsible Viewing!"
+                description="Explore seven practical reminders to help families make informed media choices, develop healthy viewing habits, and promote responsible media consumption at home."
+                backgroundImage="/images/Family%20Vector%20arts/G/Father%20and%20Daughter%20(G).png"
+            />
             <section className="portal-section section-shell protect-intro-section">
                 <div className="protect-intro-copy">
                     <span className="section-eyebrow">RESPONSABLENG PANONOOD · RESPONSIBLE VIEWING CAMPAIGN</span>
@@ -250,7 +262,13 @@ function ResourcesPage() {
     );
     return (
         <>
-            <PageHero eyebrow="USEFUL LINKS AND GUIDES" title="Resources" description="Download guides, videos, and brochures for your family or visit the official MTRCB channels." backgroundImage="/images/Family%20Vector%20arts/PG/Tatay%20(PG).png" />
+            <PageHero
+                eyebrow="ACCESSIBLE INFORMATION AND GUIDANCE"
+                title="Resources"
+                slogan="Everything You Need to Promote Responsible Viewing!"
+                description="Explore and access helpful guides, educational videos, brochures, and official MTRCB information to help families make informed and responsible media choices."
+                backgroundImage="/images/Family%20Vector%20arts/PG/Tatay%20(PG).png"
+            />
             <section className="portal-section section-shell">
                 <div className="resource-toolbar">
                     <div className="resource-search" role="search">
@@ -320,7 +338,13 @@ function ResourcesPage() {
 function ParentalPage() {
     return (
         <>
-            <PageHero eyebrow="TOOLS FOR PARENTS AND GUARDIANS" title="Parental Controls" backgroundImage="/images/Family%20Vector%20arts/PG/Lola%20(PG).png" />
+            <PageHero
+                eyebrow="EMPOWERING PARENTS AND FAMILIES"
+                title="Parental Controls"
+                slogan="Together, We Keep Children Safe!"
+                description="Explore practical guides and resources to help parents and families manage screen time, restrict inappropriate content, set age-appropriate viewing limits, and create a safer digital environment for children."
+                backgroundImage="/images/Family%20Vector%20arts/PG/Lola%20(PG).png"
+            />
             <section className="section-shell parental-intro" aria-label="About parental controls">
                 <div>
                     <h2>

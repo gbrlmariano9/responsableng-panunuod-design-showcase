@@ -287,12 +287,14 @@ export function PortalLayout({
 export function PageHero({
     eyebrow,
     title,
+    slogan,
     description,
     backgroundImage,
 }: {
     eyebrow: string;
     title: string;
-    description?: ReactNode;
+    slogan: string;
+    description: string;
     backgroundImage?: string;
 }) {
     return (
@@ -303,7 +305,7 @@ export function PageHero({
             <div className="section-shell content-hero-inner">
                 <span className="section-eyebrow">{eyebrow}</span>
                 <h1>{title}</h1>
-                {description && <p>{description}</p>}
+                <p><strong>{slogan}</strong>{description}</p>
             </div>
         </section>
     );
