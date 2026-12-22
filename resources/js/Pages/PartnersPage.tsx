@@ -32,8 +32,7 @@ function PartnerDirectory() {
     const visible = partners.filter(item => active === "all" || item.group === active);
 
     return (
-        <section id="partner-directory" className="partner-directory section-shell" aria-labelledby="directory-title">
-            <h2 id="directory-title">Meet Our Partners</h2>
+        <section id="partner-directory" className="partner-directory section-shell" aria-label="Partner directory">
             <div className="partner-intro">
                 <p>
                     Our partners are institutions, organizations, and stakeholders, such as Local Government Units (LGUs),
@@ -65,7 +64,7 @@ function PartnerDirectory() {
                                 <path d={icon} />
                             </svg>
                         )}
-                        {name}
+                        <span>{name}</span>
                     </li>
                 ))}
             </ul>
@@ -82,7 +81,6 @@ export function PartnersPage() {
                 description={
                     <>
                         <strong>Together, We Promote Responsableng Panonood!</strong>
-                        <br />
                         Building a community of responsible viewers starts with strong partnerships.
                     </>
                 }

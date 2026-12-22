@@ -980,10 +980,18 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 /* Partners */
 .partners-page { --space: clamp(38px, 5vw, 72px); color: var(--navy); }
 .partners-page .content-hero p { max-width: 40em; text-wrap: balance; }
+.partners-page .content-hero strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #fff;
+    font-size: 1.35em;
+    font-weight: 800;
+    line-height: 1.3;
+}
 .partners-page h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; font-weight: 750; letter-spacing: -.035em; }
 .partner-directory, .network-stories, .network-campaigns { padding-block: var(--space); }
 .partner-intro {
-    margin: 18px 0 28px;
+    margin: 0 0 28px;
     color: #40566a;
     font-size: 1.0625rem;
     line-height: 1.7;
@@ -999,16 +1007,46 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .network-filters button:hover { border-color: var(--blue); }
 .network-filters button[aria-pressed=true] { color: white; background: var(--navy); border-color: var(--navy); }
 .partner-directory ul { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; padding: 0; margin: 0; }
-.partner-directory li { display: flex; align-items: center; gap: 14px; padding: 18px 15px; border: 1px solid var(--line); border-radius: 14px; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
-.partner-directory li :is(img, svg) { width: 64px; height: 64px; flex: none; object-fit: contain; }
-.partner-directory li svg { background: var(--blue-light); color: var(--blue); padding: 15px; border-radius: 50%; }
+.partner-directory li,
+.network-campaigns .partner-logo-grid .partner-logo-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    place-items: center;
+    gap: clamp(8px, 1vw, 14px);
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1;
+    padding: 7%;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    text-align: center;
+    font-weight: 650;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.partner-directory li > :is(img, svg),
+.network-campaigns .partner-logo-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+.partner-directory li svg { aspect-ratio: 1; width: auto; max-width: 100%; background: var(--blue-light); color: var(--blue); padding: 10%; border-radius: 50%; }
+.partner-directory li span, .network-campaigns .partner-logo-card span {
+    display: grid;
+    align-items: center;
+    min-height: 2.5em;
+    text-wrap: balance;
+    letter-spacing: normal;
+}
 .network-stories { background: #eff6fa; }
 .network-stories .partner-stories, .network-campaigns .partner-logo-grid { margin-top: 24px; }
 .network-stories .partner-track { --slide: 100%; gap: 0; padding: 0; scrollbar-width: none; }
 .network-stories .partner-track::after { content: none; }
 .network-stories .partner-track article { background: white; }
 .network-stories .partner-track img { max-height: 370px; }
-.network-campaigns .partner-logo-card { min-height: 160px; text-align: center; border: 0; box-shadow: none; }
+.network-campaigns .partner-logo-card { box-shadow: none; }
 .network-campaigns .partner-logo-card:hover { transform: none; }
 @keyframes partner-logo-flip {
     from { transform: perspective(600px) rotateY(0deg); }
@@ -1034,7 +1072,16 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
     .network-filters { margin: 18px 0; }
     .network-filters button { padding-inline: 11px; font-size: .875rem; }
     .partner-directory ul { gap: 10px; }
-    .partner-directory li { flex-direction: column; text-align: center; padding: 15px 8px; gap: 10px; font-size: .9rem; }
+    .partner-directory li span, .network-campaigns .partner-logo-card span { font-size: .875rem; }
+}
+@media (max-width: 1100px) {
+    .network-campaigns .partner-logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+    .network-campaigns .partner-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+    .partner-directory ul, .network-campaigns .partner-logo-grid { grid-template-columns: 1fr; }
 }
 .rp-programs-intro {
     max-width: none;
