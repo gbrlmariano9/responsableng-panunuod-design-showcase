@@ -19,7 +19,7 @@ const partners = [
     { group: "education", name: "Quezon City PTA Federation (QCPTA)", icon: "M8 4a4 4 0 1 0 0 8 4 4 0 1 0 0-8M1 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m1 3q5 0 6 6" },
     { group: "education", name: "Puregold Cinepanalo", icon: "M3 9h18v12H3zM3 9 2 5l18-3 1 4zM7 5l3 3m3-4 3 3M10 12l5 3-5 3z" },
     { group: "education", name: "Safe Schools PH", icon: "M12 2 3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6" },
-];
+].sort((a, b) => a.name.localeCompare(b.name, "en"));
 
 const categories = [
     { id: "all", label: "All partners" },
@@ -33,7 +33,7 @@ function PartnerDirectory() {
 
     return (
         <section id="partner-directory" className="partner-directory section-shell" aria-labelledby="directory-title">
-            <h2 id="directory-title">Meet our partners</h2>
+            <h2 id="directory-title">Meet Our Partners</h2>
             <div className="partner-intro">
                 <p>
                     Our partners are institutions, organizations, and stakeholders, such as Local Government Units (LGUs),
