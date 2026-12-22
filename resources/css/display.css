@@ -123,7 +123,7 @@ html[data-rp-theme=dark] .rp-site {
 }
 html[data-rp-theme=dark] .rp-site :is(.rp-header,.rp-nav,.mobile-menu-button,.display-trigger,.resource-search,
 .resource-card,.family-preview,.partner-track article,
-.partner-picker button,.protect-tip-copy,.protect-rating-guide,.protect-tip-controls button,
+.partner-picker button,.protect-tip-copy > p,.protect-rating-guide,.protect-tip-controls button,
 .activity-albums button,.rp-choices button,.rp-checks label,.rp-story,.rp-feature,.guide-downloads a,.activity-dialog,.album-close,.story-controls button) {
     background: var(--surface);
     color: var(--ink);
@@ -144,7 +144,7 @@ html[data-rp-theme=dark] .rp-site :is(.rp-nav-links a,.sign-in-link,.home-page-i
 html[data-rp-theme=dark] .rp-site :is(.rp-nav-links a.active,.rp-nav-links a:hover,.home-summary-link,
 .partner-track a,.partner-track button,.section-eyebrow,.album-link,.program-location,
 .resource-kind,.resource-open,.guide-status strong,.rp-checks label strong,.protect-question-card strong,
-.protect-question-card h3,.preview-actions a,.protect-tip-heading h3,.protect-tip-step,.protect-rating-card strong) {
+.protect-question-card summary,.preview-actions a,.protect-rating-card strong) {
     color: var(--action);
 }
 html[data-rp-theme=dark] .rp-site :is(.rp-choices button[aria-pressed=true],
@@ -158,7 +158,6 @@ html[data-rp-theme=dark] .rp-site :is(.partner-logo-card,.gov-masthead) { --navy
 html[data-rp-theme=dark] .gov-masthead { background: #d9e7ef; }
 html[data-rp-theme=dark] .partner-logo-card { background: #e7eff5; color: #142b43; }
 html[data-rp-theme=dark] .rp-site .hero-section { background: var(--paper); }
-html[data-rp-theme=dark] .protect-tip-panel { background: color-mix(in srgb, var(--protect-accent) 16%, var(--paper)); }
 html[data-rp-theme=dark] .rp-checks label:has(:checked) { background: #11483d; }
 html[data-rp-theme=dark] .resource-open span { color: #122943; }
 html[data-rp-theme=dark] .resource-card:hover .resource-open span { color: white; }
@@ -166,7 +165,6 @@ html[data-rp-theme=dark] .family-preview button:not([aria-pressed=true]) { color
 html[data-rp-theme=dark] .resource-search input::placeholder { color: var(--muted); }
 html[data-rp-theme=dark] .rp-feature figcaption button { color: #122943; }
 html[data-rp-theme=dark] .partner-track .city-seal { background: #d9edf4; }
-html[data-rp-theme=dark] .rp-site .protect-tip-heading p { color: var(--muted); }
 html[data-rp-theme=dark] .rp-site :is(.rp-feature figure,.partner-event) { background: #091521; }
 html[data-rp-theme=dark] .rp-site .resource-shortcuts a:hover { border-color: var(--action); }
 html[data-rp-theme=dark] .rp-site .partner-logo-card span { color: #354c60; }
@@ -193,7 +191,8 @@ html[data-rp-contrast] .rp-site :is(.resource-card,.resource-search,.activity-al
     border-color: var(--edge);
 }
 html[data-rp-contrast] .rp-site a { text-decoration: underline; text-underline-offset: .2em; }
-html[data-rp-contrast] .rp-site .protect-tip-heading :is(h3,.protect-tip-step) { color: var(--heading); }
+html[data-rp-contrast] .rp-site .protect-tip-heading { background: #081b2b; }
+html[data-rp-contrast] .rp-site .protect-tip-heading :is(h3,.protect-tip-step,p) { color: white; }
 html[data-rp-reduce], html[data-rp-reduce] .rp-site * {
     scroll-behavior: auto !important;
 }

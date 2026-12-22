@@ -69,6 +69,9 @@ function DiscoverPage() {
     });
     const letterButtons = useRef<Array<HTMLButtonElement | null>>([]);
     const selected = protectLetters[selectedIndex];
+    const splitAt = selected.summary.indexOf(". ") + 1 || selected.summary.length;
+    const lead = selected.summary.slice(0, splitAt);
+    const explanation = selected.summary.slice(splitAt).trim();
 
     const selectTip = (index: number, moveFocus = false) => {
         const nextIndex = (index + protectLetters.length) % protectLetters.length;
@@ -87,25 +90,31 @@ function DiscoverPage() {
             />
             <section className="portal-section section-shell protect-intro-section">
                 <div className="protect-intro-copy">
-                    <span className="section-eyebrow">RESPONSABLENG PANONOOD · RESPONSIBLE VIEWING CAMPAIGN</span>
-                    <h2>Guidance that helps protect child-viewers</h2>
-                    <p>The Movie and Television Review and Classification Board (MTRCB), created by virtue of Presidential Decree No. 1986, is a government agency under the Office of the President mandated to review film and television, assigning such materials with age-appropriate classifications not just for the guidance of all audiences, but primarily for the protection of child-viewers.</p>
-                    <p>No rule can replace responsibility. This is why the MTRCB believes that fostering a safe viewing culture requires a close-knit partnership with parents and educators who are at the forefront of child-rearing and care.</p>
-                    <h3>The Responsableng Panonood Campaign</h3>
+                    <h2>The Responsableng Panonood Campaign</h2>
                     <p>The Responsableng Panonood (“Responsible Viewing”) Campaign or RP Campaign is an active call to action that empowers and equips parents, educators, persons exercising parental authority, and stakeholders alike in fostering awareness and guided discernment regarding age-appropriate media content to promote healthy viewing habits and media consumption for children.</p>
                     <p>The RP Campaign envisions a nation wherein every Filipino child grows to become informed, mindful, and perceptive of the media content they consume. Along with the guidance of their parents, guardians, and the Agency, the campaign provides resources and best practices in ensuring a safer viewing experience for the country’s child-viewers.</p>
-                    <div className="protect-question-card">
-                        <h3>How can I protect my child from harmful content?</h3>
+                    <details className="protect-question-card" open>
+                        <summary>
+                            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+                                <path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6" />
+                            </svg>
+                            How can I protect my child from harmful content?
+                            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                <path d="m5 9 7 7 7-7" />
+                            </svg>
+                        </summary>
                         <p>It is a core principle of the RP Campaign to recognize the active roles of key players in embodying and practicing self-regulatory measures—not only to protect children under their care, but to equip them with the necessary tools to discern content suitable for their age.</p>
                         <p>We compiled a list of practical tips so that you too can apply the RP Campaign at home. Just remember the term: <strong>PROTECT</strong>.</p>
-                    </div>
+                        <a className="protect-guide-link" href={`#protect-${selectedIndex + 1}`}
+                            onClick={() => letterButtons.current[selectedIndex]?.focus({ preventScroll: true })}>
+                            Explore the PROTECT guide <span aria-hidden="true">↓</span>
+                        </a>
+                    </details>
                 </div>
             </section>
             <section className="portal-section section-shell">
                 <div className="portal-section-heading">
-                    <span className="section-eyebrow">THE PROTECT GUIDE</span>
                     <h2>Choose a letter. Explore its tip.</h2>
-                    <p>Choose a colored letter to read its guidance and key reminders.</p>
                 </div>
                 <div id={`protect-${selectedIndex + 1}`} className="protect-letter-row" role="tablist" aria-label="Choose a PROTECT letter">
                     {protectLetters.map((item, index) => (
@@ -158,10 +167,10 @@ function DiscoverPage() {
                         <span className="protect-tip-step">TIP {String(selectedIndex + 1).padStart(2, "0")} <i /> 07</span>
                         <span className="protect-tip-letter" aria-hidden="true">{selected.letter}</span>
                         <h3>{selected.title}</h3>
-                        <p>PROTECT family viewing guide</p>
+                        <p>{lead}</p>
                     </div>
                     <div className="protect-tip-copy">
-                        <p>{selected.summary}</p>
+                        {explanation && <p>{explanation}</p>}
                         {selected.letter === "P" && (
                             <div className="protect-rating-guide" aria-label="MTRCB ratings guide">
                                 <div className="protect-rating-heading">
@@ -204,7 +213,14 @@ function DiscoverPage() {
                                 ))}
                             </div>
                         )}
-                        <ul>{selected.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                        <ul aria-label="Key reminders">
+                            {selected.points.map((point, index) => (
+                                <li key={point}>
+                                    <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                                    {point}
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </article>
                 <div className="protect-tip-controls">

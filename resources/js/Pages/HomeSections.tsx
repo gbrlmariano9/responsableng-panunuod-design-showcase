@@ -11,40 +11,9 @@ const channels = [
     { title: "X", kind: "X", href: "https://x.com/MTRCBgov" },
 ];
 
-const homeTips = [
-    {
-        title: "PROVIDE GUIDANCE",
-        description: "Guides parents and caregivers in choosing age-appropriate content and promoting safe and responsible media viewing for children.",
-    },
-    {
-        title: "REGULATE SCREEN TIME",
-        description: "Establish healthy limits on the time children spend watching TV or using digital devices.",
-    },
-    {
-        title: "OBSERVE CO-VIEWING",
-        description: "Watch movies and television programs with children and discuss what they see.",
-    },
-    {
-        title: "TEACH MEDIA LITERACY",
-        description: "Help children understand, evaluate, and think critically about the content they watch and encounter online.",
-    },
-    {
-        title: "EDUCATE ON THE IMPACT OF MEDIA",
-        description: "Explain how media content can influence children's thoughts, feelings, attitudes, and behavior.",
-    },
-    {
-        title: "CREATE A FAMILY VIEWING PLAN",
-        description: "Agree on family rules about what to watch, when to watch, and which platforms to use.",
-    },
-    {
-        title: "TAKE THE LEAD",
-        description: "Be a good role model by practicing responsible viewing and responsible digital habits.",
-    },
-];
-
 function HomeProtect() {
     const [active, choose] = useState(0);
-    const tip = homeTips[active];
+    const tip = protectLetters[active];
     return (
         <section className="home-protect-section" aria-labelledby="home-protect-title">
             <div className="section-shell home-protect-layout">
@@ -55,15 +24,15 @@ function HomeProtect() {
                 </div>
                 <div className="quick-tips">
                     <div role="group" aria-label="Choose a PROTECT tip">
-                        {homeTips.map(({ title }, i) => (
+                        {protectLetters.map(({ quickTitle: title, image }, i) => (
                             <button key={title} aria-label={title} aria-pressed={active === i} onClick={() => choose(i)}>
-                                <img src={`/images/PROTECT/Stack%20up%20Blocks/Blocks/${encodeURIComponent(protectLetters[i].image)}`} alt="" loading="lazy" />
+                                <img src={`/images/PROTECT/Stack%20up%20Blocks/Blocks/${encodeURIComponent(image)}`} alt="" loading="lazy" />
                             </button>
                         ))}
                     </div>
                     <div aria-live="polite">
-                        <h3>{tip.title}</h3>
-                        <p>{tip.description}</p>
+                        <h3>{tip.quickTitle}</h3>
+                        <p>{tip.quickTip}</p>
                     </div>
                     <a href={`/discover#protect-${active + 1}`}>Learn more about PROTECT →</a>
                 </div>
