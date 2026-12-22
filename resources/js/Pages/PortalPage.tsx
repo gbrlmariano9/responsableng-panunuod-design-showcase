@@ -2,7 +2,7 @@ import { downloads, protectLetters, resourceLinks, ResourceIcon } from "./portal
 import { useRef, useState } from "react";
 import { PageHero, PortalLayout } from "@/Components/PortalLayout";
 import { ActivityStories } from "./ActivityStories";
-import { PartnerStories } from "./PartnerStories";
+import { PartnersPage } from "./PartnersPage";
 import { PlatformGuides } from "./PlatformGuides";
 import { videoSearchUrl } from "./activityData";
 
@@ -353,55 +353,6 @@ function ParentalPage() {
                 </div>
             </section>
             <PlatformGuides />
-        </>
-    );
-}
-
-function PartnersPage() {
-    return (
-        <>
-            <PageHero eyebrow="A SHARED COMMITMENT" title="Partners" description="Responsible viewing grows through the support of families, educators, communities, and public partners." backgroundImage="/images/Family%20Vector%20arts/R13/Teacher%20(R-13).png" />
-            <section className="portal-section section-shell">
-                <div className="portal-section-heading">
-                    <span className="section-eyebrow">CAMPAIGNS AND PARTNERS</span>
-                    <h2>Working together for informed viewing</h2>
-                    <p>Meet the people and organizations bringing responsible viewing into homes, schools, and communities.</p>
-                </div>
-                <div className="partner-logo-grid">
-                    <a className="partner-logo-card" href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
-                        <img src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png" alt="MTRCB" loading="lazy" />
-                        <span>Campaign lead</span>
-                    </a>
-                    <div className="partner-logo-card partner-bp-card">
-                        <img src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png" alt="Bagong Pilipinas" loading="lazy" />
-                        <span>Bagong Pilipinas</span>
-                    </div>
-                    <div className="partner-logo-card">
-                        <img src="/images/Logos/PROTECT/PROTECT%20RP%20BLUE%20TEXT.png" alt="PROTECT RP" loading="lazy" />
-                        <span>PROTECT RP</span>
-                    </div>
-                    <div className="partner-logo-card">
-                        <img src="/images/Logos/Always%20Check%20Parent%20Protect/ACPPRP%20BLACK.png" alt="Always Check Parent Protect" loading="lazy" />
-                        <span>Always Check Parent Protect</span>
-                    </div>
-                    <a className="partner-logo-card" href="https://lu.edu.ph/" target="_blank" rel="noreferrer">
-                        <img src="/images/partners/laguna-university.webp" alt="Laguna University seal" loading="lazy" />
-                        <span>Laguna University</span>
-                    </a>
-                    <a className="partner-logo-card" href="https://malabon.gov.ph/" target="_blank" rel="noreferrer">
-                        <img src="/images/partners/malabon.png" alt="City of Malabon seal" loading="lazy" />
-                        <span>City of Malabon</span>
-                    </a>
-                </div>
-                <PartnerStories />
-                <div className="partner-contact">
-                    <div>
-                        <span className="section-eyebrow">JOIN THE CONVERSATION</span>
-                        <h2>Help make responsible viewing part of everyday life.</h2>
-                    </div>
-                    <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer" className="button button-primary">Connect with MTRCB ↗</a>
-                </div>
-            </section>
         </>
     );
 }
