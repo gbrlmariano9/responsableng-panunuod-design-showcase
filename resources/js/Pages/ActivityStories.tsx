@@ -26,7 +26,7 @@ type Post = {
 // Seminar posts are listed newest first.
 const activities: Post[] = [
     {
-        program: 0, title: "Dagupan Residents Learn How Age Ratings Guide Viewing Choices", location: "Robinsons Pangasinan, Dagupan City",
+        program: 0, title: "Dagupan Residents Learn How Age Ratings Guide Viewing Choices", location: "Dagupan City, Pangasinan",
         eventDate: "2026-11-25",
         hashtags: ["MTRCBServes", "ResponsablengPanonood"],
         caption: `The Movie and Television Review and Classification Board (MTRCB) brought its Responsableng Panonood Program to Dagupan City, Pangasinan on Wednesday, 25 November 2026, where hundreds of parents, senior citizens, youth officials, and persons with disability (PWDs) learned about age-appropriate classifications and the Agency's mandate.
@@ -46,7 +46,7 @@ The activity is part of the MTRCB’s collaboration with its stakeholders in the
         facebook: "1FKR2eT8FW", photos: ["rp-malabon.png", "1FKR2eT8FW.jpg"],
     },
     {
-        program: 0, title: "Around 600 Gather in Mandaluyong to Discuss Children’s Viewing Habits", location: "Mandaluyong City Hall",
+        program: 0, title: "Around 600 Gather in Mandaluyong to Discuss Children’s Viewing Habits", location: "Mandaluyong City",
         eventDate: "2026-10-01",
         hashtags: ["MTRCBServes", "ResponsablengPanonood", "Mandaluyong", "MayoraMenchieAbalos"],
         caption: `Teachers, learners, and parents warmly welcomed the Responsableng Panonood Program of the Movie and Television Review and Classification Board (MTRCB) that was conducted at the Mandaluyong City Hall on Thursday, 1 October 2026.
@@ -61,7 +61,7 @@ The Agency is committed to helping parents protect their children from harmful m
         facebook: "1CdNh9ZiT9", photos: ["rp-mandaluyong.png", "1CdNh9ZiT9.jpg"],
     },
     {
-        program: 0, title: "Sta. Rosa Seminar Explores How Families Can Teach Responsible Viewing at Home", location: "Sta. Rosa City, Laguna",
+        program: 0, title: "Sta. Rosa Seminar Explores How Families Can Teach Responsible Viewing at Home", location: "City of Sta. Rosa, Laguna",
         headline: "Strengthening Families Through Gender and Development (GAD) and the PROTECT Framework",
         eventDate: "2026-09-20",
         hashtags: ["MTRCBServes", "ResponsablengPanonood", "Protect", "AlwaysCheckParentPROTECT"],
