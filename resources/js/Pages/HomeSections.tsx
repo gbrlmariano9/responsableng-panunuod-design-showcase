@@ -51,7 +51,7 @@ function HomeProtect() {
                 <div className="home-protect-copy">
                     <span className="section-eyebrow">Discover RP</span>
                     <h2 id="home-protect-title">What is PROTECT?</h2>
-                    <p>A parental guidance and responsible viewing framework that encourages parents and caregivers to take an active role in protecting children from inappropriate or harmful media content.</p>
+                    <p>A parental guidance and responsible viewing framework that encourages parents and families to take an active role in protecting children from inappropriate or harmful media content.</p>
                 </div>
                 <div className="quick-tips">
                     <div role="group" aria-label="Choose a PROTECT tip">

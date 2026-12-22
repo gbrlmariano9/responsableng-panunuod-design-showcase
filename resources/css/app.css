@@ -544,7 +544,7 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .section-eyebrow, .agency-tag { font-size: 0.875rem; }
 .content-hero { padding-block: clamp(58px, 8vw, 98px); background: radial-gradient(circle at 85% 20%, rgb(68 143 164 / 25%), transparent 30%), linear-gradient(118deg, #10263b 0%, #173e59 58%, #1c6479 100%); }
 .content-hero h1 { font-size: clamp(2.875rem, 6.1vw, 4.875rem); }
-.content-hero p { font-size: 1.1875rem; }
+.content-hero p { font-size: 1.0625rem; }
 .portal-section { padding-block: clamp(54px, 7vw, 88px); }
 .portal-section-heading p, .featured-video-copy p, .resource-card p, .activity-category-card p, .partner-community-card p { font-size: 1rem; }
 .activity-category-grid { gap: 16px; }
@@ -685,7 +685,7 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
     .footer-bottom { font-size: 0.875rem; }
     .content-hero { padding-block: 48px; }
     .content-hero h1 { font-size: clamp(2.625rem, 10vw, 3.6875rem); }
-    .content-hero p { font-size: 1.0625rem; }
+    .content-hero p { font-size: 1rem; }
     .activity-category-grid { grid-template-columns: 1fr; gap: 10px; }
     .activity-category-card { min-height: 0; padding: 17px; }
     .activity-category-card .category-title { margin-top: 12px; }
@@ -1085,12 +1085,12 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
 
 /* Partners */
 .partners-page { --space: clamp(38px, 5vw, 72px); color: var(--navy); }
-.content-hero .content-hero-inner p { max-width: 40em; text-wrap: balance; }
+.content-hero .content-hero-inner p { max-width: 56em; text-wrap: balance; }
 .content-hero strong {
     display: block;
     margin-bottom: 6px;
     color: #fff;
-    font-size: 1.35em;
+    font-size: 1.25em;
     font-weight: 800;
     line-height: 1.3;
 }
