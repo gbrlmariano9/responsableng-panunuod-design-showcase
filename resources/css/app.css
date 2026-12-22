@@ -872,7 +872,7 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
     letter-spacing: -.025em;
     color: white;
 }
-.rp-introduction p { margin: 0; }
+.rp-introduction p { margin: 0; text-align: justify; }
 .rp-introduction p + p { margin-top: 14px; }
 .rp-introduction .button { margin-top: 26px; min-height: 48px; padding-inline: 24px; border-radius: 999px; }
 @media (max-width: 900px) {
