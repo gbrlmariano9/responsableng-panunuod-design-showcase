@@ -1,6 +1,5 @@
 import { PageHero } from "@/Components/PortalLayout";
 import { useState } from "react";
-import { PartnerStories } from "./PartnerStories";
 
 const partners = [
     { group: "local", name: "Dagupan City LGU (Brgy. Pantal)", logo: "dagupan.png" },
@@ -87,48 +86,6 @@ export function PartnersPage() {
                 backgroundImage="/images/Family%20Vector%20arts/R13/Teacher%20(R-13).png"
             />
             <PartnerDirectory />
-            <div className="network-stories">
-                <div className="section-shell">
-                    <h2>Partner stories</h2>
-                    <PartnerStories />
-                </div>
-            </div>
-            <section className="section-shell network-campaigns">
-                <h2>Campaigns and partners</h2>
-                <div className="partner-logo-grid">
-                    <a className="partner-logo-card" href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer">
-                        <img src="/images/Logos/MTRCB/MTRCB%20LOGO%20BLACK%20TEXT%20HIGH%20RES.png" alt="MTRCB" loading="lazy" />
-                        <span>Campaign lead</span>
-                    </a>
-                    <div className="partner-logo-card partner-bp-card">
-                        <img src="/images/Logos/Partners/Bagong%20PIlipinas/BP%20LOGO%20Blue.png" alt="Bagong Pilipinas" loading="lazy" />
-                        <span>Bagong Pilipinas</span>
-                    </div>
-                    <div className="partner-logo-card">
-                        <img src="/images/Logos/PROTECT/PROTECT%20RP%20BLUE%20TEXT.png" alt="PROTECT RP" loading="lazy" />
-                        <span>PROTECT RP</span>
-                    </div>
-                    <div className="partner-logo-card">
-                        <img src="/images/Logos/Always%20Check%20Parent%20Protect/ACPPRP%20BLACK.png" alt="Always Check Parent Protect" loading="lazy" />
-                        <span>Always Check Parent Protect</span>
-                    </div>
-                    <a className="partner-logo-card" href="https://lu.edu.ph/" target="_blank" rel="noreferrer">
-                        <img src="/images/partners/laguna-university.webp" alt="Laguna University seal" loading="lazy" />
-                        <span>Laguna University</span>
-                    </a>
-                    <a className="partner-logo-card" href="https://malabon.gov.ph/" target="_blank" rel="noreferrer">
-                        <img src="/images/partners/malabon.png" alt="City of Malabon seal" loading="lazy" />
-                        <span>City of Malabon</span>
-                    </a>
-                </div>
-                <div className="partner-contact">
-                    <div>
-                        <span className="section-eyebrow">JOIN THE CONVERSATION</span>
-                        <h2>Bring responsible viewing to your community.</h2>
-                    </div>
-                    <a href="https://mtrcb.gov.ph" target="_blank" rel="noreferrer" className="button button-primary">Connect with MTRCB ↗</a>
-                </div>
-            </section>
         </div>
     );
 }

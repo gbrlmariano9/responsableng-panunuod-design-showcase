@@ -31,15 +31,6 @@ function ActivitiesPage() {
         <>
             <PageHero eyebrow="LEARN · JOIN · SHARE" title="Activities" description="Browse Responsableng Panonood initiatives, learning sessions, community conversations, and creative advocacy." backgroundImage="/images/Family%20Vector%20arts/PG/Mother%20And%20Son%20(PG).png" />
             <section className="portal-section section-shell">
-                <div className="portal-section-heading rp-programs-intro">
-                    <h2>RP Programs</h2>
-                    <p>
-                        <strong>Responsableng Panonood (RP) Program</strong> is one of the MTRCB's flagship advocacy programs that promotes
-                        responsible media consumption, strengthens child protection, and empowers parents, educators, and
-                        communities to make informed and responsible decisions regarding the media content they watch,
-                        access, and share, both on traditional and digital platforms.
-                    </p>
-                </div>
                 <ActivityStories />
             </section>
             <section className="featured-video-section">

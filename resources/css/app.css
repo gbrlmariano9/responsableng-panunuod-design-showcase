@@ -1059,6 +1059,17 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
     font-weight: 700;
     margin-bottom: 10px;
 }
+.program-caption,
+.activity-dialog .rp-story > p:not(.flex),
+.partner-track p,
+.partner-intro p,
+.home-protect-copy p,
+.quick-tips p,
+.protect-intro-copy p,
+.protect-tip-copy p {
+    text-align: justify;
+    text-align-last: start;
+}
 .program-caption {
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -1215,6 +1226,12 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
     gap: 10px;
     margin-bottom: 24px;
 }
+[data-program="-1"] { --program-color: #142b43; }
+[data-program="0"] { --program-color: #1959ce; }
+[data-program="2"] { --program-color: #047653; }
+[data-program="3"] { --program-color: #7436c5; }
+[data-program="1"] { --program-color: #bb4806; }
+[data-program="4"] { --program-color: #c01d43; }
 .program-filters button {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1224,36 +1241,43 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
     align-items: center;
     gap: 9px;
     padding: 16px 8px;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--program-color) 24%, white);
     border-radius: 16px;
-    background: white;
-    color: var(--navy);
+    background: color-mix(in srgb, var(--program-color) 8%, white);
+    color: color-mix(in srgb, var(--program-color) 80%, black);
     font: inherit;
     font-weight: 700;
     line-height: 1.25;
     text-wrap: balance;
     cursor: pointer;
-    transition: background-color .2s, border-color .2s, color .2s;
+    transition: background-color .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;
 }
-.program-filters svg { color: var(--blue); }
-.program-filters button:hover { background: #f0f8fc; border-color: #86b9cd; }
+.program-filters svg { color: var(--program-color); }
+.program-filters button:hover {
+    border-color: var(--program-color);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--program-color) 20%, transparent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    html:not([data-rp-reduce]) .program-filters button:hover { transform: translateY(-3px); }
+}
 .program-filters button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .program-filters button[aria-pressed=true] {
-    background: var(--navy);
-    border-color: var(--navy);
+    background: var(--program-color);
+    border-color: var(--program-color);
     color: white;
-    box-shadow: 0 5px 12px #142b4326;
+    box-shadow: 0 5px 12px color-mix(in srgb, var(--program-color) 25%, transparent);
 }
-.program-filters button[aria-pressed=true] svg { color: #89dafa; }
+.program-filters button[aria-pressed=true] svg { color: white; }
 .program-description {
     margin: -6px 0 28px;
     padding: 18px clamp(18px, 3vw, 36px);
     border-radius: 14px;
-    background: #eff7fb;
+    background: color-mix(in srgb, var(--program-color) 8%, white);
+    border-inline-start: 4px solid var(--program-color);
     color: var(--navy-soft);
     font-size: 1.0625rem;
     line-height: 1.65;
-    text-align: center;
+    text-align: justify;
     text-wrap: pretty;
 }
 @media (max-width: 960px) {
@@ -1262,7 +1286,7 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
 @media (max-width: 600px) {
     .program-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .program-filters button { padding: 10px 4px; gap: 5px; font-size: .875rem; }
-    .program-description { font-size: 1rem; text-align: left; }
+    .program-description { font-size: 1rem; }
 }
 .activity-albums {
     overflow-anchor: none;
@@ -1641,6 +1665,7 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
 .quick-tips button[aria-pressed=true] { outline: 2px solid var(--guide-accent, white); outline-offset: 2px; }
 .quick-tips button:focus-visible { outline: 3px solid var(--guide-accent, #ffdb71); outline-offset: 2px; }
 .quick-tips h3, .family-preview h3 { font-size: clamp(1.3125rem, 2vw, 1.625rem); line-height: 1.2; font-weight: 700; }
+.quick-tips h3 { font-size: clamp(1.4375rem, 2.25vw, 1.8125rem); text-wrap: balance; }
 .quick-tips p { color: var(--guide-text, #d6e9f4); line-height: 1.55; margin: 8px 0 14px; }
 .quick-tips a { color: var(--guide-accent, #aff0ff); font-weight: 700; }
 .quick-tips a:hover, .preview-actions a:hover { text-decoration: underline; }

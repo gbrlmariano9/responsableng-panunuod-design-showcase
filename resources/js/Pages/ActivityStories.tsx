@@ -130,7 +130,7 @@ export function ActivityStories() {
         <>
             <div className="program-filters" role="group" aria-label="Filter activities">
                 {filters.map(({ id, name, icon }) => (
-                    <button type="button" key={id} aria-pressed={category === id} onClick={() => {
+                    <button type="button" key={id} data-program={id} aria-pressed={category === id} onClick={() => {
                         if (category === id) return;
                         const url = new URL(window.location.href);
                         url.hash = id === -1 ? "" : `category-${id}`;
@@ -146,7 +146,7 @@ export function ActivityStories() {
                 ))}
             </div>
             <div role="status">
-                {description && <p className="program-description">{description}</p>}
+                {description && <p className="program-description" data-program={category}>{description}</p>}
             </div>
             <AlbumGrid stories={posts.filter(post => category === -1 || category === post.program)} />
         </>
