@@ -122,7 +122,7 @@ html[data-rp-theme=dark] .rp-site {
     --line: var(--edge);
 }
 html[data-rp-theme=dark] .rp-site :is(.rp-header,.rp-nav,.mobile-menu-button,.display-trigger,.resource-search,
-.resource-card,.resource-shortcuts a,.family-preview,.partner-track article,
+.resource-card,.family-preview,.partner-track article,
 .partner-picker button,.protect-tip-copy,.protect-rating-guide,.protect-tip-controls button,
 .activity-albums button,.rp-choices button,.rp-checks label,.rp-story,.rp-feature,.guide-downloads a,.activity-dialog,.album-close,.story-controls button) {
     background: var(--surface);
@@ -160,7 +160,6 @@ html[data-rp-theme=dark] .partner-logo-card { background: #e7eff5; color: #142b4
 html[data-rp-theme=dark] .rp-site .hero-section { background: var(--paper); }
 html[data-rp-theme=dark] .protect-tip-panel { background: color-mix(in srgb, var(--protect-accent) 16%, var(--paper)); }
 html[data-rp-theme=dark] .rp-checks label:has(:checked) { background: #11483d; }
-html[data-rp-theme=dark] .resource-shortcuts a { --icon: var(--action); }
 html[data-rp-theme=dark] .resource-open span { color: #122943; }
 html[data-rp-theme=dark] .resource-card:hover .resource-open span { color: white; }
 html[data-rp-theme=dark] .family-preview button:not([aria-pressed=true]) { color: var(--ink); }
