@@ -1226,25 +1226,26 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
     gap: 10px;
     margin-bottom: 24px;
 }
-[data-program="-1"] { --program-color: #142b43; }
-[data-program="0"] { --program-color: #1959ce; }
-[data-program="2"] { --program-color: #047653; }
-[data-program="3"] { --program-color: #7436c5; }
-[data-program="1"] { --program-color: #bb4806; }
-[data-program="4"] { --program-color: #c01d43; }
+[data-program="-1"] { --program-color: #28547c; --program-end: #10263f; }
+[data-program="0"] { --program-color: #126bf0; --program-end: #123cba; }
+[data-program="2"] { --program-color: #00845d; --program-end: #005842; }
+[data-program="3"] { --program-color: #8942db; --program-end: #5321a4; }
+[data-program="1"] { --program-color: #cc5100; --program-end: #a63700; }
+[data-program="4"] { --program-color: #df1645; --program-end: #a10031; }
 .program-filters button {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     overflow-wrap: anywhere;
     justify-items: center;
-    grid-template-rows: 26px 1fr;
+    grid-template-rows: 38px 1fr;
     align-items: center;
-    gap: 9px;
-    padding: 16px 8px;
-    border: 1px solid color-mix(in srgb, var(--program-color) 24%, white);
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--program-color) 8%, white);
-    color: color-mix(in srgb, var(--program-color) 80%, black);
+    gap: 12px;
+    padding: 20px 8px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--program-color), var(--program-end));
+    color: white;
     font: inherit;
     font-weight: 700;
     line-height: 1.25;
@@ -1252,7 +1253,7 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
     cursor: pointer;
     transition: background-color .2s, border-color .2s, color .2s, transform .2s, box-shadow .2s;
 }
-.program-filters svg { color: var(--program-color); }
+.program-filters svg { width: 38px; height: 38px; }
 .program-filters button:hover {
     border-color: var(--program-color);
     box-shadow: 0 6px 16px color-mix(in srgb, var(--program-color) 20%, transparent);
@@ -1262,12 +1263,22 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
 }
 .program-filters button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .program-filters button[aria-pressed=true] {
-    background: var(--program-color);
-    border-color: var(--program-color);
-    color: white;
-    box-shadow: 0 5px 12px color-mix(in srgb, var(--program-color) 25%, transparent);
+    box-shadow: inset 0 0 0 3px #ffffffab, 0 5px 12px color-mix(in srgb, var(--program-color) 25%, transparent);
 }
-.program-filters button[aria-pressed=true] svg { color: white; }
+.program-filters button[aria-pressed=true]::after {
+    content: "✓";
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    background: white;
+    color: var(--program-end);
+    border-radius: 50%;
+    font-size: 14px;
+}
 .program-description {
     margin: -6px 0 28px;
     padding: 18px clamp(18px, 3vw, 36px);
@@ -1675,6 +1686,8 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
 .home-channels .resource-shortcuts a { width: min(190px, calc(50% - 8px)); justify-items: center; }
 .resource-shortcuts a {
     position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: 20px;
     display: grid;
     gap: 16px;
@@ -1686,12 +1699,23 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
     border-radius: 18px;
 }
 .resource-shortcuts span { position: absolute; top: 16px; right: 18px; font-size: 1.25rem; }
-.resource-shortcuts svg { width: 38px; height: 38px; }
+.resource-shortcuts a > svg { width: 38px; height: 38px; }
+.channel-watermark {
+    position: absolute;
+    z-index: -1;
+    width: 76%;
+    right: -18%;
+    bottom: -34%;
+    transform: rotate(-12deg);
+    opacity: .14;
+    pointer-events: none;
+}
+.channel-watermark svg { display: block; width: 100%; height: auto; }
 .resource-shortcuts [data-kind=MTRCB] { --channel-start: #008278; --channel-end: #005b75; }
 .resource-shortcuts [data-kind=SOCIAL] { --channel-start: #126bf0; --channel-end: #123cba; }
 .resource-shortcuts [data-kind=VIDEO] { --channel-start: #e60023; --channel-end: #af0026; }
 .resource-shortcuts [data-kind=TIKTOK] { --channel-start: #00626a; --channel-end: #940044; }
-.resource-shortcuts [data-kind=TIKTOK] svg { filter: drop-shadow(-2px -1px #25f4ee) drop-shadow(2px 1px #fe2c55); }
+.resource-shortcuts [data-kind=TIKTOK] > svg { filter: drop-shadow(-2px -1px #25f4ee) drop-shadow(2px 1px #fe2c55); }
 .resource-shortcuts [data-kind=X] { --channel-start: #354255; --channel-end: #050608; }
 .resource-shortcuts a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .family-strip { background: linear-gradient(115deg, #e5f4f8, #f5f9fc); }

@@ -91,6 +91,9 @@ export function HomeSections() {
                 <div className="resource-shortcuts">
                     {channels.map(item => (
                         <a key={item.kind} href={item.href} target="_blank" rel="noreferrer" data-kind={item.kind}>
+                            <div className="channel-watermark" aria-hidden="true">
+                                <ResourceIcon kind={item.kind} />
+                            </div>
                             <ResourceIcon kind={item.kind} />
                             {item.title}
                             <span aria-hidden="true">↗</span>
