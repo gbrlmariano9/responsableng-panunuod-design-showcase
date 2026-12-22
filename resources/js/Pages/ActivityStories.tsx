@@ -34,7 +34,7 @@ const activities: Post[] = [
 The Agency was represented by MTRCB Vice Chairperson Juan "Johnny" Revilla and Board Member Maria Carmen "Keats" Musngi, who led lively discussions on responsible viewing and media consumption. The Dagupan City government was represented by Dagupan City Vice Mayor Dean Bryan Kua, Barangay Pantal chairperson Julita Perez, and Kagawad Owen Navarro.
 
 The event was held at Robinsons Pangasinan and was accompanied by a film showing of "Apol of my Ai," courtesy of Puregold Cinepanalo.`,
-        facebook: "1A5mjXnsub", photos: ["1A5mjXnsub.jpg"],
+        facebook: "1A5mjXnsub", photos: ["rp-dagupan.png", "1A5mjXnsub.jpg"],
     },
     {
         program: 0, title: "Swipe Right, Think Right: Media Literacy at City of Malabon University", location: "City of Malabon University",
@@ -43,7 +43,7 @@ The event was held at Robinsons Pangasinan and was accompanied by a film showing
         caption: `The Movie and Television Review and Classification Board (MTRCB), represented by Vice Chair Juan “Johnny” Revilla, shared the Agency’s Responsableng Panonood Program at the “Swipe Right, Think Right – Matalinong Paggamit ng Media, Ligtas na Pamilya” of the City of Malabon University (CMU) on Wednesday, 28 October 2026.
 
 The activity is part of the MTRCB’s collaboration with its stakeholders in the education sector in promoting responsible viewing and media literacy among parents and the Filipino youth.`,
-        facebook: "1FKR2eT8FW", photos: ["1FKR2eT8FW.jpg"],
+        facebook: "1FKR2eT8FW", photos: ["rp-malabon.png", "1FKR2eT8FW.jpg"],
     },
     {
         program: 0, title: "Around 600 Gather in Mandaluyong to Discuss Children’s Viewing Habits", location: "Mandaluyong City Hall",
@@ -58,7 +58,7 @@ In welcoming the MTRCB, Mandaluyong City Mayor Carmelita “Menchie” Abalos ag
 Around 600 participants attended the event, which was capped by a lively open forum on the importance of supervising children to mold their viewing habits and teaching them media literacy.
 
 The Agency is committed to helping parents protect their children from harmful media content through efforts to bring its developmental advocacy to communities all over the country.`,
-        facebook: "1CdNh9ZiT9", photos: ["1CdNh9ZiT9.jpg"],
+        facebook: "1CdNh9ZiT9", photos: ["rp-mandaluyong.png", "1CdNh9ZiT9.jpg"],
     },
     {
         program: 0, title: "Sta. Rosa Seminar Explores How Families Can Teach Responsible Viewing at Home", location: "Sta. Rosa City, Laguna",
@@ -68,7 +68,7 @@ The Agency is committed to helping parents protect their children from harmful m
         caption: `The Movie and Television Review and Classification Board (MTRCB) conducted its Gender and Development (GAD) and P.R.O.T.E.C.T. Seminar on Sunday, 20 September 2026 in the City of Sta. Rosa, Laguna for MTRCB employees, officials, and their families. Anchored on the theme “Building Safe, Informed, and Responsible Families,” the activity highlighted the important role of the family in teaching respect, responsibility, and positive values.
 
 The GAD and Responsableng Panonood sessions emphasized that building a culture of respect, equality, and responsible media consumption begins at home. Families were encouraged to actively guide, educate, and engage their children in teaching them safe, informed, and responsible viewing.`,
-        facebook: "1JZ7v8jNo7", photos: ["1JZ7v8jNo7.jpg"],
+        facebook: "1JZ7v8jNo7", photos: ["rp-sta-rosa.png", "1JZ7v8jNo7.jpg"],
     },
     {
         program: 0, title: "MTRCB Shares the PROTECT Framework with Parents in Naga City", location: "Naga City, Camarines Sur",
@@ -83,7 +83,7 @@ Naga City Mayor Leni Robredo also expressed her deepest thanks and appreciation 
 MTRCB Vice Chair Juan “Johnny” Revilla and Board Members Eloisa “Wise” Matias, Carmen “Keats” Musngi, Almira Muhlach and Richard Reynoso tackled the MTRCB’s PROTECT framework, a key component of the Responsableng Panonood Program.
 
 The Agency’s responsible viewing caravan is part of its proactive, responsive developmental advocacy aimed at promoting Filipino values and heritage while encouraging growth and creativity in the country’s film and TV industry.`,
-        facebook: "1AFm8mofQz", photos: ["1AFm8mofQz.jpg"],
+        facebook: "1AFm8mofQz", photos: ["rp-naga.png", "1AFm8mofQz.jpg"],
     },
 ];
 
