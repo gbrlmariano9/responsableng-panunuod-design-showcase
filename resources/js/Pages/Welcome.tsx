@@ -1,3 +1,4 @@
+import { CinemaOverlay, PhilippineClock } from "@/Components/CinemaOverlay";
 import { DisplaySettings } from "@/Components/DisplaySettings";
 import { useEffect, useRef, useState } from "react";
 import { Head, Link } from "@inertiajs/react";
@@ -175,6 +176,7 @@ export default function Welcome({ auth, canLogin }: Props) {
                                 playsInline
                                 preload="metadata"
                             />
+                            <CinemaOverlay />
                             <button
                                 type="button"
                                 className="hero-sound-toggle hero-playback"
@@ -208,13 +210,32 @@ export default function Welcome({ auth, canLogin }: Props) {
                             </button>
                         </div>
                         <div className="hero-caption">
-                            <h1 id="hero-title">
-                                <strong>Responsableng Panonood</strong>{" "}
-                                for every Filipino family.
-                            </h1>
-                            <a href="/discover" className="button button-primary">
-                                Explore PROTECT <ArrowIcon />
-                            </a>
+                            <PhilippineClock />
+                            <div className="section-shell rp-intro-layout">
+                                <h1 id="hero-title">
+                                    What is <span>Responsableng Panonood (RP)?</span>
+                                </h1>
+                                <div className="rp-introduction">
+                                    <p>
+                                        Responsableng Panonood (RP), or Responsible Viewing, is one of the MTRCB's flagship
+                                        advocacy programs that promotes responsible media consumption, media literacy,
+                                        child protection, and digital safety.
+                                    </p>
+                                    <p>
+                                        It encourages individuals, families, and communities to make informed decisions about
+                                        the movies, television programs, and digital content they watch, access, and share.
+                                    </p>
+                                    <h2>Why is RP important?</h2>
+                                    <p>
+                                        In today's rapidly changing media landscape, children and adults are constantly exposed
+                                        to different forms of content across television, movies, and digital platforms.
+                                        Responsible viewing helps ensure that media is used wisely, safely, and appropriately.
+                                    </p>
+                                    <a href="/discover" className="button button-primary">
+                                        Explore PROTECT <ArrowIcon />
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </section>
 

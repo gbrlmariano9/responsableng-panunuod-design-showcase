@@ -770,32 +770,119 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
         bottom: calc(18px + env(safe-area-inset-bottom, 0px));
     }
 }
-.hero-caption {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 14px 32px;
-    padding: 18px 20px;
-    background: linear-gradient(105deg, #10293f, #16455b, #10293f);
-    text-align: center;
+.cinema-overlay { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.cinema-overlay svg {
+    position: absolute;
+    left: 0;
+    width: min(30vw, 44vh, 380px);
+    height: auto;
+    filter: drop-shadow(0 2px 4px #00172db3);
 }
-.hero-caption h1 {
-    margin: 0;
-    font-size: clamp(1.0625rem, 1.55vw, 1.375rem);
-    line-height: 1.4;
-    font-weight: 400;
-    color: #e4f2fa;
-}
-.hero-caption strong { color: #fff; font-weight: 700; }
-.hero-caption .button {
-    min-height: 44px;
-    padding: 10px 20px;
+.cinema-top { top: 0; }
+.philippine-clock {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    display: grid;
+    gap: 4px;
+    padding: .45em 1.75em;
+    border: 2px solid #ffdc89;
     border-radius: 999px;
-    font-size: 0.9375rem;
+    background: linear-gradient(120deg, #103550, #071c30 50%, #103550);
+    box-shadow: 0 8px 24px #00132566, inset 0 0 0 4px #ffffff0d;
+    color: white;
+    text-align: center;
+    line-height: 1.2;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.45rem, 2.6vw, 2.125rem);
+    font-weight: 700;
 }
-@media (max-width: 540px) {
-    .hero-caption strong { display: block; }
+.philippine-clock span { color: #ffdc89; text-transform: uppercase; letter-spacing: .16em; font-size: clamp(.75rem, 1vw, .875rem); }
+.philippine-clock small { color: #d4efff; font-size: .875rem; font-weight: 500; }
+.philippine-clock::before, .philippine-clock::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 32px;
+    background: radial-gradient(circle, #a2e5ff80 1.5px, transparent 2px) 0 0 / 8px 8px;
+}
+.philippine-clock::before { left: .65em; }
+.philippine-clock::after { right: .65em; }
+@media (max-width: 600px) {
+    .rp-site .hero-section .hero-sound-toggle { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+    .cinema-overlay svg.cinema-bottom { bottom: 60px; }
+}
+.cinema-overlay .right { left: auto; right: 0; transform: scaleX(-1); }
+.cinema-overlay .cinema-bottom { bottom: 0; width: min(26vw, 40vh, 300px); }
+@media (max-width: 640px) {
+    .cinema-overlay .cinema-top { width: min(44vw, 36vh); }
+    .cinema-overlay .cinema-bottom { width: 36vw; }
+}
+.hero-caption {
+    position: relative;
+    padding-top: 2.5rem;
+    background: linear-gradient(180deg, #041829bb, transparent 62%),
+        linear-gradient(90deg, #03152630, #041829 55%),
+        #041829 url("/images/rp-filmstrip.png") left bottom / auto 100% no-repeat;
+    text-align: left;
+}
+.rp-intro-layout {
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    align-items: start;
+    gap: clamp(36px, 6vw, 96px);
+    padding-block: clamp(56px, 6vw, 92px);
+}
+.rp-intro-layout h1 {
+    margin: 0;
+    color: white;
+    font-size: clamp(2rem, 3.65vw, 3.55rem);
+    font-weight: 800;
+    line-height: 1.09;
+    letter-spacing: -.04em;
+    text-shadow: 0 2px 14px #031526;
+}
+.rp-intro-layout h1::before {
+    content: "";
+    display: block;
+    width: 76px;
+    height: 5px;
+    margin-bottom: 22px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #53cafa 50%, #74cc90 50% 75%, #ff7479 75%);
+}
+.rp-intro-layout h1 span { display: block; color: #a2e5ff; text-wrap: balance; }
+.rp-introduction {
+    color: #e1edf5;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    line-height: 1.68;
+}
+.rp-introduction h2 {
+    margin: 26px 0 12px;
+    padding-top: 24px;
+    border-top: 1px solid #acd9ec45;
+    font-size: clamp(1.45rem, 2vw, 1.8rem);
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -.025em;
+    color: white;
+}
+.rp-introduction p { margin: 0; }
+.rp-introduction p + p { margin-top: 14px; }
+.rp-introduction .button { margin-top: 26px; min-height: 48px; padding-inline: 24px; border-radius: 999px; }
+@media (max-width: 900px) {
+    .hero-caption {
+        background: linear-gradient(to top, transparent, #041829ee 25vw, #041829 55vw),
+            #041829 url("/images/rp-filmstrip.png") left bottom / 100% auto no-repeat;
+    }
+    .rp-intro-layout { grid-template-columns: 1fr; gap: 22px; padding-block: 40px max(48px, 24vw); }
+    .rp-intro-layout h1 { font-size: clamp(1.8rem, 6vw, 2.7rem); }
+    .rp-intro-layout h1 span { display: inline; }
 }
 .rp-choices {
     display: flex;
