@@ -31,6 +31,8 @@ export const resourceLinks = [
 export function ResourceIcon({ kind }: { kind: string }) {
     return (
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+            {kind === "TIKTOK" && <path fill="currentColor" stroke="none" d="M13 2h3.6A5.5 5.5 0 0 0 22 7.4V11a9 9 0 0 1-5.4-1.8v6.3a6.7 6.7 0 1 1-7.8-6.6v3.7a3.1 3.1 0 1 0 4.2 2.9Z" />}
+            {kind === "X" && <path fill="currentColor" stroke="none" fillRule="evenodd" d="M2 3h6.6l4.7 6.4L19 3h2.5l-7 8 7.5 10h-6.6l-5-6.8L4.5 21H2l7.3-8.3Zm3.6 1.8 10.7 14.4h2.1L7.7 4.8Z" />}
             {kind === "PDF" && <path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6" />}
             {kind === "BROCHURE" && <path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3z M9 2v17 M15 5v17" />}
             {kind === "MTRCB" && <>
