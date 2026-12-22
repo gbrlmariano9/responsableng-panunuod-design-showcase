@@ -78,7 +78,7 @@ export function PartnersPage() {
         <div className="partners-page">
             <PageHero
                 eyebrow="A SHARED COMMITMENT"
-                title="Partners"
+                title="Our Partners"
                 description={
                     <>
                         <strong>Together, We Promote Responsableng Panonood!</strong>

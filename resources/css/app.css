@@ -1008,7 +1008,18 @@ a:hover .home-summary-link svg, .home-summary-link:hover svg { transform: transl
 .network-stories .partner-track article { background: white; }
 .network-stories .partner-track img { max-height: 370px; }
 .network-campaigns .partner-logo-card { min-height: 160px; text-align: center; border: 0; box-shadow: none; }
-.network-campaigns div.partner-logo-card:hover { transform: none; }
+.network-campaigns .partner-logo-card:hover { transform: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .partner-directory li > :is(img, svg),
+    .network-campaigns .partner-logo-card > img {
+        transition: transform 280ms cubic-bezier(.2,.8,.3,1.2), filter 280ms ease;
+    }
+    .partner-directory li:hover > :is(img, svg),
+    .network-campaigns .partner-logo-card:is(:hover, :focus-visible) > img {
+        transform: translateY(-3px) scale(1.09);
+        filter: drop-shadow(0 5px 5px rgb(20 43 67 / 18%));
+    }
+}
 .network-campaigns .partner-contact { border-radius: 24px; margin-top: 32px; }
 .network-campaigns .partner-contact a { background: white; color: var(--navy); }
 .network-campaigns .partner-contact a:hover { background: var(--blue-light); }
