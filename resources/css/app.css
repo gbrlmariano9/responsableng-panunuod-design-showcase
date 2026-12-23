@@ -1631,31 +1631,55 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
     }
 }
 .family-guides { --platform: #195dc3; }
+.platform-picker {
+    border: 1px solid var(--line);
+    border-radius: 22px 22px 0 0;
+    background: color-mix(in srgb, var(--platform) 6%, var(--paper));
+    padding: 22px 12px 16px;
+}
+.platform-picker p {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: .875rem;
+    font-weight: 700;
+    color: var(--ink);
+    text-wrap: balance;
+}
 .family-guides[data-platform=Instagram] { --platform: #a02d85; }
 .family-guides[data-platform=TikTok] { --platform: #182535; }
 .family-guides[data-platform=Messenger] { --platform: #5844cd; }
 .family-guides[data-platform^=YouTube] { --platform: #b51e33; }
 .family-guides[data-platform="Disney+"] { --platform: #006479; }
 .family-guides[data-platform=Netflix] { --platform: #981b31; }
-.family-guides .rp-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 800px) {
+.family-guides .rp-choices { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 0; }
+@media (max-width: 1150px) {
+    .family-guides .rp-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
     .family-guides .rp-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .family-guides .rp-choices button {
     display: inline-flex;
+    flex-direction: column;
+    padding: 14px 4px;
+    border-radius: 15px;
+    border-color: var(--line);
+    font-size: .9375rem;
     align-items: center;
     justify-content: center;
     overflow-wrap: anywhere;
     gap: 10px;
 }
+.family-guides .rp-choices button:hover { border-color: var(--platform); }
+.family-guides .rp-choices button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .family-guides .rp-choices button[aria-pressed=true] {
     background: var(--platform);
     border-color: var(--platform);
     box-shadow: 0 5px 14px #112b401a;
 }
 .family-guides .rp-choices img {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     flex: none;
     border-radius: 10px;
     box-shadow: 0 0 0 1px #96a9bd40, 0 2px 5px #10284014;
@@ -1665,6 +1689,8 @@ html:not([data-rp-theme=dark]):not([data-rp-contrast]) .home-protect-section {
 }
 .family-guides .rp-feature {
     border: 1px solid #dae6ee;
+    border-top: 3px solid var(--platform);
+    border-radius: 0 0 22px 22px;
     box-shadow: 0 14px 36px #122b430c;
     background: #f2f7fa;
 }

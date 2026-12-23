@@ -85,18 +85,18 @@ export function PlatformGuides() {
     const completed = guide.steps.filter(step => done.includes(step)).length;
     return (
         <section id={guide.slug} className="portal-section section-shell family-guides" data-platform={guide.name} aria-label="Parental control guides">
-            <div className="portal-section-heading mx-auto text-center">
-                <p>Select the apps, streaming services, and digital platforms your family uses, then follow the step-by-step guides to enable parental controls and help keep children safe online.</p>
+            <div className="platform-picker" role="group" aria-labelledby="platform-instructions">
+                <p id="platform-instructions">Select the apps, streaming services, and digital platforms your family uses, then follow the step-by-step guides to enable parental controls and help keep children safe online.</p>
+                <div className="rp-choices">
+                    {guides.map(({ name, slug }, i) => (
+                        <button type="button" key={name} aria-pressed={active === i} aria-controls="platform-guide" onClick={() => select(i)}>
+                            <img src={`/images/platforms/${slug}.jpg`} alt="" width="48" height="48" />
+                            {name}
+                        </button>
+                    ))}
+                </div>
             </div>
-            <div className="rp-choices" role="group" aria-label="Choose a platform">
-                {guides.map(({ name, slug }, i) => (
-                    <button type="button" key={name} aria-pressed={active === i} onClick={() => select(i)}>
-                        <img src={`/images/platforms/${slug}.jpg`} alt="" width="40" height="40" />
-                        {name}
-                    </button>
-                ))}
-            </div>
-            <div className="rp-feature" key={guide.name}>
+            <div className="rp-feature" key={guide.name} id="platform-guide">
                 <div className="rp-story">
                     <span className="section-eyebrow">{guide.name} · Family checklist</span>
                     <h3>{guide.title}</h3>
