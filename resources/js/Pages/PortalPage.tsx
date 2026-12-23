@@ -1,4 +1,4 @@
-import { downloads, protectLetters, resourceLinks, ResourceIcon } from "./portalContent";
+import { downloads, protectLetters, ResourceIcon } from "./portalContent";
 import { useRef, useState } from "react";
 import { PageHero, PortalLayout } from "@/Components/PortalLayout";
 import { ActivityStories } from "./ActivityStories";
@@ -104,16 +104,12 @@ function DiscoverPage() {
                             </svg>
                         </summary>
                         <p>It is a core principle of the RP Campaign to recognize the active roles of key players in embodying and practicing self-regulatory measures—not only to protect children under their care, but to equip them with the necessary tools to discern content suitable for their age.</p>
-                        <p>We compiled a list of practical tips so that you too can apply the RP Campaign at home. Just remember the term: <strong>PROTECT</strong>.</p>
-                        <a className="protect-guide-link" href={`#protect-${selectedIndex + 1}`}
-                            onClick={() => letterButtons.current[selectedIndex]?.focus({ preventScroll: true })}>
-                            Explore the PROTECT guide <span aria-hidden="true">↓</span>
-                        </a>
                     </details>
+                    <p className="protect-guide-intro">We compiled a list of practical tips so that you too can apply the RP Campaign at home. Just remember the term: <strong>PROTECT</strong>.</p>
                 </div>
             </section>
             <section className="portal-section section-shell">
-                <div className="portal-section-heading">
+                <div className="portal-section-heading mx-auto text-center">
                     <h2>Choose a letter. Explore its tip.</h2>
                 </div>
                 <div id={`protect-${selectedIndex + 1}`} className="protect-letter-row" role="tablist" aria-label="Choose a PROTECT letter">
@@ -273,9 +269,6 @@ function ResourcesPage() {
         setQuery(value);
         setPage(1);
     }
-    const channels = resourceLinks.filter(item =>
-        item.kind !== "WATCH" && `official ${item.title} ${item.detail} ${item.href}`.toLowerCase().includes(term),
-    );
     return (
         <>
             <PageHero
@@ -291,7 +284,7 @@ function ResourcesPage() {
                         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round">
                             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
                         </svg>
-                        <input ref={search} type="search" value={query} onChange={(event) => updateSearch(event.target.value)} placeholder="Search downloads and official links" aria-label="Search resources" />
+                        <input ref={search} type="search" value={query} onChange={(event) => updateSearch(event.target.value)} placeholder="Search downloads" aria-label="Search resources" />
                         {query && <button type="button" onClick={() => { updateSearch(""); search.current?.focus(); }}>Clear</button>}
                     </div>
                     <p className="resource-result-count" aria-live="polite">{files.length ? `${start + 1}–${Math.min(start + pageSize, files.length)} of ${files.length}` : "0"} downloads</p>
@@ -332,20 +325,6 @@ function ResourcesPage() {
                         </nav>
                     )}
                 </section>
-                {channels.length > 0 && (
-                    <section className="official-links">
-                        <h2>Official Links</h2>
-                        <div className="official-channels">
-                            {channels.map(channel => (
-                                <a className="resource-channel" data-kind={channel.kind} href={channel.href} target="_blank" rel="noreferrer" key={channel.href}>
-                                    <span className="resource-icon"><ResourceIcon kind={channel.kind} /></span>
-                                    <span>{channel.title}<small>{channel.href.replace("https://", "").replace("www.", "")}</small></span>
-                                    <span aria-hidden="true">↗</span>
-                                </a>
-                            ))}
-                        </div>
-                    </section>
-                )}
             </section>
         </>
     );

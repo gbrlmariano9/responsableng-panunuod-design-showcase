@@ -19,7 +19,7 @@ function HomeProtect() {
             <div className="section-shell home-protect-layout">
                 <div className="home-protect-copy">
                     <span className="section-eyebrow">Discover RP</span>
-                    <h2 id="home-protect-title">What is PROTECT?</h2>
+                    <h2 id="home-protect-title">Introducing PROTECT</h2>
                     <p>A parental guidance and responsible viewing framework that encourages parents and families to take an active role in protecting children from inappropriate or harmful media content.</p>
                 </div>
                 <div className="quick-tips">

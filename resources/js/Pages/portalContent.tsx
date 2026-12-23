@@ -20,14 +20,6 @@ export const downloads = [
     { kind: "BROCHURE", title: "PROTECT: Create a Family Media Plan", detail: "Agree on screen-free times and shared rules at home.", href: "/guides/protect-c.zip", format: "ZIP", size: "8.3 MB" },
 ] as const;
 
-export const resourceLinks = [
-    { title: "MTRCB Official Website", detail: "Visit the MTRCB website for agency information and official updates.", href: "https://mtrcb.gov.ph", kind: "MTRCB" },
-    { title: "PROTECT Campaign", detail: "Watch the MTRCB PROTECT campaign video for parents and caregivers.", href: "https://www.youtube.com/watch?v=nQDe50L2Jhw", kind: "WATCH" },
-    { title: "MTRCB on Facebook", detail: "Follow the official MTRCB page for announcements and updates.", href: "https://www.facebook.com/MTRCBgov", kind: "SOCIAL" },
-    { title: "MTRCB on YouTube", detail: "Browse video updates and advocacy content on the official channel.", href: "https://www.youtube.com/@MTRCBgov", kind: "VIDEO" },
-];
-
-
 export function ResourceIcon({ kind }: { kind: string }) {
     return (
         <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">

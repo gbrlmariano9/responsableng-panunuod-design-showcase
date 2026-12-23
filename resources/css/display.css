@@ -143,7 +143,7 @@ html[data-rp-theme=dark] .rp-site :is(.rp-nav-links a,.sign-in-link,.home-page-i
 .protect-rating-heading span:not(.protect-rating-icon),.album-link small) { color: var(--ink); }
 html[data-rp-theme=dark] .rp-site :is(.rp-nav-links a.active,.rp-nav-links a:hover,.home-summary-link,
 .partner-track a,.partner-track button,.section-eyebrow,.album-link,.program-location,
-.resource-kind,.resource-open,.guide-status strong,.rp-checks label strong,.protect-question-card strong,
+.resource-kind,.resource-open,.guide-status strong,.rp-checks label strong,.protect-guide-intro strong,
 .protect-question-card summary,.preview-actions a,.protect-rating-card strong) {
     color: var(--action);
 }
